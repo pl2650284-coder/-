@@ -1,0 +1,216 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.form-item {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cover-img {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 8rpx;
+  margin-bottom: 16rpx;
+  background-color: #f0f0f0;
+}
+
+.upload-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 12rpx 32rpx;
+  border-radius: 4rpx;
+  font-size: 28rpx;
+}
+
+.input {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ingredients-list {
+  margin-top: 16rpx;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.ingredient-input {
+  flex: 1;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 12rpx;
+  font-size: 26rpx;
+  margin-right: 12rpx;
+}
+
+.ingredient-input.amount {
+  flex: 0 0 150rpx;
+}
+
+.remove-btn {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 8rpx 16rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+}
+
+.add-ingredient-btn {
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  padding: 12rpx;
+  border-radius: 4rpx;
+  font-size: 26rpx;
+  width: 100%;
+  margin-top: 8rpx;
+}
+
+.tags-container {
+  margin-top: 16rpx;
+}
+
+.tag-group {
+  margin-bottom: 16rpx;
+}
+
+.tag-title {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+  color: #666;
+  background-color: #f5f5f5;
+}
+
+.tag-selected {
+  background-color: #4CAF50;
+  color: white;
+  border-color: #4CAF50;
+}
+
+.steps-container {
+  margin-top: 16rpx;
+}
+
+.step-item {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.step-number {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #4CAF50;
+  margin-right: 16rpx;
+  min-width: 50rpx;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-textarea {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 12rpx;
+  font-size: 26rpx;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120rpx;
+  margin-bottom: 12rpx;
+}
+
+.step-image-area {
+  margin-bottom: 12rpx;
+}
+
+.step-image {
+  width: 100%;
+  height: 200rpx;
+  border-radius: 8rpx;
+  background-color: #f0f0f0;
+  margin-bottom: 8rpx;
+}
+
+.step-upload-btn {
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  padding: 8rpx 16rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+}
+
+.delete-btn {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 8rpx 16rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+.add-step-btn {
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  padding: 12rpx;
+  border-radius: 4rpx;
+  font-size: 26rpx;
+  width: 100%;
+  margin-top: 8rpx;
+}
+
+.save-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 20rpx;
+  margin-bottom: 40rpx;
+}

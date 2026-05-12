@@ -1,0 +1,291 @@
+Page({
+  data: {
+    recipeList: [],
+    loading: true,
+    searchKey: '',
+    touchStartX: 0,
+    touchStartY: 0,
+    touchStartTime: 0
+  },
+
+  onLoad() {
+    this.loadRecipes();
+  },
+
+  loadRecipes() {
+    this.setData({ loading: true });
+    wx.cloud.callFunction({
+      name: 'recipeService',
+      data: {
+        action: 'getRecipes'
+      }
+    }).then(res => {
+      // 移除可选链操作符，使用传统方式访问属性
+      const recipeList = (res.result && res.result.data && res.result.data.list) || [];
+      // 为每个菜品添加滑动相关属性
+      const recipeListWithTouch = recipeList.map(item => ({
+        ...item,
+        translateX: 0,
+        showWatermark: false,
+        showInfoArea: true,
+        showOrderButton: true,
+        showButtons: false,
+        transition: 'transform 0.3s ease',
+        orderCount: 0 // 添加点菜计数
+      }));
+      this.setData({
+        recipeList: recipeListWithTouch,
+        loading: false
+      });
+    }).catch(err => {
+      console.error('加载菜品失败：', err);
+      this.setData({ loading: false });
+      wx.showToast({ title: '加载失败', icon: 'none' });
+    });
+  },
+
+  onSearchInput(e) {
+    const searchKey = e.detail.value.trim();
+    this.setData({ searchKey });
+
+    wx.cloud.callFunction({
+      name: 'recipeService',
+      data: {
+        action: 'getRecipes'
+      }
+    }).then(res => {
+      // 移除可选链操作符，使用传统方式访问属性
+      const allRecipes = (res.result && res.result.data && res.result.data.list) || [];
+      const filteredRecipes = searchKey
+        ? allRecipes.filter(recipe => 
+            recipe.name.toLowerCase().includes(searchKey.toLowerCase())
+          )
+        : allRecipes;
+      
+      // 为每个菜品添加滑动相关属性
+      const recipeListWithTouch = filteredRecipes.map(item => ({
+        ...item,
+        translateX: 0,
+        showWatermark: false,
+        showInfoArea: true,
+        showOrderButton: true,
+        showButtons: false,
+        transition: 'transform 0.3s ease',
+        orderCount: 0 // 添加点菜计数
+      }));
+      
+      this.setData({ recipeList: recipeListWithTouch });
+    });
+  },
+
+  // 触摸开始
+  touchStart(e) {
+    const touch = e.touches[0];
+    const currentTime = new Date().getTime();
+    
+    this.setData({
+      touchStartX: touch.clientX,
+      touchStartY: touch.clientY,
+      touchStartTime: currentTime
+    });
+  },
+
+  // 触摸移动
+  touchMove(e) {
+    const touch = e.touches[0];
+    const deltaX = touch.clientX - this.data.touchStartX;
+    const deltaY = touch.clientY - this.data.touchStartY;
+    
+    // 判断是否为左右滑动（水平滑动距离大于垂直滑动距离）
+    if (Math.abs(deltaX) > Math.abs(deltaY)) {
+      const recipeId = e.currentTarget.dataset.id;
+      const recipeList = this.data.recipeList;
+      
+      // 更新对应菜品的translateX值，保持最大滑动距离为120rpx
+      const updatedRecipeList = recipeList.map(item => {
+        if (item._id === recipeId) {
+          // 限制滑动距离不超过120rpx（保持不变）
+          const translateX = Math.min(0, Math.max(-120, deltaX));
+          return {
+            ...item,
+            translateX: translateX,
+            transition: 'none' // 移动过程中不使用过渡动画
+          };
+        }
+        return item;
+      });
+      
+      this.setData({ recipeList: updatedRecipeList });
+    }
+  },
+
+  // 触摸结束
+  touchEnd(e) {
+    const recipeId = e.currentTarget.dataset.id;
+    const recipeList = this.data.recipeList;
+    const currentItem = recipeList.find(item => item._id === recipeId);
+    
+    if (!currentItem) return;
+    
+    const touchEndX = e.changedTouches[0].clientX;
+    const deltaX = touchEndX - this.data.touchStartX;
+    const deltaTime = new Date().getTime() - this.data.touchStartTime;
+    
+    // 判断滑动方向和距离
+    let translateX = currentItem.translateX || 0;
+    let showWatermark = currentItem.showWatermark || false;
+    let showInfoArea = currentItem.showInfoArea !== false;
+    let showOrderButton = currentItem.showOrderButton !== false;
+    let showButtons = currentItem.showButtons || false;
+    
+    // 左滑动 - 展开功能页面 (降低阈值，提高灵敏度)
+    if (deltaX < -30 || (deltaTime < 150 && deltaX < -15)) {
+      translateX = -120; // 保持120rpx不变
+      showWatermark = true;
+      showInfoArea = false;
+      showOrderButton = false;
+      showButtons = true;
+    }
+    // 右滑动 - 收起功能页面 (降低阈值，提高灵敏度)
+    else if (deltaX > 30 || (deltaTime < 150 && deltaX > 15)) {
+      translateX = 0;
+      showWatermark = false;
+      showInfoArea = true;
+      showOrderButton = true;
+      showButtons = false;
+    }
+    // 轻微滑动，根据当前状态决定最终状态
+    else {
+      // 如果当前已经是展开状态，则保持展开
+      if (currentItem.showButtons) {
+        translateX = -120; // 保持120rpx不变
+        showWatermark = true;
+        showInfoArea = false;
+        showOrderButton = false;
+        showButtons = true;
+      } 
+      // 如果当前是收起状态，则保持收起
+      else {
+        translateX = 0;
+        showWatermark = false;
+        showInfoArea = true;
+        showOrderButton = true;
+        showButtons = false;
+      }
+    }
+    
+    // 更新对应菜品的状态
+    const updatedRecipeList = recipeList.map(item => {
+      if (item._id === recipeId) {
+        return {
+          ...item,
+          translateX: translateX,
+          showWatermark: showWatermark,
+          showInfoArea: showInfoArea,
+          showOrderButton: showOrderButton,
+          showButtons: showButtons,
+          transition: 'transform 0.3s ease'
+        };
+      }
+      return item;
+    });
+    
+    this.setData({ recipeList: updatedRecipeList });
+  },
+
+  // 增加点菜数量
+  increaseOrder(e) {
+    const recipeId = e.currentTarget.dataset.id;
+    const recipeList = this.data.recipeList;
+    
+    const updatedRecipeList = recipeList.map(item => {
+      if (item._id === recipeId) {
+        return {
+          ...item,
+          orderCount: (item.orderCount || 0) + 1
+        };
+      }
+      return item;
+    });
+    
+    this.setData({ recipeList: updatedRecipeList });
+  },
+
+  // 减少点菜数量
+  decreaseOrder(e) {
+    const recipeId = e.currentTarget.dataset.id;
+    const recipeList = this.data.recipeList;
+    
+    const updatedRecipeList = recipeList.map(item => {
+      if (item._id === recipeId && (item.orderCount || 0) > 0) {
+        return {
+          ...item,
+          orderCount: (item.orderCount || 0) - 1
+        };
+      }
+      return item;
+    });
+    
+    this.setData({ recipeList: updatedRecipeList });
+  },
+
+  // 点菜功能
+  orderDish(e) {
+    const dishId = e.currentTarget.dataset.id;
+    const dish = this.data.recipeList.find(item => item._id === dishId);
+    if (dish) {
+      wx.showToast({
+        title: `已点：${dish.name}`,
+        icon: 'none',
+        duration: 1500
+      });
+    }
+  },
+
+  // 删除菜品
+  deleteRecipe(e) {
+    const recipeId = e.currentTarget.dataset.id;
+    wx.showModal({
+      title: '确认删除',
+      content: '确定要删除这道菜谱吗？',
+      success: (res) => {
+        if (res.confirm) {
+          wx.cloud.callFunction({
+            name: 'recipeService',
+            data: {
+              action: 'deleteRecipe',
+              recipeId
+            }
+          }).then(res => {
+            // 移除可选链操作符，使用传统方式访问属性
+            if (res.result && res.result.code === 200) {
+              wx.showToast({ title: '删除成功', icon: 'success' });
+              this.loadRecipes();
+            } else {
+              wx.showToast({ title: '删除失败', icon: 'none' });
+            }
+          }).catch(err => {
+            console.error('删除失败：', err);
+            wx.showToast({ title: '网络错误', icon: 'none' });
+          });
+        }
+      }
+    });
+  },
+
+  // 跳转到详情页
+  goToDetail(e) {
+    const recipeId = e.currentTarget.dataset.id;
+    wx.navigateTo({
+      url: `/pages/detail/detail?id=${recipeId}`
+    });
+  },
+
+  // 跳转到编辑页
+  goToEdit(e) {
+    const recipeId = e.currentTarget.dataset.id;
+    wx.navigateTo({
+      url: `/pages/recipeForm/recipeForm?id=${recipeId}`
+    });
+  }
+});

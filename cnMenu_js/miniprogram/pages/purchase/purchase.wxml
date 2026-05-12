@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="header">
+    <text class="title">采购清单</text>
+  </view>
+  
+  <view class="shopping-list">
+    <block wx:for="{{shoppingList}}" wx:key="_id">
+      <view class="shopping-item-wrapper">
+        <view class="shopping-item {{item.isPurchased ? 'purchased' : ''}}" 
+              data-id="{{item._id}}" 
+              bindtouchstart="touchStart"
+              bindtouchmove="touchMove"
+              bindtouchend="touchEnd"
+              bindlongpress="longPressDelete"
+              style="transform: translateX({{item.translateX}}rpx); transition: {{item.transition}}; {{item.backgroundTransition ? 'background: ' + item.backgroundTransition : ''}}">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-status">{{item.isPurchased ? '已采购' : '未采购'}}</text>
+        </view>
+        <view class="delete-button" bindtap="deleteItem" data-id="{{item._id}}">删除</view>
+      </view>
+    </block>
+  </view>
+  
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  <view wx:if="{{!loading && shoppingList.length === 0}}" class="empty">暂无采购项</view>
+  
+  <!-- 操作按钮区域 -->
+  <view class="action-buttons">
+    <button class="action-btn add-btn" bindtap="addCustomItem">添加采购物品</button>
+    <button class="action-btn batch-add-btn" bindtap="batchAddItems">批量添加</button>
+    <button class="action-btn clear-btn" bindtap="clearAllItems">清空采购物品</button>
+  </view>
+</view>

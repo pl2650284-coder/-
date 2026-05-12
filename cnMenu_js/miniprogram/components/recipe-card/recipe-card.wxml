@@ -1,0 +1,14 @@
+<view class="recipe-card" bindtap="goToDetail" data-id="{{recipe._id}}">
+  <image src="{{recipe.coverUrl}}" mode="aspectFill" class="recipe-image"></image>
+  <view class="recipe-info">
+    <text class="recipe-name">{{recipe.name}}</text>
+    <view class="recipe-tags">
+      <text class="tag" wx:if="{{recipe.tags.taste}}">{{recipe.tags.taste}}</text>
+      <text class="tag" wx:if="{{recipe.tags.meat}}">{{recipe.tags.meat}}</text>
+      <text class="tag" wx:if="{{recipe.tags.difficulty}}">{{recipe.tags.difficulty}}</text>
+    </view>
+    <view class="recipe-stats">
+      <text class="like-count">❤️ {{recipe.likeCount || 0}}</text>
+    </view>
+  </view>
+</view>

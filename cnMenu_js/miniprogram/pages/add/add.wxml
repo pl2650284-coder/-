@@ -1,0 +1,98 @@
+<view class="container">
+  <scroll-view scroll-y class="form-container">
+    <!-- 菜谱名称 -->
+    <view class="form-section">
+      <view class="section-title">菜谱名称</view>
+      <input class="input" placeholder="请输入菜谱名称" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    
+    <!-- 封面图 -->
+    <view class="form-section">
+      <view class="section-title">封面图</view>
+      <view class="cover-upload" bindtap="chooseCoverImage">
+        <image wx:if="{{coverUrl}}" class="cover-image" src="{{coverUrl}}" mode="aspectFill" />
+        <view wx:else class="upload-placeholder">
+          <text class="upload-text">点击上传封面图</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 原料清单 -->
+    <view class="form-section">
+      <view class="section-header">
+        <text class="section-title">原料清单</text>
+        <button class="add-btn" bindtap="addIngredient">+</button>
+      </view>
+      <block wx:for="{{ingredients}}" wx:key="index">
+        <view class="ingredient-item">
+          <input class="input small" placeholder="原料名称" value="{{item.name}}" data-index="{{index}}" bindinput="onIngredientNameInput" />
+          <input class="input small" placeholder="用量" value="{{item.amount}}" data-index="{{index}}" bindinput="onIngredientAmountInput" />
+          <button wx:if="{{ingredients.length > 1}}" class="remove-btn" data-index="{{index}}" bindtap="removeIngredient">-</button>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 制作步骤 -->
+    <view class="form-section">
+      <view class="section-header">
+        <text class="section-title">制作步骤</text>
+        <button class="add-btn" bindtap="addStep">+</button>
+      </view>
+      <block wx:for="{{steps}}" wx:key="index">
+        <view class="step-item">
+          <view class="step-header">
+            <text class="step-number">步骤 {{index + 1}}</text>
+            <button wx:if="{{steps.length > 1}}" class="remove-btn" data-index="{{index}}" bindtap="removeStep">-</button>
+          </view>
+          <textarea class="textarea" placeholder="请输入步骤说明" value="{{item.description}}" data-index="{{index}}" bindinput="onStepDescriptionInput" />
+          <view class="step-image-upload" bindtap="chooseStepImage" data-index="{{index}}">
+            <image wx:if="{{item.image}}" class="step-image" src="{{item.image}}" mode="aspectFill" />
+            <view wx:else class="upload-placeholder">
+              <text class="upload-text">点击上传步骤图</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 标签 -->
+    <view class="form-section">
+      <view class="section-title">标签</view>
+      <view class="tag-group">
+        <view class="tag-row">
+          <text class="tag-label">用餐时段：</text>
+          <picker mode="selector" range="{{tagOptions.mealTime}}" bindchange="onTagChange" data-tag-type="mealTime">
+            <view class="tag-value">{{tags.mealTime || '请选择'}}</view>
+          </picker>
+        </view>
+        <view class="tag-row">
+          <text class="tag-label">口味：</text>
+          <picker mode="selector" range="{{tagOptions.taste}}" bindchange="onTagChange" data-tag-type="taste">
+            <view class="tag-value">{{tags.taste || '请选择'}}</view>
+          </picker>
+        </view>
+        <view class="tag-row">
+          <text class="tag-label">荤素属性：</text>
+          <picker mode="selector" range="{{tagOptions.meat}}" bindchange="onTagChange" data-tag-type="meat">
+            <view class="tag-value">{{tags.meat || '请选择'}}</view>
+          </picker>
+        </view>
+        <view class="tag-row">
+          <text class="tag-label">制作难度：</text>
+          <picker mode="selector" range="{{tagOptions.difficulty}}" bindchange="onTagChange" data-tag-type="difficulty">
+            <view class="tag-value">{{tags.difficulty || '请选择'}}</view>
+          </picker>
+        </view>
+        <view class="tag-row">
+          <text class="tag-label">菜品类型：</text>
+          <picker mode="selector" range="{{tagOptions.type}}" bindchange="onTagChange" data-tag-type="type">
+            <view class="tag-value">{{tags.type || '请选择'}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 保存按钮 -->
+    <button class="save-btn" bindtap="saveRecipe">保存菜谱</button>
+  </scroll-view>
+</view>

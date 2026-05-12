@@ -1,0 +1,153 @@
+<view class="container">
+  <!-- 封面图上传 -->
+  <view class="form-item">
+    <text class="label">封面图：</text>
+    <view class="upload-area">
+      <image 
+        src="{{coverUrl || '/images/default-cover.png'}}" 
+        mode="widthFix" 
+        class="cover-img"
+      ></image>
+      <button bindtap="chooseCover" class="upload-btn">选择图片</button>
+    </view>
+  </view>
+
+  <!-- 菜名输入 -->
+  <view class="form-item">
+    <text class="label">菜名：</text>
+    <input 
+      placeholder="请输入菜名" 
+      class="input"
+      bindinput="onNameChange"
+      value="{{name}}"
+    />
+  </view>
+
+  <!-- 原料清单 -->
+  <view class="form-item">
+    <text class="label">原料：</text>
+    <view class="ingredients-list">
+      <block wx:for="{{ingredients}}" wx:key="index">
+        <view class="ingredient-item">
+          <input 
+            placeholder="原料名称" 
+            class="ingredient-input"
+            bindinput="onIngredientNameInput"
+            data-index="{{index}}"
+            value="{{item.name}}"
+          />
+          <input 
+            placeholder="用量" 
+            class="ingredient-input amount"
+            bindinput="onIngredientAmountInput"
+            data-index="{{index}}"
+            value="{{item.amount}}"
+          />
+          <button 
+            bindtap="removeIngredient" 
+            data-index="{{index}}" 
+            class="remove-btn"
+            wx:if="{{ingredients.length > 1}}"
+          >
+            删除
+          </button>
+        </view>
+      </block>
+      <button bindtap="addIngredient" class="add-ingredient-btn">+ 添加原料</button>
+    </view>
+  </view>
+
+  <!-- 标签选择 -->
+  <view class="form-item">
+    <text class="label">标签：</text>
+    <view class="tags-container">
+      <!-- 口味标签 -->
+      <view class="tag-group">
+        <text class="tag-title">口味：</text>
+        <block wx:for="{{tasteTags}}" wx:key="*this">
+          <text 
+            class="tag {{selectedTags.taste === item ? 'tag-selected' : ''}}"
+            bindtap="selectTag"
+            data-type="taste"
+            data-value="{{item}}"
+          >{{item}}</text>
+        </block>
+      </view>
+
+      <!-- 荤素标签 -->
+      <view class="tag-group">
+        <text class="tag-title">荤素：</text>
+        <block wx:for="{{meatTags}}" wx:key="*this">
+          <text 
+            class="tag {{selectedTags.meat === item ? 'tag-selected' : ''}}"
+            bindtap="selectTag"
+            data-type="meat"
+            data-value="{{item}}"
+          >{{item}}</text>
+        </block>
+      </view>
+
+      <!-- 难度标签 -->
+      <view class="tag-group">
+        <text class="tag-title">难度：</text>
+        <block wx:for="{{difficultyTags}}" wx:key="*this">
+          <text 
+            class="tag {{selectedTags.difficulty === item ? 'tag-selected' : ''}}"
+            bindtap="selectTag"
+            data-type="difficulty"
+            data-value="{{item}}"
+          >{{item}}</text>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 制作步骤区域 -->
+  <view class="form-item">
+    <text class="label">步骤：</text>
+    <view class="steps-container">
+      <!-- 步骤列表 -->
+      <block wx:for="{{steps}}" wx:key="index">
+        <view class="step-item">
+          <view class="step-number">{{index + 1}}.</view>
+          <view class="step-content">
+            <!-- 步骤描述 -->
+            <textarea 
+              placeholder="请输入步骤描述" 
+              class="step-textarea"
+              bindinput="onStepChange"
+              data-index="{{index}}"
+              value="{{item.description}}"
+            ></textarea>
+            <!-- 步骤图片 -->
+            <view class="step-image-area">
+              <image 
+                src="{{item.image || '/images/default-step.png'}}" 
+                mode="widthFix" 
+                class="step-image"
+              ></image>
+              <button bindtap="chooseStepImage" data-index="{{index}}" class="step-upload-btn">
+                上传图片
+              </button>
+            </view>
+            <!-- 删除按钮 -->
+            <button 
+              bindtap="deleteStep" 
+              data-index="{{index}}" 
+              class="delete-btn"
+              wx:if="{{steps.length > 1}}"
+            >
+              删除步骤
+            </button>
+          </view>
+        </view>
+      </block>
+
+      <!-- 添加步骤按钮 -->
+      <button bindtap="addStep" class="add-step-btn">+ 添加步骤</button>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <button bindtap="saveRecipe" class="save-btn">{{isEdit ? '更新菜谱' : '保存菜谱'}}</button>
+</view>

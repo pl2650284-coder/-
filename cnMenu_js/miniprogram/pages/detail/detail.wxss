@@ -1,0 +1,78 @@
+.container {
+  padding: 0 20rpx 100rpx;
+  background-color: #fff;
+}
+
+.cover-img {
+  width: 100%;
+  height: auto;
+  border-radius: 0 0 8rpx 8rpx;
+}
+
+.info-section {
+  padding: 20rpx 0;
+}
+
+.recipe-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.tags {
+  margin-bottom: 30rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5rpx 15rpx;
+  background-color: #f5f5f5;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  margin-right: 10rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin: 20rpx 0 10rpx;
+}
+
+.content {
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.steps-list {
+  margin-top: 10rpx;
+}
+
+.step-item {
+  margin-bottom: 25rpx;
+  display: flex;
+  align-items: flex-start;
+}
+
+.step-number {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ff6b6b;
+  min-width: 40rpx;
+  margin-right: 10rpx;
+}
+
+.step-desc {
+  flex: 1;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.step-img {
+  width: 100%;
+  height: auto;
+  margin-top: 10rpx;
+  border-radius: 8rpx;
+}

@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/recipeForm/recipeForm",
+    "pages/detail/detail",
+    "pages/menu/menu",
+    "pages/purchase/purchase",
+    "pages/my/my"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "新东方烹饪宝典",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "/images/tab-home.png",
+        "selectedIconPath": "/images/tab-home-selected.png"
+      },
+      {
+        "pagePath": "pages/menu/menu",  
+        "text": "点餐",
+        "iconPath": "/images/tab-menu.png",
+        "selectedIconPath": "/images/tab-menu-selected.png"
+      },
+      {
+        "pagePath": "pages/purchase/purchase",
+        "text": "采购",
+        "iconPath": "/images/tab-cart.png",
+        "selectedIconPath": "/images/tab-cart-selected.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "/images/tab-my.png",
+        "selectedIconPath": "/images/tab-my-selected.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

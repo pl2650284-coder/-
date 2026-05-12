@@ -1,0 +1,273 @@
+.container {
+  padding: 20rpx;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  min-height: 100vh;
+  display: block;
+  box-sizing: border-box;
+}
+
+/* 搜索框样式 */
+.search-box {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 0 25rpx;
+  height: 90rpx;
+  margin-bottom: 25rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 8rpx 24rpx rgba(129, 108, 98, 0.4);
+}
+
+.search-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-size: 30rpx;
+  background: transparent;
+  color: #816c62;
+}
+
+.search-input::placeholder {
+  color: #c6baab;
+}
+
+/* 菜品列表 */
+.recipe-list {
+  margin: 0;
+  padding: 0;
+}
+
+/* 菜品项包装容器 */
+.recipe-item-wrapper {
+  position: relative;
+  width: 100%;
+  height: 180rpx;
+  margin-bottom: 25rpx;
+  overflow: hidden;
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(129, 108, 98, 0.3);
+}
+
+/* 单个菜品 */
+.recipe-item {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+  border-radius: 16rpx;
+  height: 180rpx;
+  width: calc(100% + 120rpx);
+  position: relative;
+  transition: all 0.3s ease;
+  border-left: 6rpx solid #ee7827;
+}
+
+.recipe-item:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 12rpx 32rpx rgba(129, 108, 98, 0.4);
+}
+
+/* 图片容器 */
+.img-container {
+  position: relative;
+  height: 100%;
+  border-radius: 16rpx 0 0 16rpx;
+  overflow: hidden;
+}
+
+.recipe-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 水印 */
+.watermark {
+  position: absolute;
+  bottom: 15rpx;
+  left: 15rpx;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.5);
+  backdrop-filter: blur(4rpx);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  background: rgba(0,0,0,0.3);
+}
+
+.watermark-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 5rpx;
+}
+
+.watermark-tags {
+  font-size: 22rpx;
+  display: flex;
+  gap: 8rpx;
+}
+
+.tag {
+  background: rgba(255,255,255,0.2);
+  padding: 2rpx 10rpx;
+  border-radius: 10rpx;
+}
+
+/* 右侧信息区域 */
+.info-area {
+  position: relative;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 15rpx;
+  box-sizing: border-box;
+}
+
+/* 菜品信息 */
+.dish-info {
+  flex: 0 0 auto;
+  margin-top: 12rpx;
+}
+
+.dish-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dish-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.tag {
+  font-size: 18rpx;
+  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
+  color: #ffffff;
+  padding: 4rpx 12rpx;
+  border-radius: 16rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(129, 108, 98, 0.3);
+}
+
+/* 点菜按钮组 */
+.order-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: auto;
+  margin-bottom: 12rpx;
+  position: absolute;
+  right: 140rpx;
+  bottom: 8rpx;
+  z-index: 5;
+}
+
+.order-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border: none;
+  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
+  font-size: 36rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 8rpx;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border-radius: 50%;
+  box-shadow: 0 6rpx 16rpx rgba(129, 108, 98, 0.4);
+  transition: all 0.2s ease;
+  color: #ffffff;
+}
+
+.order-btn:active {
+  transform: scale(0.9);
+  box-shadow: 0 2rpx 8rpx rgba(129, 108, 98, 0.3);
+}
+
+.order-btn.minus {
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+}
+
+.order-btn.plus {
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+}
+
+.order-count {
+  font-size: 30rpx;
+  color: #000000;
+  font-weight: 600;
+  min-width: 40rpx;
+  text-align: center;
+  margin: 0 8rpx;
+}
+
+/* 按钮组 */
+.btn-group {
+  display: flex;
+  height: 180rpx;
+  width: 240rpx;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.btn {
+  width: 60rpx;
+  height: 100%;
+  line-height: normal;
+  font-size: 26rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: #ffffff;
+  font-weight: 600;
+  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
+}
+
+.btn:active {
+  opacity: 0.8;
+}
+
+.btn.edit { 
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%); 
+}
+
+.btn.delete { 
+  background: linear-gradient(135deg, #000000 0%, #333333 100%); 
+}
+
+.btn.order { 
+  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%); 
+}
+
+.btn.detail { 
+  background: linear-gradient(135deg, #c6baab 0%, #a89c8d 100%); 
+  color: #000000;
+}
+
+.loading, .empty {
+  text-align: center;
+  padding: 50rpx 0;
+  color: #5d4e46;
+  font-size: 28rpx;
+}
