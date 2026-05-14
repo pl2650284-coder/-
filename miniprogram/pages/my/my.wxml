@@ -1,0 +1,393 @@
+<view class="container">
+  <!-- 用户信息区域 -->
+  <view class="user-info-section">
+    <view class="user-info" wx:if="{{hasUserInfo}}">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <text class="nickname">{{userInfo.nickName}}</text>
+      <text class="user-status">{{isAuthenticated ? '管理员(已验证)' : '普通用户'}}</text>
+    </view>
+    
+    <view class="login-section" wx:else>
+      <button class="login-btn" open-type="getUserInfo" bindgetuserinfo="getUserInfo">微信登录</button>
+      <text class="login-tip">登录后可享受更多功能</text>
+    </view>
+  </view>
+  
+  <!-- 主要功能区域 -->
+  <view class="main-functions-section" wx:if="{{hasUserInfo}}">
+    <!-- 管理员功能区域 -->
+    <view class="admin-section" wx:if="{{isAuthenticated}}">
+      <view class="section-title">管理员功能</view>
+      <view class="function-list">
+        <view class="function-item" bindtap="viewOperationLogs">
+          <text class="function-text">操作日志</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 普通用户功能区域 -->
+    <view class="user-functions-section">
+      <view class="section-title">我的功能</view>
+      <view class="function-list">
+        <view class="function-item" bindtap="editSwiperImages">
+          <image class="function-icon" src="/images/default-cover.png" mode="aspectFill"></image>
+          <text class="function-text">修改首页轮播图</text>
+        </view>
+        
+        <view class="function-item" bindtap="viewShopRecords">
+          <image class="function-icon" src="/images/default-cover.png" mode="aspectFill"></image>
+          <text class="function-text">店铺记录</text>
+        </view>
+        
+        <view class="function-item" bindtap="viewFridgeItems">
+          <image class="function-icon" src="/images/default-cover.png" mode="aspectFill"></image>
+          <text class="function-text">冰箱食材</text>
+        </view>
+        
+        <view class="function-item" bindtap="viewPurchaseHistory">
+          <image class="function-icon" src="/images/default-cover.png" mode="aspectFill"></image>
+          <text class="function-text">采购历史</text>
+        </view>
+        
+        <view class="function-item" >
+          <image class="function-icon" src="/images/default-cover.png" mode="aspectFill"></image>
+          <text class="function-text"></text>
+          <image class="arrow" src="/images/default-cover.png" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 权限验证区域 -->
+    <view class="auth-section">
+      <view class="section-title">管理员权限验证</view>
+      <view class="auth-description">
+        <text wx:if="{{!isAuthenticated}}">部分功能需要管理员权限，请验证身份后使用</text>
+        <text wx:else>您已获得管理员权限</text>
+      </view>
+      <button class="auth-btn" bindtap="{{isAuthenticated ? 'logoutAdmin' : 'showAuthModal'}}">
+        {{isAuthenticated ? '退出管理员' : '验证管理员身份'}}
+      </button>
+    </view>
+    
+    <!-- 退出登录 -->
+    <view class="logout-section">
+      <button class="full-logout-btn" bindtap="logout">退出登录</button>
+    </view>
+  </view>
+</view>
+
+<!-- 店铺记录全页面 -->
+<view class="shop-records-page" wx:if="{{showShopRecords}}">
+  <view class="page-header">
+    <image class="back-icon" src="/images/close.png" mode="aspectFit" bindtap="hideShopRecords"></image>
+    <text class="page-title">店铺记录</text>
+    <text class="add-text" bindtap="showAddShopModal">添加</text>
+  </view>
+  
+  <view class="page-content">
+    <!-- 店铺记录标签页 -->
+    <view class="shop-tabs">
+      <view class="shop-tab {{activeShopTab === 'want' ? 'active' : ''}}" data-tab="want" bindtap="switchShopTab">想探店</view>
+      <view class="shop-tab {{activeShopTab === 'visited' ? 'active' : ''}}" data-tab="visited" bindtap="switchShopTab">已探店</view>
+    </view>
+    
+    <!-- 想探店列表 -->
+    <view class="shop-list" wx:if="{{activeShopTab === 'want'}}">
+      <view class="shop-item" wx:for="{{wantToVisitShops}}" wx:key="id">
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="add-time">添加时间: {{item.date}}</text>
+        </view>
+        <button class="delete-btn" bindtap="deleteShop" data-id="{{item.id}}" data-type="want">删除</button>
+      </view>
+      
+      <view class="empty-list" wx:if="{{wantToVisitShops.length === 0}}">
+        <text>暂无想探店记录</text>
+      </view>
+    </view>
+    
+    <!-- 已探店列表 -->
+    <view class="shop-list" wx:if="{{activeShopTab === 'visited'}}">
+      <view class="shop-item" wx:for="{{visitedShops}}" wx:key="id">
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="add-time">添加时间: {{item.date}}</text>
+        </view>
+        <button class="delete-btn" bindtap="deleteShop" data-id="{{item.id}}" data-type="visited">删除</button>
+      </view>
+      
+      <view class="empty-list" wx:if="{{visitedShops.length === 0}}">
+        <text>暂无已探店记录</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 冰箱食材全页面 -->
+<view class="fridge-items-page" wx:if="{{showFridgeItems}}">
+  <view class="page-header">
+    <image class="back-icon" src="/images/close.png" mode="aspectFit" bindtap="hideFridgeItems"></image>
+    <text class="page-title">冰箱食材</text>
+    <text class="add-text" bindtap="showAddFridgeItemModal">添加</text>
+  </view>
+  
+  <view class="page-content">
+    <!-- 食材分类标签页 -->
+    <view class="fridge-tabs">
+      <view class="fridge-tab {{activeFridgeTab === 'vegetable' ? 'active' : ''}}" data-tab="vegetable" bindtap="switchFridgeTab">蔬菜</view>
+      <view class="fridge-tab {{activeFridgeTab === 'fruit' ? 'active' : ''}}" data-tab="fruit" bindtap="switchFridgeTab">水果</view>
+      <view class="fridge-tab {{activeFridgeTab === 'snack' ? 'active' : ''}}" data-tab="snack" bindtap="switchFridgeTab">零食</view>
+    </view>
+    
+    <!-- 蔬菜列表 -->
+    <view class="fridge-list" wx:if="{{activeFridgeTab === 'vegetable'}}">
+      <view class="fridge-item" wx:for="{{fridgeItems}}" wx:key="id" wx:if="{{item.category === 'vegetable'}}">
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="add-time">入箱时间: {{item.date}}</text>
+        </view>
+        <button class="delete-btn" bindtap="deleteFridgeItem" data-id="{{item.id}}">删除</button>
+      </view>
+      
+      <view class="empty-list" wx:if="{{vegetableCount === 0}}">
+        <text>暂无蔬菜记录</text>
+      </view>
+    </view>
+    
+    <!-- 水果列表 -->
+    <view class="fridge-list" wx:if="{{activeFridgeTab === 'fruit'}}">
+      <view class="fridge-item" wx:for="{{fridgeItems}}" wx:key="id" wx:if="{{item.category === 'fruit'}}">
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="add-time">入箱时间: {{item.date}}</text>
+        </view>
+        <button class="delete-btn" bindtap="deleteFridgeItem" data-id="{{item.id}}">删除</button>
+      </view>
+      
+      <view class="empty-list" wx:if="{{fruitCount === 0}}">
+        <text>暂无水果记录</text>
+      </view>
+    </view>
+    
+    <!-- 零食列表 -->
+    <view class="fridge-list" wx:if="{{activeFridgeTab === 'snack'}}">
+      <view class="fridge-item" wx:for="{{fridgeItems}}" wx:key="id" wx:if="{{item.category === 'snack'}}">
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="add-time">入箱时间: {{item.date}}</text>
+        </view>
+        <button class="delete-btn" bindtap="deleteFridgeItem" data-id="{{item.id}}">删除</button>
+      </view>
+      
+      <view class="empty-list" wx:if="{{snackCount === 0}}">
+        <text>暂无零食记录</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 采购历史全页面 -->
+<view class="purchase-history-page" wx:if="{{showPurchaseHistory}}">
+  <view class="page-header">
+    <image class="back-icon" src="/images/close.png" mode="aspectFit" bindtap="hidePurchaseHistory"></image>
+    <text class="page-title">采购历史</text>
+  </view>
+  
+  <view class="page-content">
+    <view class="purchase-history-list">
+      <view class="history-item" wx:for="{{purchaseHistory}}" wx:key="id">
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="purchase-time">{{item.time}}</text>
+        </view>
+        <button class="delete-btn" bindtap="deletePurchaseHistory" data-id="{{item.id}}">删除</button>
+      </view>
+      
+      <view class="empty-history" wx:if="{{purchaseHistory.length === 0}}">
+        <text>暂无采购历史</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 轮播图编辑全页面 -->
+<view class="swiper-edit-page" wx:if="{{showSwiperEdit}}">
+  <view class="page-header">
+    <image class="back-icon" src="/images/close.png" mode="aspectFit" bindtap="hideSwiperEdit"></image>
+    <text class="page-title">编辑轮播图</text>
+    <text class="save-text" bindtap="saveSwiperData">保存</text>
+  </view>
+  
+  <view class="page-content">
+    <view class="tips">
+      <text>最多支持9张轮播图，当前已添加{{swiperList.length}}张</text>
+    </view>
+    
+    <!-- 轮播图列表 -->
+    <view class="swiper-list">
+      <view class="swiper-item" wx:for="{{swiperList}}" wx:key="id">
+        <view class="item-header">
+          <text class="item-index">第{{index+1}}张</text>
+          <view class="item-actions">
+            <button class="action-btn move-up-btn" bindtap="moveSwiperUp" data-index="{{index}}" wx:if="{{index > 0}}">上移</button>
+            <button class="action-btn move-down-btn" bindtap="moveSwiperDown" data-index="{{index}}" wx:if="{{index < swiperList.length - 1}}">下移</button>
+            <button class="action-btn delete-btn" bindtap="deleteSwiper" data-index="{{index}}">删除</button>
+          </view>
+        </view>
+        
+        <view class="item-content">
+          <image class="swiper-preview" src="{{item.url}}" mode="aspectFill" bindtap="chooseImage" data-index="{{index}}"></image>
+          <textarea class="title-input" placeholder="请输入轮播图标题" value="{{item.title}}" bindinput="onTitleInput" data-index="{{index}}"></textarea>
+        </view>
+      </view>
+      
+      <view class="add-swiper-item" wx:if="{{swiperList.length < 9}}" bindtap="addNewSwiper">
+        <text class="add-text">+ 添加新轮播图</text>
+      </view>
+      
+      <view class="empty-swiper" wx:if="{{swiperList.length === 0}}">
+        <text>暂无轮播图，请添加</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 添加店铺模态框 -->
+<view class="add-shop-modal" wx:if="{{showAddShopModal}}">
+  <view class="add-shop-modal-mask" bindtap="hideAddShopModal"></view>
+  <view class="add-shop-modal-content" bindtap="preventModalTap">
+    <view class="modal-header">
+      <text class="modal-title">添加店铺</text>
+      <image class="close-icon" src="/images/close.png" mode="aspectFit" bindtap="hideAddShopModal"></image>
+    </view>
+    
+    <view class="modal-form">
+      <view class="form-item">
+        <text class="form-label">店铺名称</text>
+        <input class="form-input" placeholder="请输入店铺名称" value="{{newShopName}}" bindinput="onShopNameInput" bindtap="preventModalTap" />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">店铺类型</text>
+        <view class="type-options">
+          <view class="type-option {{newShopType === 'want' ? 'active' : ''}}" data-type="want" bindtap="switchShopType">想探店</view>
+          <view class="type-option {{newShopType === 'visited' ? 'active' : ''}}" data-type="visited" bindtap="switchShopType">已探店</view>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <textarea class="form-input" placeholder="请输入备注信息" value="{{newShopNote}}" bindinput="onShopNoteInput" bindtap="preventModalTap" />
+      </view>
+      
+      <button class="confirm-btn" bindtap="addShop">确认添加</button>
+    </view>
+  </view>
+</view>
+
+<!-- 添加食材模态框 -->
+<view class="add-fridge-modal" wx:if="{{showAddFridgeItemModal}}">
+  <view class="add-fridge-modal-mask" bindtap="hideAddFridgeItemModal"></view>
+  <view class="add-fridge-modal-content" bindtap="preventModalTap">
+    <view class="modal-header">
+      <text class="modal-title">添加食材</text>
+      <image class="close-icon" src="/images/close.png" mode="aspectFit" bindtap="hideAddFridgeItemModal"></image>
+    </view>
+    
+    <view class="modal-form">
+      <view class="form-item">
+        <text class="form-label">食材名称</text>
+        <input class="form-input" placeholder="请输入食材名称" value="{{newFridgeItemName}}" bindinput="onFridgeItemNameInput" bindtap="preventModalTap" />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">食材分类</text>
+        <view class="category-options">
+          <view class="category-option {{newFridgeItemCategory === 'vegetable' ? 'active' : ''}}" data-category="vegetable" bindtap="switchFridgeCategory">蔬菜</view>
+          <view class="category-option {{newFridgeItemCategory === 'fruit' ? 'active' : ''}}" data-category="fruit" bindtap="switchFridgeCategory">水果</view>
+          <view class="category-option {{newFridgeItemCategory === 'snack' ? 'active' : ''}}" data-category="snack" bindtap="switchFridgeCategory">零食</view>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">入箱日期</text>
+        <picker mode="date" value="{{newFridgeItemDate}}" bindchange="onFridgeDateChange">
+          <view class="date-picker">
+            <text>{{newFridgeItemDate}}</text>
+            <image class="arrow" src="/images/arrow-right.png" mode="aspectFit"></image>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <textarea class="form-input" placeholder="请输入备注信息" value="{{newFridgeItemNote}}" bindinput="onFridgeItemNoteInput" bindtap="preventModalTap" />
+      </view>
+      
+      <button class="confirm-btn" bindtap="addFridgeItem">确认添加</button>
+    </view>
+  </view>
+</view>
+
+<!-- 操作日志模态框 -->
+<view class="logs-modal" wx:if="{{showOperationLogs}}">
+  <view class="logs-modal-mask" bindtap="hideOperationLogs"></view>
+  <view class="logs-modal-content" bindtap="preventModalTap">
+    <view class="modal-header">
+      <text class="modal-title">操作日志</text>
+      <image class="close-icon" src="/images/close.png" mode="aspectFit" bindtap="hideOperationLogs"></image>
+    </view>
+
+    <view class="logs-list">
+      <view class="log-item" wx:for="{{operationLogs}}" wx:key="id">
+        <view class="log-header">
+          <text class="log-action">{{item.action}}</text>
+          <text class="log-time">{{item.time}}</text>
+        </view>
+        <view class="log-content">
+          <text class="log-target">目标：{{item.target}}</text>
+          <text class="log-operator">操作人：{{item.operator}}</text>
+        </view>
+      </view>
+
+      <view class="empty-logs" wx:if="{{operationLogs.length === 0}}">
+        <text>暂无操作日志</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 管理员验证模态框 -->
+<view class="auth-modal" wx:if="{{showAuthModal}}">
+  <view class="auth-modal-mask" bindtap="hideAuthModal"></view>
+  <view class="auth-modal-content" bindtap="preventModalTap">
+    <view class="modal-header">
+      <text class="modal-title">管理员验证</text>
+      <image class="close-icon" src="/images/close.png" mode="aspectFit" bindtap="hideAuthModal"></image>
+    </view>
+
+    <view class="auth-tabs">
+      <view class="auth-tab {{activeAuthTab === 'password' ? 'active' : ''}}" data-tab="password" bindtap="switchAuthTab">密码验证</view>
+      <view class="auth-tab {{activeAuthTab === 'wechat' ? 'active' : ''}}" data-tab="wechat" bindtap="switchAuthTab">微信验证</view>
+    </view>
+
+    <!-- 密码验证 -->
+    <view class="auth-form" wx:if="{{activeAuthTab === 'password'}}">
+      <view class="form-item">
+        <text class="form-label">请输入管理员密码</text>
+        <!-- 修复：添加 preventModalTap 阻止事件冒泡 -->
+        <input class="form-input" password type="number" placeholder="请输入6位数字密码" value="{{password}}" bindinput="onPasswordInput" bindtap="preventModalTap" />
+      </view>
+
+      <button class="confirm-btn" bindtap="verifyPassword">确认验证</button>
+    </view>
+
+    <!-- 微信验证 -->
+    <view class="auth-form" wx:if="{{activeAuthTab === 'wechat'}}">
+      <view class="wechat-auth-tip">
+        <text>点击下方按钮进行微信身份验证</text>
+      </view>
+      <button class="wechat-auth-btn" open-type="getUserInfo" bindgetuserinfo="verifyWechat">微信验证</button>
+    </view>
+  </view>
+</view>

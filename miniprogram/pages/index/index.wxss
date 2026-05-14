@@ -1,0 +1,563 @@
+/* 页面容器 */
+.container {
+  padding: 20rpx;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  min-height: 100vh;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* 轮播图和分类导航容器 */
+.swiper-category-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 0;
+  position: relative;
+  background: white;
+  border-radius: 8rpx 8rpx 0 0;
+}
+
+/* 轮播图 */
+.swiper {
+  height: 400rpx;
+  border-radius: 8rpx 8rpx 0 0;
+  overflow: hidden;
+  width: 100%;
+  flex-shrink: 0;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.swiper-image {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to right, rgba(129, 108, 98, 0.8), rgba(93, 78, 70, 0.6));
+  color: #ffffff;
+  padding: 10rpx 20rpx;
+  font-size: 28rpx;
+  text-align: center;
+  z-index: 2;
+}
+
+/* 分类导航 */
+.category-nav {
+  display: flex;
+  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
+  border-radius: 0;
+  padding: 30rpx 0;
+  width: 100%;
+  transform: translateZ(0);
+  box-shadow: none;
+  flex-shrink: 0;
+  position: relative;
+  margin-bottom: 0;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 20rpx 10rpx;
+  position: relative;
+}
+
+.category-item.active .category-text {
+  color: #ee7827;
+  font-weight: bold;
+}
+
+.category-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 20rpx;
+  margin-bottom: 15rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.category-item.active .category-icon {
+  border: 4rpx solid #ffffff;
+  transform: scale(1.1);
+}
+
+.category-item:active .category-icon {
+  transform: scale(0.95);
+}
+
+.category-text {
+  font-size: 26rpx;
+  color: #ffffff;
+  margin-bottom: 8rpx;
+}
+
+
+
+/* 添加按钮区域 */
+.add-section-container {
+  width: 100%;
+  margin: 0;
+  position: relative;
+  box-sizing: border-box;
+  margin-top: 0;
+  height: auto;
+  position: relative;
+  line-height: 0;
+  display: block;
+}
+
+.add-button {
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 0 8rpx 8rpx 8rpx;
+  padding: 15rpx 30rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  width: 50%;
+  box-sizing: border-box;
+  box-shadow: none;
+  float: right;
+  z-index: 1;
+  margin: 0;
+  position: relative;
+  top: 0;
+  height: auto;
+  display: block;
+}
+
+/* 菜品容器 */
+.recipes-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+  line-height: 0;
+  background-color: white;
+  border-radius: 0 0 8rpx 8rpx;
+  padding: 0 20rpx 20rpx 20rpx;
+  box-sizing: border-box;
+  margin: 0 0 20rpx 0;
+}
+
+/* 左侧菜品栏 */
+.left-column {
+  width: 49%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: -95rpx;
+  position: relative;
+  top: 0;
+  vertical-align: top;
+}
+
+/* 右侧菜品栏 */
+.right-column {
+  width: 49%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  position: relative;
+  top: 0;
+  margin-top: 5rpx;
+  vertical-align: top;
+}
+
+/* 菜品项包装容器 */
+.recipe-item-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: visible; /* 确保内容不会被裁剪 */
+  margin-bottom: 20rpx;
+  vertical-align: top;
+  z-index: 1; /* 确保正确的层级 */
+}
+
+/* 菜品项 */
+.recipe-item {
+  background-color: white;
+  border-radius: 8rpx;
+  overflow: visible; /* 改为visible确保内容不会被裁剪 */
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 抖动动画 */
+@keyframes shake {
+  0% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-2rpx) rotate(-0.5deg); }
+  50% { transform: translateX(0) rotate(0); }
+  75% { transform: translateX(2rpx) rotate(0.5deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+.shake {
+  animation: shake 0.5s infinite;
+}
+
+.recipe-image {
+  width: 100%;
+  height: 200rpx;
+  display: block;
+}
+
+.recipe-info {
+  padding: 15rpx;
+  min-height: 60rpx;
+  position: relative;
+  margin-top: 10rpx; /* 进一步增加顶部外边距，确保不被图片遮挡 */
+  width: 100%; /* 增加宽度，确保可以容纳完整菜品名称 */
+}
+
+.recipe-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #000; /* 黑色文字 */
+  display: block;
+  margin-bottom: 20rpx; /* 减少底部外边距，避免与标签重叠 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-color: #ffffff; /* 白色背景 */
+  padding: 5rpx 10rpx; /* 内边距 */
+  text-align: left; /* 居中对齐菜品名称 */
+  line-height: 1.5; /* 增加行高，使文本更易读 */
+}
+
+.recipe-tags {
+  display: flex;
+  justify-content: left; /* 标签居中对齐 */
+  margin-top: 10rpx; /* 添加顶部外边距 */
+  margin-bottom: 20rpx;
+}
+
+.tag {
+  font-size: 18rpx;
+  background-color: #f0f0f0;
+  color: #666;
+  padding: 2rpx 8rpx;
+  border-radius: 6rpx;
+  margin-right: 10rpx;
+}
+
+/* 圆形删除按钮 */
+.delete-button-circle {
+  position: absolute;
+  right: 10rpx;
+  top: 10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #ff4d4f;
+  border: 2rpx solid white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  box-shadow: 0 2rpx 4rpx rgba(0,0,0,0.2);
+  pointer-events: auto;
+}
+
+.delete-minus {
+  color: white;
+  font-size: 30rpx;
+  font-weight: bold;
+  line-height: 1;
+  text-align: center;
+}
+
+/* 删除按钮（原来的）- 隐藏 */
+.delete-button {
+  display: none;
+}
+
+/* 加入购物车按钮 */
+.add-to-cart {
+  position: absolute;
+  bottom: 20rpx;
+  right: 20rpx;
+  width: 60rpx;
+  height: 60rpx;
+  background-color: #4CAF50;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.cart-icon {
+  font-size: 32rpx;
+  color: white;
+}
+
+/* 加载和空状态 */
+.loading, .empty {
+  text-align: center;
+  padding: 50rpx 0;
+  color: #666;
+  font-size: 28rpx;
+}
+
+/* 编辑模式完成按钮容器 */
+.edit-finish-container {
+  display: flex;
+  justify-content: center;
+  padding: 20rpx 0;
+}
+
+/* 编辑模式完成按钮 */
+.edit-finish-button {
+  background-color: #1296db;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 15rpx 60rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+/* 模态框 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  width: 85%;
+  background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #eee;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #5d4e46;
+}
+
+.close-icon {
+  width: 45rpx;
+  height: 45rpx;
+}
+
+.filter-section {
+  margin-bottom: 40rpx;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25rpx;
+  padding: 15rpx;
+  background-color: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.filter-label {
+  font-size: 30rpx;
+  color: #666;
+  width: 160rpx; /* 增加宽度 */
+  font-weight: 500;
+  flex-shrink: 0; /* 防止标签被压缩 */
+  overflow: hidden; /* 防止溢出 */
+  text-overflow: ellipsis; /* 超出部分省略号显示 */
+  white-space: nowrap; /* 防止文本换行 */
+}
+
+.filter-value {
+  flex: 1;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #555;
+  border: 1rpx solid #e0e0e0;
+  text-align: center; /* 改为居中对齐 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 400rpx;
+  margin-left: 10rpx;
+}
+
+.random-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+  color: white;
+  border: none;
+  padding: 25rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 16rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 6rpx 12rpx rgba(238, 120, 39, 0.3);
+}
+
+.random-result {
+  max-height: 450rpx;
+  overflow-y: auto;
+}
+
+
+.result-item {
+  display: flex;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid #eee;
+  transition: all 0.3s ease;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-item:hover {
+  background-color: #fdfdfd;
+  border-radius: 12rpx;
+  padding-left: 10rpx;
+  padding-right: 10rpx;
+}
+
+.result-image {
+  width: 130rpx;
+  height: 130rpx;
+  border-radius: 12rpx;
+  margin-right: 25rpx;
+  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.result-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.result-name {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.result-tags {
+  display: flex;
+}
+
+.tag {
+  font-size: 20rpx;
+  background-color: #f0f0f0;
+  color: #666;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  margin-right: 10rpx;
+}
+
+/* 固定的随机选菜按钮 */
+.fixed-random-btn {
+  position: fixed;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #816c62;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.3);
+  z-index: 99;
+  right: 30rpx;
+  bottom: 280rpx;
+}
+
+/* 固定的购物车按钮 */
+.fixed-cart-btn {
+  position: fixed;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #ee7827;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(238, 120, 39, 0.4);
+  z-index: 99;
+  right: 30rpx;
+  bottom: 180rpx;
+  position: relative;
+}
+
+.cart-icon {
+  font-size: 50rpx;
+  color: white;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  background: #ff4757;
+  color: white;
+  font-size: 18rpx;
+  font-weight: bold;
+  min-width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2rpx 8rpx rgba(255, 71, 87, 0.4);
+}
+
+/* 固定的添加菜品按钮 */
+.fixed-add-btn {
+  position: fixed;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #4CAF50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.3);
+  z-index: 99;
+  right: 30rpx;
+  bottom: 50rpx;
+}
+
+.random-icon, .add-icon {
+  font-size: 50rpx;
+  color: white;
+  font-weight: bold;
+}

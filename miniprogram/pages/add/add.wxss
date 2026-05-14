@@ -1,0 +1,203 @@
+.container {
+  padding: 30rpx;
+  background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.form-container {
+  height: calc(100vh - 60rpx);
+}
+
+.form-section {
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 6rpx 16rpx rgba(0,0,0,0.08);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #5d4e46;
+}
+
+.input {
+  width: 100%;
+  height: 90rpx;
+  padding: 0 25rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  box-sizing: border-box;
+  margin-bottom: 25rpx;
+  background-color: #fdfdfd;
+}
+
+.input.small {
+  width: calc(50% - 12rpx);
+  display: inline-block;
+  margin-right: 24rpx;
+}
+
+.input.small:last-child {
+  margin-right: 0;
+}
+
+.textarea {
+  width: 100%;
+  height: 180rpx;
+  padding: 25rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  box-sizing: border-box;
+  margin-bottom: 25rpx;
+  background-color: #fdfdfd;
+}
+
+.cover-upload {
+  width: 100%;
+  height: 320rpx;
+  border: 2rpx dashed #d1651a;
+  border-radius: 12rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fffaf5;
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+}
+
+.upload-placeholder {
+  text-align: center;
+}
+
+.upload-text {
+  color: #d1651a;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.ingredient-item {
+  display: flex;
+  margin-bottom: 25rpx;
+  padding: 15rpx;
+  background-color: #fbfbfb;
+  border-radius: 12rpx;
+}
+
+.step-item {
+  margin-bottom: 35rpx;
+  padding: 20rpx;
+  background-color: #fbfbfb;
+  border-radius: 12rpx;
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+
+.step-number {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #5d4e46;
+}
+
+.step-image-upload {
+  width: 100%;
+  height: 220rpx;
+  border: 2rpx dashed #d1651a;
+  border-radius: 12rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fffaf5;
+}
+
+.step-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+}
+
+.add-btn, .remove-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+  color: white;
+  font-size: 40rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  font-weight: bold;
+  box-shadow: 0 4rpx 8rpx rgba(238, 120, 39, 0.3);
+}
+
+.remove-btn {
+  background: linear-gradient(135deg, #ff4d4f 0%, #d93a3a 100%);
+  box-shadow: 0 4rpx 8rpx rgba(255, 77, 79, 0.3);
+}
+
+.tag-group {
+  padding: 25rpx 0;
+}
+
+.tag-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25rpx;
+  padding: 15rpx;
+  background-color: #fbfbfb;
+  border-radius: 12rpx;
+}
+
+.tag-label {
+  font-size: 30rpx;
+  color: #555;
+  width: 160rpx; /* 调整标签宽度 */
+  font-weight: 500;
+  flex-shrink: 0; /* 防止标签被压缩 */
+}
+
+.tag-value {
+  flex: 1;
+  padding: 25rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #555;
+  background-color: #fdfdfd;
+  min-width: 400rpx; /* 设置最小宽度，确保选择器有足够的宽度 */
+  text-align: center; /* 文本居中显示 */
+}
+
+.save-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+  color: white;
+  border: none;
+  padding: 25rpx;
+  font-size: 34rpx;
+  font-weight: bold;
+  border-radius: 16rpx;
+  margin-top: 25rpx;
+  box-shadow: 0 8rpx 20rpx rgba(238, 120, 39, 0.4);
+}

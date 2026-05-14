@@ -1,0 +1,216 @@
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 30rpx;
+}
+
+/* 页面标题栏 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  background-color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.back-btn {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.back-icon {
+  font-size: 40rpx;
+  color: #333;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  flex: 1;
+  text-align: center;
+}
+
+.edit-btn {
+  width: 120rpx;
+  height: 80rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.edit-text {
+  font-size: 30rpx;
+  color: #ee7827;
+}
+
+/* 菜品列表 */
+.recipe-list {
+  margin-top: 120rpx;
+  padding: 20rpx;
+}
+
+.recipe-item {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.recipe-item.editing-mode {
+  padding-right: 120rpx;
+}
+
+.recipe-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+.recipe-info {
+  flex: 1;
+}
+
+.recipe-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.recipe-tags {
+  display: flex;
+  gap: 10rpx;
+}
+
+.tag {
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  background-color: #f0f0f0;
+  border-radius: 20rpx;
+}
+
+/* 删除按钮 */
+.delete-btn {
+  position: absolute;
+  right: 20rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100rpx;
+  height: 60rpx;
+  background-color: #ff4444;
+  border-radius: 30rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2rpx 8rpx rgba(255, 68, 68, 0.3);
+}
+
+/* 拖动效果 */
+.recipe-item.dragging {
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.2);
+  border: 2rpx solid #ee7827;
+  opacity: 0.8;
+  transform: scale(1.02);
+  transition: none !important;
+}
+
+/* 防止触摸时的默认滚动行为 */
+.container {
+  touch-action: none;
+}
+
+.recipe-item {
+  touch-action: none;
+}
+
+.delete-icon {
+  color: #fff;
+  font-size: 24rpx;
+}
+
+/* 添加菜品区域 */
+.add-section {
+  background-color: #fff;
+  margin-top: 30rpx;
+  padding: 30rpx;
+  border-radius: 12rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.all-recipes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.recipe-item-small {
+  width: calc(33.33% - 14rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.small-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+.small-name {
+  font-size: 24rpx;
+  text-align: center;
+  color: #333;
+}
+
+/* 空状态 */
+.empty-category {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 32rpx;
+}
+
+/* 编辑模式提示 */
+.edit-hint {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+  color: #fff;
+  padding: 20rpx;
+  text-align: center;
+  font-size: 28rpx;
+  z-index: 100;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 加载状态 */
+.loading {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #666;
+  font-size: 32rpx;
+}

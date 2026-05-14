@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="title">{{categoryName}}</text>
+    <view class="edit-btn" bindtap="handleEditBtn">
+      <text class="edit-text">{{isEditing ? '完成' : '管理'}}</text>
+    </view>
+  </view>
+
+  <view class="recipe-list">
+    <block wx:for="{{recipeList}}" wx:key="_id">
+      <view class="recipe-item {{isEditing ? 'editing-mode' : ''}} {{draggedItem === item._id ? 'dragging' : ''}}" data-id="{{item._id}}" bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd" bindtap="handleTap" style="transform: {{draggedItem === item._id ? 'scale(1.05)' : 'scale(1)'}} opacity: {{draggedItem === item._id ? '0.8' : '1'}} transition: all 0.2s ease z-index: {{draggedItem === item._id ? '10' : '1'}}" catchtouchmove="true">
+        <image class="recipe-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
+        <view class="recipe-info">
+          <text class="recipe-name">{{item.name}}</text>
+          <view class="recipe-tags">
+            <text class="tag">{{item.tags.taste}}</text>
+            <text class="tag">{{item.tags.difficulty}}</text>
+          </view>
+        </view>
+        <view wx:if="{{isEditing}}" class="delete-btn" bindtap="handleSwipeToDelete" data-id="{{item._id}}">
+          <text class="delete-icon">删除</text>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{!loading && recipeList.length === 0}}" class="empty-category">
+      <text>暂无菜品，请从下方添加</text>
+    </view>
+  </view>
+
+  <view class="add-section" wx:if="{{!isEditing}}">
+    <text class="section-title">添加菜品</text>
+    <view class="all-recipes-list">
+      <block wx:for="{{allRecipes}}" wx:key="_id">
+        <view class="recipe-item-small" bindtap="addToCategory" data-id="{{item._id}}">
+          <image class="small-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
+          <text class="small-name">{{item.name}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view wx:if="{{isEditing}}" class="edit-hint">
+    <text>提示：长按拖动排序，左滑删除菜品</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+</view>

@@ -1,0 +1,78 @@
+<view class="container">
+  <!-- 搜索框（置顶） -->
+  <view class="search-box">
+    <input
+      placeholder="搜索菜谱名称..."
+      class="search-input"
+      bindinput="onSearchInput"
+      value="{{searchKey}}"
+    />
+  </view>
+
+  <!-- 购物车按钮（美团风格） -->
+  <view class="cart-container">
+    <view class="cart-button" bindtap="goToCart" wx:if="{{cartCount > 0}}">
+      <view class="cart-icon">🛒</view>
+      <view class="cart-count">{{cartCount}}</view>
+    </view>
+    <view class="cart-empty" bindtap="goToCart" wx:else>
+      <view class="cart-icon">🛒</view>
+      <text class="cart-text">购物车</text>
+    </view>
+  </view>
+
+  <!-- 菜品列表（从搜索框下方开始排列） -->
+  <view class="recipe-list">
+    <block wx:for="{{recipeList}}" wx:key="_id">
+      <view class="recipe-item-wrapper">
+        <view class="recipe-item" 
+              data-id="{{item._id}}"
+              bindtouchstart="touchStart"
+              bindtouchmove="touchMove"
+              bindtouchend="touchEnd"
+              style="transform: translateX({{item.translateX}}rpx); transition: {{item.transition}};">
+          <!-- 左侧图片区域（占60%宽度） -->
+          <view class="img-container" style="width: 60%;">
+            <image src="{{item.coverUrl}}" class="recipe-img" mode="aspectFill"></image>
+            <!-- 水印文字（初始隐藏） -->
+            <view class="watermark" style="opacity: {{item.showWatermark ? 1 : 0}}; transition: opacity 0.3s ease">
+              <view class="watermark-name">{{item.name}}</view>
+            </view>
+          </view>
+
+          <!-- 右侧信息和操作区域 -->
+          <view class="info-area">
+            <!-- 菜品名称和标签（滑动时隐藏） -->
+            <view class="dish-info" style="opacity: {{item.showInfoArea ? 1 : 0}}; transition: opacity 0.3s ease">
+              <view class="dish-name">{{item.name}}</view>
+              <view class="dish-tags">
+                <text wx:if="{{item.tags.taste}}" class="tag">{{item.tags.taste}}</text>
+                <text wx:if="{{item.tags.meat}}" class="tag">{{item.tags.meat}}</text>
+                <text wx:if="{{item.tags.difficulty}}" class="tag">{{item.tags.difficulty}}</text>
+              </view>
+            </view>
+            
+            <!-- 点菜按钮组（加号和减号） -->
+            <view class="order-buttons" 
+                  style="opacity: {{item.showOrderButton ? 1 : 0}}; transition: opacity 0.3s ease">
+              <button class="order-btn minus" bindtap="decreaseOrder" data-id="{{item._id}}">-</button>
+              <text class="order-count">{{item.orderCount || 0}}</text>
+              <button class="order-btn plus" bindtap="increaseOrder" data-id="{{item._id}}">+</button>
+            </view>
+          </view>
+          
+          <!-- 按钮组（初始隐藏，滑动时显示） -->
+          <view class="btn-group" style="opacity: {{item.showButtons ? 1 : 0}}; transition: opacity 0.3s ease;">
+            <button bindtap="goToEdit" data-id="{{item._id}}" class="btn edit">修改</button>
+            <button bindtap="deleteRecipe" data-id="{{item._id}}" class="btn delete">删除</button>
+            <button bindtap="orderDish" data-id="{{item._id}}" class="btn order">点菜</button>
+            <button bindtap="goToDetail" data-id="{{item._id}}" class="btn detail">详情</button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  <view wx:if="{{!loading && recipeList.length === 0}}" class="empty">暂无数据</view>
+</view>

@@ -1,0 +1,47 @@
+<view class="container">
+  <image src="{{recipe.coverUrl}}" mode="widthFix" class="cover-img"></image>
+
+  <view class="info-section">
+    <view class="header-info">
+      <text class="recipe-name">{{recipe.name}}</text>
+      <view class="action-buttons">
+        <view class="like-button {{hasLiked ? 'liked' : ''}}" bindtap="toggleLike">
+          <text class="like-icon">{{hasLiked ? '❤️' : '🤍'}}</text>
+          <text class="like-count">{{recipe.likeCount || 0}}</text>
+        </view>
+        <button class="edit-button" bindtap="goToEdit">编辑</button>
+      </view>
+    </view>
+
+    <view class="tags">
+      <text class="tag">{{recipe.tags.taste}}</text>
+      <text class="tag">{{recipe.tags.meat}}</text>
+      <text class="tag">{{recipe.tags.difficulty}}</text>
+    </view>
+
+    <view class="ingredients">
+      <text class="section-title">原料：</text>
+      <view class="ingredients-list">
+        <block wx:for="{{recipe.ingredients}}" wx:key="index">
+          <view class="ingredient-item">
+            <text class="ingredient-name">{{item.name}}</text>
+            <text class="ingredient-amount">{{item.amount}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="steps">
+      <text class="section-title">制作步骤：</text>
+      <view class="steps-list">
+        <block wx:for="{{recipe.steps}}" wx:key="index">
+          <view class="step-item">
+            <text class="step-number">{{index + 1}}.</text>
+            <text class="step-desc">{{item.description}}</text>
+            <image src="{{item.image}}" mode="widthFix" class="step-img" wx:if="{{item.image}}"></image>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>
