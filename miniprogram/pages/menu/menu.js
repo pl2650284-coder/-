@@ -6,11 +6,25 @@ Page({
     touchStartX: 0,
     touchStartY: 0,
     touchStartTime: 0,
-    cartCount: 0 // 购物车数量
+    cartCount: 0, // 购物车数量
+    showRandomModal: false, // 是否显示随机选菜模态框
+    randomLoading: false, // 随机推荐加载状态
+    selectedFilters: {
+      mealTime: '',
+      taste: '',
+      meat: '',
+      difficulty: '',
+      type: ''
+    }
   },
 
   onLoad() {
     this.loadRecipes();
+    this.updateCartCount();
+  },
+
+  onShow() {
+    this.updateCartCount();
   },
 
   loadRecipes() {
@@ -317,37 +331,82 @@ Page({
     this.setData({ cartCount: cartItems.length });
   },
 
-  // 增加到购物车（与主页同步）
-  addToCart(e) {
-    const recipe = e.currentTarget.dataset.recipe;
-    wx.showModal({
-      title: '加入购物车',
-      content: `确定将「${recipe.name}」加入购物车吗？`,
-      success: (res) => {
-        if (res.confirm) {
-          // 添加到购物清单
-          const newItem = {
-            _id: 'cart_' + Date.now(),
-            name: recipe.name,
-            isPurchased: false,
-            recipeId: recipe._id,
-            addTime: new Date().toLocaleString('zh-CN')
-          };
-
-          // 更新本地购物车数据
-          const currentCart = wx.getStorageSync('shoppingCart') || [];
-          currentCart.push(newItem);
-          wx.setStorageSync('shoppingCart', currentCart);
-
-          // 更新购物车数量
-          this.updateCartCount();
-
-          wx.showToast({
-            title: '已加入购物车',
-            icon: 'success'
-          });
-        }
+  // 显示随机选菜模态框
+  showRandomRecipeModal() {
+    this.setData({
+      showRandomModal: true,
+      randomLoading: false,
+      selectedFilters: {
+        mealTime: '',
+        taste: '',
+        meat: '',
+        difficulty: '',
+        type: ''
       }
+    });
+  },
+
+  // 隐藏随机选菜模态框
+  hideRandomModal() {
+    this.setData({ showRandomModal: false });
+  },
+
+  // 随机选菜
+  getRandomRecipes() {
+    this.setData({ randomLoading: true });
+    const filters = this.data.selectedFilters;
+
+    wx.cloud.callFunction({
+      name: 'getRandomRecipes',
+      data: { filters: filters }
+    }).then(res => {
+      const randomRecipes = (res.result && res.result.data) || [];
+
+      if (randomRecipes.length > 0) {
+        const singleResult = randomRecipes[0];
+        wx.navigateTo({
+          url: `/pages/randomResult/randomResult?recipe=${encodeURIComponent(JSON.stringify(singleResult))}`
+        });
+      } else {
+        wx.showToast({ title: '没有符合条件的菜谱', icon: 'none' });
+      }
+    }).catch(err => {
+      console.error('获取随机菜谱失败：', err);
+      this.setData({ randomLoading: false });
+      wx.showToast({ title: '获取失败', icon: 'none' });
+    });
+  },
+
+  // 处理筛选条件变化
+  onFilterChange(e) {
+    const filterType = e.currentTarget.dataset.filterType;
+    const selectedIndex = e.detail.value;
+    const filterOptions = {
+      mealTime: ['不限', '早餐', '午餐', '晚餐', '夜宵'],
+      taste: ['不限', '辣', '甜', '酸', '咸', '清淡'],
+      meat: ['不限', '荤', '素', '混合'],
+      difficulty: ['不限', '简单', '中等', '困难'],
+      type: ['不限', '家常菜', '汤羹', '主食', '小吃', '烘焙']
+    };
+
+    const selectedValue = filterOptions[filterType][selectedIndex];
+    const selectedFilters = this.data.selectedFilters;
+    selectedFilters[filterType] = selectedValue === '不限' ? '' : selectedValue;
+    this.setData({ selectedFilters });
+  },
+
+  // 阻止模态框内容区域点击事件冒泡
+  preventModalTap(e) {
+    if (e && typeof e.stopPropagation === 'function') {
+      e.stopPropagation();
+    }
+    return false;
+  },
+
+  // 跳转到添加菜谱页
+  goToAddRecipe() {
+    wx.navigateTo({
+      url: '/pages/add/add'
     });
   }
 });

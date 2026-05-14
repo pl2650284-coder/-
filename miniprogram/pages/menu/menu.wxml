@@ -9,18 +9,6 @@
     />
   </view>
 
-  <!-- 购物车按钮（美团风格） -->
-  <view class="cart-container">
-    <view class="cart-button" bindtap="goToCart" wx:if="{{cartCount > 0}}">
-      <view class="cart-icon">🛒</view>
-      <view class="cart-count">{{cartCount}}</view>
-    </view>
-    <view class="cart-empty" bindtap="goToCart" wx:else>
-      <view class="cart-icon">🛒</view>
-      <text class="cart-text">购物车</text>
-    </view>
-  </view>
-
   <!-- 菜品列表（从搜索框下方开始排列） -->
   <view class="recipe-list">
     <block wx:for="{{recipeList}}" wx:key="_id">
@@ -75,4 +63,69 @@
 
   <view wx:if="{{loading}}" class="loading">加载中...</view>
   <view wx:if="{{!loading && recipeList.length === 0}}" class="empty">暂无数据</view>
+
+  <!-- 固定按钮区域 -->
+  <view class="fixed-buttons">
+    <view class="button-item add-button" bindtap="goToAddRecipe">
+      <text class="button-icon">+</text>
+    </view>
+    <view class="button-item random-button" bindtap="showRandomRecipeModal">
+      <text class="button-icon">🎲</text>
+    </view>
+    <view class="button-item cart-button" bindtap="goToCart">
+      <text class="button-icon">🛒</text>
+      <view class="cart-count" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+    </view>
+  </view>
+
+  <!-- 随机选菜模态框 -->
+  <view class="modal" wx:if="{{showRandomModal}}" bindtap="hideRandomModal">
+    <view class="modal-content" bindtap="preventModalTap">
+      <view class="modal-header">
+        <text class="modal-title">随机选菜</text>
+        <image class="close-icon" src="/images/close.png" mode="aspectFit" bindtap="hideRandomModal"></image>
+      </view>
+
+      <view class="filter-section">
+        <view class="filter-item">
+          <text class="filter-label">用餐时段：</text>
+          <picker mode="selector" range="{{['不限', '早餐', '午餐', '晚餐', '夜宵']}}" bindchange="onFilterChange" data-filter-type="mealTime">
+            <view class="filter-value">{{selectedFilters.mealTime || '不限'}}</view>
+          </picker>
+        </view>
+
+        <view class="filter-item">
+          <text class="filter-label">口味：</text>
+          <picker mode="selector" range="{{['不限', '辣', '甜', '酸', '咸', '清淡']}}" bindchange="onFilterChange" data-filter-type="taste">
+            <view class="filter-value">{{selectedFilters.taste || '不限'}}</view>
+          </picker>
+        </view>
+
+        <view class="filter-item">
+          <text class="filter-label">荤素属性：</text>
+          <picker mode="selector" range="{{['不限', '荤', '素', '混合']}}" bindchange="onFilterChange" data-filter-type="meat">
+            <view class="filter-value">{{selectedFilters.meat || '不限'}}</view>
+          </picker>
+        </view>
+
+        <view class="filter-item">
+          <text class="filter-label">制作难度：</text>
+          <picker mode="selector" range="{{['不限', '简单', '中等', '困难']}}" bindchange="onFilterChange" data-filter-type="difficulty">
+            <view class="filter-value">{{selectedFilters.difficulty || '不限'}}</view>
+          </picker>
+        </view>
+
+        <view class="filter-item">
+          <text class="filter-label">菜品类型：</text>
+          <picker mode="selector" range="{{['不限', '家常菜', '汤羹', '主食', '小吃', '烘焙']}}" bindchange="onFilterChange" data-filter-type="type">
+            <view class="filter-value">{{selectedFilters.type || '不限'}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <button class="random-btn" bindtap="getRandomRecipes">开始随机</button>
+
+      <view wx:if="{{randomLoading}}" class="loading">推荐中...</view>
+    </view>
+  </view>
 </view>

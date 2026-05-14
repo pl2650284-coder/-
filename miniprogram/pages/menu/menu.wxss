@@ -5,7 +5,7 @@
   display: block;
   box-sizing: border-box;
   position: relative;
-  padding-bottom: 140rpx; /* 为购物车按钮留出空间 */
+  padding-bottom: 280rpx;
 }
 
 /* 搜索框样式 */
@@ -37,82 +37,6 @@
   color: #c6baab;
 }
 
-/* 购物车容器 */
-.cart-container {
-  position: fixed;
-  bottom: 30rpx;
-  right: 30rpx;
-  z-index: 999;
-}
-
-.cart-button {
-  position: relative;
-  width: 120rpx;
-  height: 120rpx;
-  background: linear-gradient(135deg, #ff6b35 0%, #ee7827 100%);
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 8rpx 20rpx rgba(238, 120, 39, 0.4);
-  animation: float 3s ease-in-out infinite;
-}
-
-.cart-icon {
-  font-size: 48rpx;
-  color: white;
-}
-
-.cart-count {
-  position: absolute;
-  top: -10rpx;
-  right: -10rpx;
-  background: #ff4757;
-  color: white;
-  font-size: 20rpx;
-  font-weight: bold;
-  min-width: 36rpx;
-  height: 36rpx;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 2rpx 8rpx rgba(255, 71, 87, 0.4);
-}
-
-.cart-empty {
-  width: 100rpx;
-  height: 100rpx;
-  background: #816c62;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 4rpx 12rpx rgba(129, 108, 98, 0.3);
-}
-
-.cart-empty .cart-icon {
-  font-size: 40rpx;
-  color: white;
-  margin-bottom: 5rpx;
-}
-
-.cart-text {
-  font-size: 20rpx;
-  color: white;
-  font-weight: 500;
-}
-
-/* 购物车按钮浮动动画 */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10rpx);
-  }
-}
 
 /* 菜品列表 */
 .recipe-list {
@@ -349,4 +273,156 @@
   padding: 50rpx 0;
   color: #5d4e46;
   font-size: 28rpx;
+}
+
+/* 固定按钮区域 */
+.fixed-buttons {
+  position: fixed;
+  right: 30rpx;
+  bottom: 50rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+  z-index: 99;
+}
+
+.button-item {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.35);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.button-item:active {
+  transform: scale(0.9);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.25);
+}
+
+.button-icon {
+  font-size: 56rpx;
+  color: white;
+  font-weight: 400;
+}
+
+.add-button {
+  background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+}
+
+.random-button {
+  background: linear-gradient(135deg, #816C62 0%, #5D4E46 100%);
+}
+
+.cart-button {
+  background: linear-gradient(135deg, #FF6B35 0%, #EE7827 100%);
+}
+
+.cart-count {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  background: #FF4757;
+  color: white;
+  font-size: 22rpx;
+  font-weight: bold;
+  min-width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(255, 71, 87, 0.5);
+  border: 3rpx solid white;
+}
+
+/* 随机选菜模态框 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 85%;
+  background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #eee;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #5d4e46;
+}
+
+.close-icon {
+  width: 45rpx;
+  height: 45rpx;
+}
+
+.filter-section {
+  margin-bottom: 40rpx;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25rpx;
+  padding: 15rpx;
+  background-color: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.filter-label {
+  font-size: 30rpx;
+  color: #666;
+  width: 160rpx;
+  font-weight: 500;
+}
+
+.filter-value {
+  flex: 1;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #555;
+  border: 1rpx solid #e0e0e0;
+  text-align: center;
+}
+
+.random-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+  color: white;
+  border: none;
+  padding: 25rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 16rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 6rpx 12rpx rgba(238, 120, 39, 0.3);
 }
