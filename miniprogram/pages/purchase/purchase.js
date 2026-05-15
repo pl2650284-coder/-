@@ -1,31 +1,107 @@
 // pages/purchase/purchase.js
+const FamilySync = require('../../utils/familySync.js');
+
 Page({
   data: {
     shoppingList: [],
     loading: true,
     touchStartX: 0,
     touchStartY: 0,
-    touchStartTime: 0 // 记录触摸开始时间
+    touchStartTime: 0, // 记录触摸开始时间
+    myFamily: null,
+    dataListener: null
   },
 
   onLoad() {
+    this.checkFamilyStatus();
     this.loadShoppingList();
   },
 
-  loadShoppingList() {
+  onShow() {
+    // 开始监听家庭数据变化
+    this.startFamilyDataListener();
+  },
+
+  onHide() {
+    // 停止监听
+    this.stopFamilyDataListener();
+  },
+
+  onUnload() {
+    // 停止监听
+    this.stopFamilyDataListener();
+  },
+
+  // 检查家庭组状态
+  checkFamilyStatus() {
+    const family = FamilySync.getCurrentFamily();
+    this.setData({ myFamily: family });
+  },
+
+  // 开始监听家庭数据变化
+  startFamilyDataListener() {
+    if (this.data.myFamily) {
+      this.data.dataListener = FamilySync.startFamilyDataListener((familyData) => {
+        if (familyData.shoppingList) {
+          const shoppingListWithTouch = familyData.shoppingList.map(item => ({
+            ...item,
+            translateX: 0,
+            showButtons: false,
+            transition: 'transform 0.3s ease',
+            backgroundTransition: ''
+          }));
+          this.setData({ shoppingList: shoppingListWithTouch });
+        }
+      });
+    }
+  },
+
+  // 停止监听
+  stopFamilyDataListener() {
+    if (this.data.dataListener) {
+      clearInterval(this.data.dataListener);
+      this.setData({ dataListener: null });
+    }
+  },
+
+  async loadShoppingList() {
     this.setData({ loading: true });
+
+    // 优先尝试从家庭组加载
+    if (this.data.myFamily) {
+      try {
+        const familyList = await FamilySync.getFamilyShoppingList();
+        if (familyList && familyList.length > 0) {
+          const shoppingListWithTouch = familyList.map(item => ({
+            ...item,
+            translateX: 0,
+            showButtons: false,
+            transition: 'transform 0.3s ease',
+            backgroundTransition: ''
+          }));
+          this.setData({
+            shoppingList: shoppingListWithTouch,
+            loading: false
+          });
+          return;
+        }
+      } catch (e) {
+        console.log('从家庭组加载失败，尝试云函数');
+      }
+    }
+
+    // 从云函数加载
     wx.cloud.callFunction({
       name: 'getShoppingList',
       data: {}
     }).then(res => {
       const shoppingList = (res.result && res.result.data) || [];
-      // 为每个采购项添加滑动相关属性
       const shoppingListWithTouch = shoppingList.map(item => ({
         ...item,
         translateX: 0,
         showButtons: false,
         transition: 'transform 0.3s ease',
-        backgroundTransition: '' // 用于背景颜色过渡
+        backgroundTransition: ''
       }));
       this.setData({
         shoppingList: shoppingListWithTouch,
@@ -179,6 +255,26 @@ Page({
       setTimeout(() => {
         // 切换采购状态
         const isPurchased = !currentItem.isPurchased;
+
+        // 回到原始位置并更新状态
+        const finalShoppingList = this.data.shoppingList.map(item => {
+          if (item._id === itemId) {
+            return {
+              ...item,
+              isPurchased: isPurchased,
+              translateX: 0, // 回到原始位置
+              backgroundTransition: '', // 重置背景过渡
+              transition: 'transform 0.2s ease'
+            };
+          }
+          return item;
+        });
+
+        this.setData({ shoppingList: finalShoppingList });
+
+        // 同步到家庭组
+        this.syncToFamily();
+
         // 更新数据库中的状态
         wx.cloud.callFunction({
           name: 'updateShoppingItem',
@@ -195,24 +291,7 @@ Page({
           }
         }).catch(err => {
           console.error('更新采购状态失败：', err);
-          wx.showToast({ title: '操作失败', icon: 'none' });
         });
-        
-        // 回到原始位置并更新状态
-        const finalShoppingList = this.data.shoppingList.map(item => {
-          if (item._id === itemId) {
-            return {
-              ...item,
-              isPurchased: isPurchased,
-              translateX: 0, // 回到原始位置
-              backgroundTransition: '', // 重置背景过渡
-              transition: 'transform 0.2s ease'
-            };
-          }
-          return item;
-        });
-        
-        this.setData({ shoppingList: finalShoppingList });
       }, 150);
     } else {
       // 回到原始位置
@@ -246,11 +325,14 @@ Page({
             isPurchased: false,
             isCustom: true
           };
-          
+
           this.setData({
             shoppingList: [...this.data.shoppingList, newItem]
           });
-          
+
+          // 同步到家庭组
+          this.syncToFamily();
+
           wx.showToast({ title: '添加成功', icon: 'success' });
         }
       }
@@ -291,7 +373,7 @@ Page({
               });
             } else {
               wx.showToast({
-                title: res.result?.message || '添加失败',
+                title: (res.result && res.result.message) || '添加失败',
                 icon: 'none'
               });
             }
@@ -361,6 +443,57 @@ Page({
     });
   },
 
+  // 切换采购状态
+  togglePurchased(e) {
+    const itemId = e.currentTarget.dataset.id;
+    const shoppingList = this.data.shoppingList;
+    const item = shoppingList.find(i => i._id === itemId);
+
+    if (item) {
+      const newStatus = !item.isPurchased;
+
+      // 更新本地数据
+      const updatedList = shoppingList.map(i => {
+        if (i._id === itemId) {
+          return { ...i, isPurchased: newStatus };
+        }
+        return i;
+      });
+
+      this.setData({ shoppingList: updatedList });
+
+      // 同步到家庭组
+      this.syncToFamily();
+
+      // 更新数据库
+      wx.cloud.callFunction({
+        name: 'updateShoppingItem',
+        data: {
+          itemId: itemId,
+          isPurchased: newStatus
+        }
+      }).catch(err => {
+        console.error('更新采购状态失败：', err);
+      });
+
+      wx.showToast({
+        title: newStatus ? '已标记为已采购' : '已取消采购标记',
+        icon: 'success'
+      });
+    }
+  },
+
+  // 同步到家庭组
+  syncToFamily() {
+    if (this.data.myFamily) {
+      const listToSync = this.data.shoppingList.map(item => {
+        const { translateX, showButtons, transition, backgroundTransition, ...rest } = item;
+        return rest;
+      });
+      FamilySync.syncShoppingList(listToSync);
+    }
+  },
+
   // 清空已采购物品
   clearCompletedItems() {
     const completedItems = this.data.shoppingList.filter(item => item.isPurchased);
@@ -381,6 +514,8 @@ Page({
           this.setData({
             shoppingList: updatedList
           });
+          // 同步到家庭组
+          this.syncToFamily();
           wx.showToast({
             title: `已清空${completedItems.length}项`,
             icon: 'success'

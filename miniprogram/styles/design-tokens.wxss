@@ -1,0 +1,130 @@
+/*
+ * DESIGN.md - Apple Style Design System
+ * 阿尔法版本
+ */
+
+/* ========== 颜色系统 ========== */
+:root {
+  /* 品牌与强调色 */
+  --primary: #0066cc;
+  --primary-focus: #0071e3;
+  --primary-on-dark: #2997ff;
+
+  /* 表面 */
+  --canvas: #ffffff;
+  --canvas-parchment: #f5f5f7;
+  --surface-pearl: #fafafc;
+  --surface-tile-1: #272729;
+  --surface-tile-2: #2a2a2c;
+  --surface-tile-3: #252527;
+  --surface-black: #000000;
+  --surface-chip-translucent: #d2d2d7;
+
+  /* 文本 */
+  --ink: #1d1d1f;
+  --body: #1d1d1f;
+  --body-on-dark: #ffffff;
+  --body-muted: #cccccc;
+  --ink-muted-80: #333333;
+  --ink-muted-48: #7a7a7a;
+
+  /* 分隔线 */
+  --divider-soft: #f0f0f0;
+  --hairline: #e0e0e0;
+}
+
+/* ========== 排版系统 ========== */
+:root {
+  /* 字体家族 */
+  --font-display: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* 字号 */
+  --font-size-hero-display: 56px;
+  --font-size-display-lg: 40px;
+  --font-size-display-md: 34px;
+  --font-size-lead: 28px;
+  --font-size-lead-airy: 24px;
+  --font-size-tagline: 21px;
+  --font-size-body-strong: 17px;
+  --font-size-body: 17px;
+  --font-size-dense-link: 17px;
+  --font-size-caption: 14px;
+  --font-size-caption-strong: 14px;
+  --font-size-button-large: 18px;
+  --font-size-button-utility: 14px;
+  --font-size-fine-print: 12px;
+  --font-size-micro-legal: 10px;
+  --font-size-nav-link: 12px;
+
+  /* 字重 */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* 行高 */
+  --line-height-hero-display: 1.07;
+  --line-height-display-lg: 1.10;
+  --line-height-display-md: 1.47;
+  --line-height-lead: 1.14;
+  --line-height-lead-airy: 1.50;
+  --line-height-tagline: 1.19;
+  --line-height-body-strong: 1.24;
+  --line-height-body: 1.47;
+  --line-height-dense-link: 2.41;
+  --line-height-caption: 1.43;
+  --line-height-caption-strong: 1.29;
+  --line-height-button-large: 1.00;
+  --line-height-button-utility: 1.29;
+  --line-height-fine-print: 1.00;
+  --line-height-micro-legal: 1.30;
+  --line-height-nav-link: 1.00;
+
+  /* 字间距 (负字间距用于Apple风格) */
+  --letter-spacing-hero-display: -0.28px;
+  --letter-spacing-display-lg: 0;
+  --letter-spacing-display-md: -0.374px;
+  --letter-spacing-lead: 0.196px;
+  --letter-spacing-lead-airy: 0;
+  --letter-spacing-tagline: 0.231px;
+  --letter-spacing-body-strong: -0.374px;
+  --letter-spacing-body: -0.374px;
+  --letter-spacing-dense-link: 0;
+  --letter-spacing-caption: -0.224px;
+  --letter-spacing-caption-strong: -0.224px;
+  --letter-spacing-button-large: 0;
+  --letter-spacing-button-utility: -0.224px;
+  --letter-spacing-fine-print: -0.12px;
+  --letter-spacing-micro-legal: -0.08px;
+  --letter-spacing-nav-link: -0.12px;
+}
+
+/* ========== 圆角系统 ========== */
+:root {
+  --rounded-none: 0px;
+  --rounded-xs: 5px;
+  --rounded-sm: 8px;
+  --rounded-md: 11px;
+  --rounded-lg: 18px;
+  --rounded-pill: 9999px;
+  --rounded-full: 9999px;
+}
+
+/* ========== 间距系统 ========== */
+:root {
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 17px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  --spacing-section: 80px;
+}
+
+/* ========== 阴影系统 ========== */
+:root {
+  /* 仅用于产品图片的单一阴影 */
+  --shadow-product: rgba(0, 0, 0, 0.22) 3px 5px 30px 0;
+}

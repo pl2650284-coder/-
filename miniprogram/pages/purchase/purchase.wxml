@@ -1,34 +1,73 @@
+<!-- Apple Style 采购页 -->
 <view class="container">
-  <view class="header">
-    <text class="title">采购清单</text>
+  <!-- 深色标题图块 -->
+  <view class="product-tile-dark">
+    <view class="tile-content">
+      <text class="tile-title-on-dark">采购清单</text>
+      <text class="tile-lead-on-dark">管理你的购物清单</text>
+    </view>
   </view>
-  
-  <view class="shopping-list">
-    <block wx:for="{{shoppingList}}" wx:key="_id">
-      <view class="shopping-item-wrapper">
-        <view class="shopping-item {{item.isPurchased ? 'purchased' : ''}}" 
-              data-id="{{item._id}}" 
-              bindtouchstart="touchStart"
-              bindtouchmove="touchMove"
-              bindtouchend="touchEnd"
-              bindlongpress="longPressDelete"
-              style="transform: translateX({{item.translateX}}rpx); transition: {{item.transition}}; {{item.backgroundTransition ? 'background: ' + item.backgroundTransition : ''}}">
-          <text class="item-name">{{item.name}}</text>
-          <text class="item-status">{{item.isPurchased ? '已采购' : '未采购'}}</text>
-        </view>
-        <view class="delete-button" bindtap="deleteItem" data-id="{{item._id}}">删除</view>
+
+  <!-- 采购列表 - 白色 -->
+  <view class="product-tile-light">
+    <view class="tile-content">
+      <view class="shopping-list">
+        <block wx:for="{{shoppingList}}" wx:key="_id">
+          <view class="shopping-item-wrapper">
+            <view class="shopping-item {{item.isPurchased ? 'purchased' : ''}}"
+                  data-id="{{item._id}}"
+                  bindtouchstart="touchStart"
+                  bindtouchmove="touchMove"
+                  bindtouchend="touchEnd"
+                  bindlongpress="longPressDelete"
+                  style="transform: translateX({{item.translateX}}rpx); transition: {{item.transition}};">
+
+              <view class="item-check" bindtap="togglePurchased" data-id="{{item._id}}" catchtap="true">
+                <view class="check-circle {{item.isPurchased ? 'checked' : ''}}">
+                  <text wx:if="{{item.isPurchased}}" class="check-mark">✓</text>
+                </view>
+              </view>
+
+              <view class="item-info">
+                <text class="item-name">{{item.name}}</text>
+                <text class="item-status">{{item.isPurchased ? '已采购' : '未采购'}}</text>
+              </view>
+
+              <view class="item-swipe-hint">
+                <text class="swipe-icon">→</text>
+              </view>
+            </view>
+
+            <view class="delete-button" bindtap="deleteItem" data-id="{{item._id}}">
+              <text class="delete-icon">🗑️</text>
+            </view>
+          </view>
+        </block>
       </view>
-    </block>
+    </view>
   </view>
-  
+
+  <!-- 加载和空状态 -->
   <view wx:if="{{loading}}" class="loading">加载中...</view>
   <view wx:if="{{!loading && shoppingList.length === 0}}" class="empty">暂无采购项</view>
-  
+
   <!-- 操作按钮区域 -->
-  <view class="action-buttons">
-    <button class="action-btn add-btn" bindtap="addCustomItem">添加采购物品</button>
-    <button class="action-btn batch-add-btn" bindtap="batchAddItems">批量添加</button>
-    <button class="action-btn clear-completed-btn" bindtap="clearCompletedItems">清空已采购</button>
-    <button class="action-btn clear-btn" bindtap="clearAllItems">清空全部</button>
+  <view class="product-tile-parchment">
+    <view class="tile-content">
+      <view class="action-buttons">
+        <view class="action-btn add-btn" bindtap="addCustomItem">
+          <text class="action-btn-text">添加采购物品</text>
+        </view>
+        <view class="action-btn batch-add-btn" bindtap="batchAddItems">
+          <text class="action-btn-text">批量添加</text>
+        </view>
+        <view class="action-btn secondary clear-completed-btn" bindtap="clearCompletedItems">
+          <text class="action-btn-text">清空已采购</text>
+        </view>
+        <view class="action-btn secondary clear-btn" bindtap="clearAllItems">
+          <text class="action-btn-text">清空全部</text>
+        </view>
+      </view>
+    </view>
   </view>
 </view>

@@ -92,7 +92,7 @@ Page({
         });
       } else {
         wx.showToast({
-          title: res.result?.message || '操作失败',
+          title: (res.result && res.result.message) || '操作失败',
           icon: 'none'
         });
       }

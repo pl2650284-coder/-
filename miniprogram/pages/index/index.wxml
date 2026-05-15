@@ -1,112 +1,75 @@
+<!-- Apple Style 首页 -->
 <view class="container">
-  <!-- 轮播图和分类导航容器 -->
-  <view class="swiper-category-container">
-    <!-- 顶部轮播图 -->
-    <swiper
-      class="swiper"
-      indicator-dots="{{true}}"
-      autoplay="{{true}}"
-      interval="5000"
-      duration="1000"
-      circular="{{true}}"
-      previous-margin="20rpx"
-      next-margin="20rpx"
-    >
-      <block wx:for="{{swiperList}}" wx:key="id">
-        <swiper-item>
-          <image src="{{item.url}}" class="swiper-image" mode="aspectFill" />
-          <view class="swiper-title" wx:if="{{item.title}}">{{item.title}}</view>
-        </swiper-item>
-      </block>
-    </swiper>
+  <!-- 产品图块 - 深色 (展示今日推荐) -->
+  <view class="product-tile-dark">
+    <view class="tile-content">
+      <text class="tile-title-on-dark">今日推荐</text>
+      <text class="tile-lead-on-dark">发现美味，从这里开始</text>
 
-    <!-- 分类导航栏 -->
-    <view class="category-nav">
-      <view class="category-item {{activeCategory === 'mostEaten' ? 'active' : ''}}"
-            data-category="mostEaten"
-            bindtap="switchCategory">
-        <image class="category-icon" src="/images/default-cover.png" mode="aspectFill"></image>
-        <text class="category-text">最常吃</text>
-      </view>
-      <view class="category-item {{activeCategory === 'recentlyAdded' ? 'active' : ''}}"
-            data-category="recentlyAdded"
-            bindtap="switchCategory">
-        <image class="category-icon" src="/images/default-cover.png" mode="aspectFill"></image>
-        <text class="category-text">想吃榜</text>
-      </view>
-      <view class="category-item {{activeCategory === 'quickSimple' ? 'active' : ''}}"
-            data-category="quickSimple"
-            bindtap="switchCategory">
-        <image class="category-icon" src="/images/default-cover.png" mode="aspectFill"></image>
-        <text class="category-text">简快菜</text>
+      <!-- 轮播图 -->
+      <swiper class="hero-swiper" indicator-dots autoplay interval="5000" duration="1000" circular>
+        <block wx:for="{{swiperList}}" wx:key="id">
+          <swiper-item>
+            <image class="hero-image" src="{{item.url}}" mode="aspectFill"></image>
+            <view class="hero-overlay">
+              <text class="hero-title">{{item.title}}</text>
+            </view>
+          </swiper-item>
+        </block>
+      </swiper>
+    </view>
+  </view>
+
+  <!-- 分类导航 - 羊皮纸色 -->
+  <view class="product-tile-parchment">
+    <view class="tile-content">
+      <text class="tile-title">发现美食</text>
+      <text class="tile-lead">根据你的喜好浏览</text>
+
+      <view class="category-nav">
+        <view class="category-item {{activeCategory === 'mostEaten' ? 'active' : ''}}" data-category="mostEaten" bindtap="switchCategory">
+          <view class="category-icon-wrapper">
+            <text class="category-emoji">🍽️</text>
+          </view>
+          <text class="category-text">最常吃</text>
+        </view>
+
+        <view class="category-item {{activeCategory === 'recentlyAdded' ? 'active' : ''}}" data-category="recentlyAdded" bindtap="switchCategory">
+          <view class="category-icon-wrapper">
+            <text class="category-emoji">✨</text>
+          </view>
+          <text class="category-text">想吃榜</text>
+        </view>
+
+        <view class="category-item {{activeCategory === 'quickSimple' ? 'active' : ''}}" data-category="quickSimple" bindtap="switchCategory">
+          <view class="category-icon-wrapper">
+            <text class="category-emoji">⚡</text>
+          </view>
+          <text class="category-text">简快菜</text>
+        </view>
       </view>
     </view>
+  </view>
 
-    <!-- 菜品列表 -->
-    <view class="recipes-container">
-      <!-- 左侧菜品栏 -->
-      <view class="left-column">
+  <!-- 菜谱网格 - 白色 -->
+  <view class="product-tile-light">
+    <view class="tile-content">
+      <text class="tile-title">{{getCategoryTitle()}}</text>
+      <text class="tile-lead">{{getCategorySubtitle()}}</text>
+
+      <view class="recipes-grid">
         <block wx:for="{{filteredRecipes}}" wx:key="_id">
-          <view wx:if="{{index % 2 === 0}}" class="recipe-item-wrapper">
-            <view class="recipe-item {{isShaking ? 'shake' : ''}}"
-                  data-id="{{item._id}}"
-                  bindtouchstart="touchStart"
-                  bindtouchmove="touchMove"
-                  bindtouchend="touchEnd"
-                  bindlongpress="handleLongPress"
-                  style="transform: translateX({{item.translateX}}rpx); transition: {{item.transition}}; will-change: transform;">
-              <image class="recipe-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
-              <view class="recipe-info">
-                <!-- 只保留一个菜品名称显示 -->
-                <text class="recipe-name">{{item.name || '默认菜名'}}</text>
-                <view class="recipe-tags">
-                  <text class="tag">{{item.tags.taste}}</text>
-                  <text class="tag">{{item.tags.difficulty}}</text>
-                </view>
-              </view>
-              <!-- 圆形删除按钮 -->
-              <view wx:if="{{isEditing}}" class="delete-button-circle" bindtap="deleteRecipeByButton" data-id="{{item._id}}">
-                <text class="delete-minus">-</text>
-              </view>
-              <view class="delete-button" bindtap="deleteRecipe" data-id="{{item._id}}">删除</view>
-              <!-- 加入购物车按钮 -->
-              <view class="add-to-cart" bindtap="addToCart" data-recipe="{{item}}">
-                <text class="cart-icon">🛒</text>
+          <view class="recipe-card" bindtap="goToDetail" data-id="{{item._id}}">
+            <image class="recipe-card-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
+            <view class="recipe-card-info">
+              <text class="recipe-card-name">{{item.name}}</text>
+              <view class="recipe-card-tags">
+                <text wx:if="{{item.tags.taste}}" class="recipe-tag">{{item.tags.taste}}</text>
+                <text wx:if="{{item.tags.difficulty}}" class="recipe-tag">{{item.tags.difficulty}}</text>
               </view>
             </view>
-          </view>
-        </block>
-      </view>
-
-      <!-- 右侧菜品栏 -->
-      <view class="right-column">
-        <block wx:for="{{filteredRecipes}}" wx:key="_id">
-          <view wx:if="{{index % 2 === 1}}" class="recipe-item-wrapper">
-            <view class="recipe-item {{isShaking ? 'shake' : ''}}"
-                  data-id="{{item._id}}"
-                  bindtouchstart="touchStart"
-                  bindtouchmove="touchMove"
-                  bindtouchend="touchEnd"
-                  bindlongpress="handleLongPress"
-                  style="transform: translateX({{item.translateX}}rpx); transition: {{item.transition}}; will-change: transform;">
-              <image class="recipe-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
-              <view class="recipe-info">
-                <!-- 只保留一个菜品名称显示 -->
-                <text class="recipe-name">{{item.name || '默认菜名'}}</text>
-                <view class="recipe-tags">
-                  <text class="tag">{{item.tags.taste}}</text>
-                  <text class="tag">{{item.tags.difficulty}}</text>
-                </view>
-              </view>
-              <!-- 圆形删除按钮 -->
-              <view wx:if="{{isEditing}}" class="delete-button-circle" bindtap="deleteRecipeByButton" data-id="{{item._id}}">
-                <text class="delete-minus">-</text>
-              </view>
-              <view class="delete-button" bindtap="deleteRecipe" data-id="{{item._id}}">删除</view>
-              <!-- 加入购物车按钮 -->
-              <view class="add-to-cart" bindtap="addToCart" data-recipe="{{item}}">
-                <text class="cart-icon">🛒</text>
-              </view>
+            <view class="recipe-card-action" catchtap="addToCart" data-recipe="{{item}}">
+              <text class="cart-icon">🛒</text>
             </view>
           </view>
         </block>
@@ -114,8 +77,9 @@
     </view>
   </view>
 
+  <!-- 加载和空状态 -->
   <view wx:if="{{loading}}" class="loading">加载中...</view>
-  <view wx:if="{{!loading && filteredRecipes.length === 0}}" class="empty">暂无推荐</view>
+  <view wx:if="{{!loading && filteredRecipes.length === 0}}" class="empty">暂无菜谱</view>
 
   <!-- 固定按钮区域 -->
   <view class="fixed-buttons" wx:if="{{!isEditing}}">
@@ -132,54 +96,56 @@
   </view>
 
   <!-- 随机选菜模态框 -->
-  <view class="modal" wx:if="{{showRandomModal}}" bindtap="hideRandomModal">
-    <view class="modal-content" bindtap="preventModalTap">
+  <view class="modal-overlay" wx:if="{{showRandomModal}}" bindtap="hideRandomModal">
+    <view class="modal-content" catchtap="preventModalTap">
       <view class="modal-header">
         <text class="modal-title">随机选菜</text>
-        <image class="close-icon" src="/images/close.png" mode="aspectFit" bindtap="hideRandomModal"></image>
+        <view class="modal-close" bindtap="hideRandomModal">
+          <text class="close-icon">✕</text>
+        </view>
       </view>
 
       <view class="filter-section">
         <view class="filter-item">
-          <text class="filter-label">用餐时段：</text>
+          <text class="filter-label">用餐时段</text>
           <picker mode="selector" range="{{['不限', '早餐', '午餐', '晚餐', '夜宵']}}" bindchange="onFilterChange" data-filter-type="mealTime">
             <view class="filter-value">{{selectedFilters.mealTime || '不限'}}</view>
           </picker>
         </view>
 
         <view class="filter-item">
-          <text class="filter-label">口味：</text>
+          <text class="filter-label">口味</text>
           <picker mode="selector" range="{{['不限', '辣', '甜', '酸', '咸', '清淡']}}" bindchange="onFilterChange" data-filter-type="taste">
             <view class="filter-value">{{selectedFilters.taste || '不限'}}</view>
           </picker>
         </view>
 
         <view class="filter-item">
-          <text class="filter-label">荤素属性：</text>
+          <text class="filter-label">荤素属性</text>
           <picker mode="selector" range="{{['不限', '荤', '素', '混合']}}" bindchange="onFilterChange" data-filter-type="meat">
             <view class="filter-value">{{selectedFilters.meat || '不限'}}</view>
           </picker>
         </view>
 
         <view class="filter-item">
-          <text class="filter-label">制作难度：</text>
+          <text class="filter-label">制作难度</text>
           <picker mode="selector" range="{{['不限', '简单', '中等', '困难']}}" bindchange="onFilterChange" data-filter-type="difficulty">
             <view class="filter-value">{{selectedFilters.difficulty || '不限'}}</view>
           </picker>
         </view>
 
         <view class="filter-item">
-          <text class="filter-label">菜品类型：</text>
+          <text class="filter-label">菜品类型</text>
           <picker mode="selector" range="{{['不限', '家常菜', '汤羹', '主食', '小吃', '烘焙']}}" bindchange="onFilterChange" data-filter-type="type">
             <view class="filter-value">{{selectedFilters.type || '不限'}}</view>
           </picker>
         </view>
       </view>
 
-      <button class="random-btn" bindtap="getRandomRecipes">开始随机</button>
-
-      <view wx:if="{{randomLoading}}" class="loading">推荐中...</view>
-      <view wx:if="{{!randomLoading && randomRecipes.length === 0 && showRandomModal}}" class="empty">点击"开始随机"获取推荐</view>
+      <button class="random-btn" bindtap="getRandomRecipes">
+        <text wx:if="{{!randomLoading}}">开始随机</text>
+        <text wx:if="{{randomLoading}}">推荐中...</text>
+      </button>
     </view>
   </view>
 </view>

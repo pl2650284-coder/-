@@ -1,68 +1,82 @@
+<!-- Apple Style 点餐页 -->
 <view class="container">
-  <!-- 搜索框（置顶） -->
-  <view class="search-box">
-    <input
-      placeholder="搜索菜谱名称..."
-      class="search-input"
-      bindinput="onSearchInput"
-      value="{{searchKey}}"
-    />
+  <!-- 深色标题图块 -->
+  <view class="product-tile-dark">
+    <view class="tile-content">
+      <text class="tile-title-on-dark">开始点餐</text>
+      <text class="tile-lead-on-dark">选择你喜欢的美食</text>
+    </view>
   </view>
 
-  <!-- 菜品列表（从搜索框下方开始排列） -->
-  <view class="recipe-list">
-    <block wx:for="{{recipeList}}" wx:key="_id">
-      <view class="recipe-item-wrapper">
-        <view class="recipe-item" 
-              data-id="{{item._id}}"
-              bindtouchstart="touchStart"
-              bindtouchmove="touchMove"
-              bindtouchend="touchEnd"
-              style="transform: translateX({{item.translateX}}rpx); transition: {{item.transition}};">
-          <!-- 左侧图片区域（占60%宽度） -->
-          <view class="img-container" style="width: 60%;">
-            <image src="{{item.coverUrl}}" class="recipe-img" mode="aspectFill"></image>
-            <!-- 水印文字（初始隐藏） -->
-            <view class="watermark" style="opacity: {{item.showWatermark ? 1 : 0}}; transition: opacity 0.3s ease">
-              <view class="watermark-name">{{item.name}}</view>
-            </view>
-          </view>
+  <!-- 搜索区域 - 羊皮纸色 -->
+  <view class="product-tile-parchment">
+    <view class="tile-content">
+      <view class="search-container">
+        <input class="search-input" placeholder="搜索菜谱" placeholder-class="search-placeholder" bindinput="onSearchInput" value="{{searchKey}}">
+        </input>
+        <view class="search-icon">🔍</view>
+      </view>
+    </view>
+  </view>
 
-          <!-- 右侧信息和操作区域 -->
-          <view class="info-area">
-            <!-- 菜品名称和标签（滑动时隐藏） -->
-            <view class="dish-info" style="opacity: {{item.showInfoArea ? 1 : 0}}; transition: opacity 0.3s ease">
-              <view class="dish-name">{{item.name}}</view>
-              <view class="dish-tags">
-                <text wx:if="{{item.tags.taste}}" class="tag">{{item.tags.taste}}</text>
-                <text wx:if="{{item.tags.meat}}" class="tag">{{item.tags.meat}}</text>
-                <text wx:if="{{item.tags.difficulty}}" class="tag">{{item.tags.difficulty}}</text>
+  <!-- 菜谱列表 - 白色 -->
+  <view class="product-tile-light">
+    <view class="tile-content">
+      <view class="menu-list">
+        <block wx:for="{{recipeList}}" wx:key="_id">
+          <view class="menu-item">
+            <view class="menu-item-left">
+              <image class="menu-item-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
+              <view class="menu-item-watermark" wx:if="{{item.showWatermark}}">
+                <text class="watermark-text">{{item.name}}</text>
               </view>
             </view>
-            
-            <!-- 点菜按钮组（加号和减号） -->
-            <view class="order-buttons" 
-                  style="opacity: {{item.showOrderButton ? 1 : 0}}; transition: opacity 0.3s ease">
-              <button class="order-btn minus" bindtap="decreaseOrder" data-id="{{item._id}}">-</button>
-              <text class="order-count">{{item.orderCount || 0}}</text>
-              <button class="order-btn plus" bindtap="increaseOrder" data-id="{{item._id}}">+</button>
+
+            <view class="menu-item-right">
+              <view class="menu-item-info" wx:if="{{item.showInfoArea}}">
+                <text class="menu-item-name">{{item.name}}</text>
+                <view class="menu-item-tags">
+                  <text wx:if="{{item.tags.taste}}" class="menu-tag">{{item.tags.taste}}</text>
+                  <text wx:if="{{item.tags.meat}}" class="menu-tag">{{item.tags.meat}}</text>
+                  <text wx:if="{{item.tags.difficulty}}" class="menu-tag">{{item.tags.difficulty}}</text>
+                </view>
+              </view>
+
+              <view class="order-controls" wx:if="{{item.showOrderButton}}">
+                <view class="order-btn minus" bindtap="decreaseOrder" data-id="{{item._id}}">
+                  <text class="order-btn-text">−</text>
+                </view>
+                <text class="order-count">{{item.orderCount || 0}}</text>
+                <view class="order-btn plus" bindtap="increaseOrder" data-id="{{item._id}}">
+                  <text class="order-btn-text">+</text>
+                </view>
+              </view>
+
+              <!-- 滑动操作按钮 -->
+              <view class="menu-item-actions" wx:if="{{item.showButtons}}">
+                <view class="action-btn edit" bindtap="goToEdit" data-id="{{item._id}}">
+                  <text class="action-btn-text">编辑</text>
+                </view>
+                <view class="action-btn delete" bindtap="deleteRecipe" data-id="{{item._id}}">
+                  <text class="action-btn-text">删除</text>
+                </view>
+                <view class="action-btn order" bindtap="orderDish" data-id="{{item._id}}">
+                  <text class="action-btn-text">点餐</text>
+                </view>
+                <view class="action-btn detail" bindtap="goToDetail" data-id="{{item._id}}">
+                  <text class="action-btn-text">详情</text>
+                </view>
+              </view>
             </view>
           </view>
-          
-          <!-- 按钮组（初始隐藏，滑动时显示） -->
-          <view class="btn-group" style="opacity: {{item.showButtons ? 1 : 0}}; transition: opacity 0.3s ease;">
-            <button bindtap="goToEdit" data-id="{{item._id}}" class="btn edit">修改</button>
-            <button bindtap="deleteRecipe" data-id="{{item._id}}" class="btn delete">删除</button>
-            <button bindtap="orderDish" data-id="{{item._id}}" class="btn order">点菜</button>
-            <button bindtap="goToDetail" data-id="{{item._id}}" class="btn detail">详情</button>
-          </view>
-        </view>
+        </block>
       </view>
-    </block>
+    </view>
   </view>
 
+  <!-- 加载和空状态 -->
   <view wx:if="{{loading}}" class="loading">加载中...</view>
-  <view wx:if="{{!loading && recipeList.length === 0}}" class="empty">暂无数据</view>
+  <view wx:if="{{!loading && recipeList.length === 0}}" class="empty">暂无菜谱</view>
 
   <!-- 固定按钮区域 -->
   <view class="fixed-buttons">
@@ -79,53 +93,56 @@
   </view>
 
   <!-- 随机选菜模态框 -->
-  <view class="modal" wx:if="{{showRandomModal}}" bindtap="hideRandomModal">
-    <view class="modal-content" bindtap="preventModalTap">
+  <view class="modal-overlay" wx:if="{{showRandomModal}}" bindtap="hideRandomModal">
+    <view class="modal-content" catchtap="preventModalTap">
       <view class="modal-header">
         <text class="modal-title">随机选菜</text>
-        <image class="close-icon" src="/images/close.png" mode="aspectFit" bindtap="hideRandomModal"></image>
+        <view class="modal-close" bindtap="hideRandomModal">
+          <text class="close-icon">✕</text>
+        </view>
       </view>
 
       <view class="filter-section">
         <view class="filter-item">
-          <text class="filter-label">用餐时段：</text>
+          <text class="filter-label">用餐时段</text>
           <picker mode="selector" range="{{['不限', '早餐', '午餐', '晚餐', '夜宵']}}" bindchange="onFilterChange" data-filter-type="mealTime">
             <view class="filter-value">{{selectedFilters.mealTime || '不限'}}</view>
           </picker>
         </view>
 
         <view class="filter-item">
-          <text class="filter-label">口味：</text>
+          <text class="filter-label">口味</text>
           <picker mode="selector" range="{{['不限', '辣', '甜', '酸', '咸', '清淡']}}" bindchange="onFilterChange" data-filter-type="taste">
             <view class="filter-value">{{selectedFilters.taste || '不限'}}</view>
           </picker>
         </view>
 
         <view class="filter-item">
-          <text class="filter-label">荤素属性：</text>
+          <text class="filter-label">荤素属性</text>
           <picker mode="selector" range="{{['不限', '荤', '素', '混合']}}" bindchange="onFilterChange" data-filter-type="meat">
             <view class="filter-value">{{selectedFilters.meat || '不限'}}</view>
           </picker>
         </view>
 
         <view class="filter-item">
-          <text class="filter-label">制作难度：</text>
+          <text class="filter-label">制作难度</text>
           <picker mode="selector" range="{{['不限', '简单', '中等', '困难']}}" bindchange="onFilterChange" data-filter-type="difficulty">
             <view class="filter-value">{{selectedFilters.difficulty || '不限'}}</view>
           </picker>
         </view>
 
         <view class="filter-item">
-          <text class="filter-label">菜品类型：</text>
+          <text class="filter-label">菜品类型</text>
           <picker mode="selector" range="{{['不限', '家常菜', '汤羹', '主食', '小吃', '烘焙']}}" bindchange="onFilterChange" data-filter-type="type">
             <view class="filter-value">{{selectedFilters.type || '不限'}}</view>
           </picker>
         </view>
       </view>
 
-      <button class="random-btn" bindtap="getRandomRecipes">开始随机</button>
-
-      <view wx:if="{{randomLoading}}" class="loading">推荐中...</view>
+      <button class="random-btn" bindtap="getRandomRecipes">
+        <text wx:if="{{!randomLoading}}">开始随机</text>
+        <text wx:if="{{randomLoading}}">推荐中...</text>
+      </button>
     </view>
   </view>
 </view>

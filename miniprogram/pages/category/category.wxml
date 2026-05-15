@@ -11,7 +11,7 @@
 
   <view class="recipe-list">
     <block wx:for="{{recipeList}}" wx:key="_id">
-      <view class="recipe-item {{isEditing ? 'editing-mode' : ''}} {{draggedItem === item._id ? 'dragging' : ''}}" data-id="{{item._id}}" bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd" bindtap="handleTap" style="transform: {{draggedItem === item._id ? 'scale(1.05)' : 'scale(1)'}} opacity: {{draggedItem === item._id ? '0.8' : '1'}} transition: all 0.2s ease z-index: {{draggedItem === item._id ? '10' : '1'}}" catchtouchmove="true">
+      <view class="recipe-item {{isEditing ? 'editing-mode' : ''}} {{draggedItem === item._id ? 'dragging' : ''}}" data-id="{{item._id}}" bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd" bindtap="handleTap" style="transform: {{draggedItem === item._id ? 'scale(1.05)' : 'scale(1)'}}; opacity: {{draggedItem === item._id ? '0.8' : '1'}}; transition: all 0.2s ease; z-index: {{draggedItem === item._id ? '10' : '1'}};" catchtouchmove="true">
         <image class="recipe-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
         <view class="recipe-info">
           <text class="recipe-name">{{item.name}}</text>

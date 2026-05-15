@@ -1,3 +1,5 @@
+const FamilySync = require('../../utils/familySync.js');
+
 Page({
   data: {
     recipeList: [],
@@ -15,16 +17,53 @@ Page({
       meat: '',
       difficulty: '',
       type: ''
-    }
+    },
+    myFamily: null,
+    dataListener: null
   },
 
   onLoad() {
+    this.checkFamilyStatus();
     this.loadRecipes();
     this.updateCartCount();
   },
 
   onShow() {
     this.updateCartCount();
+    this.startFamilyDataListener();
+  },
+
+  onHide() {
+    this.stopFamilyDataListener();
+  },
+
+  onUnload() {
+    this.stopFamilyDataListener();
+  },
+
+  // 检查家庭组状态
+  checkFamilyStatus() {
+    const family = FamilySync.getCurrentFamily();
+    this.setData({ myFamily: family });
+  },
+
+  // 开始监听家庭数据变化
+  startFamilyDataListener() {
+    if (this.data.myFamily) {
+      this.data.dataListener = FamilySync.startFamilyDataListener((familyData) => {
+        if (familyData.shoppingCart) {
+          this.setData({ cartCount: familyData.shoppingCart.length });
+        }
+      });
+    }
+  },
+
+  // 停止监听
+  stopFamilyDataListener() {
+    if (this.data.dataListener) {
+      clearInterval(this.data.dataListener);
+      this.setData({ dataListener: null });
+    }
   },
 
   loadRecipes() {
@@ -241,7 +280,7 @@ Page({
   },
 
   // 点菜功能
-  orderDish(e) {
+  async orderDish(e) {
     const dishId = e.currentTarget.dataset.id;
     const dish = this.data.recipeList.find(item => item._id === dishId);
     if (dish) {
@@ -258,6 +297,11 @@ Page({
       const currentCart = wx.getStorageSync('shoppingCart') || [];
       currentCart.push(newItem);
       wx.setStorageSync('shoppingCart', currentCart);
+
+      // 同步到家庭组
+      if (this.data.myFamily) {
+        FamilySync.syncShoppingCart(currentCart);
+      }
 
       // 更新购物车数量
       this.updateCartCount();
@@ -326,7 +370,21 @@ Page({
   },
 
   // 更新购物车数量
-  updateCartCount() {
+  async updateCartCount() {
+    // 优先从家庭组获取
+    if (this.data.myFamily) {
+      try {
+        const familyCart = await FamilySync.getFamilyShoppingCart();
+        if (familyCart && familyCart.length > 0) {
+          wx.setStorageSync('shoppingCart', familyCart);
+          this.setData({ cartCount: familyCart.length });
+          return;
+        }
+      } catch (e) {
+        console.log('从家庭组获取购物车失败');
+      }
+    }
+    // 从本地存储获取
     const cartItems = wx.getStorageSync('shoppingCart') || [];
     this.setData({ cartCount: cartItems.length });
   },

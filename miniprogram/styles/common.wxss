@@ -1,0 +1,212 @@
+/* Apple Style 通用组件样式 */
+@import "./design-tokens.wxss";
+
+/* ========== 全局导航栏 ========== */
+.global-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 88rpx;
+  background-color: var(--surface-black);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32rpx;
+}
+
+.nav-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-tagline);
+  font-weight: var(--font-weight-semibold);
+  color: var(--body-on-dark);
+  letter-spacing: var(--letter-spacing-tagline);
+  line-height: var(--line-height-tagline);
+}
+
+/* ========== 固定按钮区域 ========== */
+.fixed-buttons {
+  position: fixed;
+  right: 32rpx;
+  bottom: 64rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  z-index: 99;
+}
+
+.button-item {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: var(--rounded-full);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.button-item:active {
+  transform: scale(0.9);
+}
+
+.button-icon {
+  font-size: 56rpx;
+  color: var(--canvas);
+}
+
+.add-button {
+  background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+}
+
+.random-button {
+  background: linear-gradient(135deg, #816C62 0%, #5D4E46 100%);
+}
+
+.cart-button {
+  background: linear-gradient(135deg, #FF6B35 0%, #EE7827 100%);
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  background: var(--surface-black);
+  color: var(--body-on-dark);
+  font-size: 22rpx;
+  font-weight: var(--font-weight-semibold);
+  min-width: 40rpx;
+  height: 40rpx;
+  border-radius: var(--rounded-full);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.3);
+  border: 3rpx solid var(--canvas);
+}
+
+/* ========== 产品图块 ========== */
+.product-tile-light {
+  width: 100%;
+  padding: var(--spacing-section) 0;
+  background-color: var(--canvas);
+}
+
+.product-tile-parchment {
+  width: 100%;
+  padding: var(--spacing-section) 0;
+  background-color: var(--canvas-parchment);
+}
+
+.product-tile-dark {
+  width: 100%;
+  padding: var(--spacing-section) 0;
+  background-color: var(--surface-tile-1);
+}
+
+.tile-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 32rpx;
+}
+
+.tile-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--ink);
+  letter-spacing: var(--letter-spacing-display-lg);
+  line-height: var(--line-height-display-lg);
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.tile-title-on-dark {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--body-on-dark);
+  letter-spacing: var(--letter-spacing-display-lg);
+  line-height: var(--line-height-display-lg);
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.tile-lead {
+  font-family: var(--font-text);
+  font-size: var(--font-size-lead);
+  font-weight: var(--font-weight-regular);
+  color: var(--ink);
+  letter-spacing: var(--letter-spacing-lead);
+  line-height: var(--line-height-lead);
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+
+.tile-lead-on-dark {
+  font-family: var(--font-text);
+  font-size: var(--font-size-lead);
+  font-weight: var(--font-weight-regular);
+  color: var(--body-on-dark);
+  letter-spacing: var(--letter-spacing-lead);
+  line-height: var(--line-height-lead);
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+
+/* ========== 按钮系统 ========== */
+.button-primary {
+  background-color: var(--primary);
+  color: var(--canvas);
+  font-family: var(--font-text);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-body);
+  line-height: var(--line-height-body);
+  border-radius: var(--rounded-pill);
+  padding: 22rpx 44rpx;
+  border: none;
+  transition: transform 0.1s ease;
+}
+
+.button-primary:active {
+  transform: scale(0.95);
+}
+
+/* ========== 商店实用卡片 ========== */
+.store-utility-card {
+  background-color: var(--canvas);
+  border-radius: var(--rounded-lg);
+  border: 1px solid var(--hairline);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.card-image {
+  width: 100%;
+  height: 200rpx;
+  border-radius: var(--rounded-sm);
+  box-shadow: var(--shadow-product);
+}
+
+.card-name {
+  font-family: var(--font-text);
+  font-size: var(--font-size-body-strong);
+  font-weight: var(--font-weight-semibold);
+  color: var(--ink);
+  letter-spacing: var(--letter-spacing-body-strong);
+  line-height: var(--line-height-body-strong);
+}
+
+/* ========== 加载和空状态 ========== */
+.loading,
+.empty {
+  text-align: center;
+  padding: 128rpx 0;
+  color: var(--ink-muted-48);
+  font-family: var(--font-text);
+  font-size: var(--font-size-caption);
+}

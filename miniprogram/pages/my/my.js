@@ -364,12 +364,19 @@ Page({
       });
       return;
     }
-    
+
     // 加载轮播图数据
     this.loadSwiperData();
-    
+
     this.setData({
       showSwiperEdit: true
+    });
+  },
+
+  // 跳转到家庭组页面
+  goToFamily() {
+    wx.navigateTo({
+      url: '/pages/family/family'
     });
   },
 

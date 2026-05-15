@@ -36,14 +36,6 @@ Page({
     this.filterRecipesByCategory('mostEaten');
   },
 
-  onShow() {
-    // 页面显示时，如果设置了重新随机标志，执行重新随机
-    const pages = getCurrentPages();
-    const currentPage = pages[pages.length - 1];
-    if (currentPage.data && currentPage.data.reRandomizing) {
-      this.getRandomRecipes();
-    }
-  },
 
   // 加载轮播图数据
   loadSwiperData() {
@@ -658,8 +650,35 @@ Page({
     this.loadMoreRecipes();
   },
 
+  // 获取分类标题
+  getCategoryTitle() {
+    const titles = {
+      mostEaten: '最常吃',
+      recentlyAdded: '想吃榜',
+      quickSimple: '简快菜'
+    };
+    return titles[this.data.activeCategory] || '推荐';
+  },
+
+  // 获取分类副标题
+  getCategorySubtitle() {
+    const subtitles = {
+      mostEaten: '你的日常最爱',
+      recentlyAdded: '新发现的美食',
+      quickSimple: '快速上手的美味'
+    };
+    return subtitles[this.data.activeCategory] || '发现美味';
+  },
+
   // 页面显示时更新购物车数量
   onShow() {
     this.updateCartCount();
+
+    // 页面显示时，如果设置了重新随机标志，执行重新随机
+    const pages = getCurrentPages();
+    const currentPage = pages[pages.length - 1];
+    if (currentPage.data && currentPage.data.reRandomizing) {
+      this.getRandomRecipes();
+    }
   }
 });

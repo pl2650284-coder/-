@@ -1,0 +1,375 @@
+/* 家庭组页面样式 */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+}
+
+.page-header {
+  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
+  padding: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2rpx 8rpx rgba(129, 108, 98, 0.3);
+}
+
+.back-icon {
+  width: 40rpx;
+  height: 40rpx;
+  padding: 10rpx;
+}
+
+.placeholder {
+  width: 60rpx;
+}
+
+.page-title {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.page-content {
+  padding: 30rpx 20rpx;
+}
+
+/* 已加入家庭组 */
+.family-info {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(129, 108, 98, 0.2);
+}
+
+.family-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding-bottom: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.family-name {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.family-id {
+  font-size: 26rpx;
+  color: #999;
+  background-color: #f5f5f5;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  background-color: #fafafa;
+  border-radius: 12rpx;
+}
+
+.member-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.member-role {
+  font-size: 22rpx;
+  color: #ee7827;
+  background-color: #fff5f0;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  border-radius: 16rpx;
+  background-color: #f5f5f5;
+  transition: all 0.3s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.invite-btn {
+  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
+}
+
+.leave-btn {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+}
+
+.btn-icon {
+  font-size: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.btn-text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.invite-btn .btn-text,
+.leave-btn .btn-text {
+  color: white;
+}
+
+/* 未加入家庭组 */
+.no-family {
+  text-align: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #666;
+  margin-bottom: 60rpx;
+  display: block;
+}
+
+.main-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.main-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.main-btn:active {
+  transform: scale(0.95);
+}
+
+.create-btn {
+  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
+}
+
+.join-btn {
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+}
+
+.main-btn .btn-icon {
+  font-size: 36rpx;
+  margin-bottom: 0;
+  margin-right: 15rpx;
+}
+
+.main-btn .btn-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: white;
+}
+
+/* 模态框样式 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 16rpx;
+  width: 85%;
+  max-width: 600rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  z-index: 1001;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.close-icon {
+  width: 36rpx;
+  height: 36rpx;
+  padding: 10rpx;
+}
+
+.modal-body {
+  padding: 30rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.form-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background-color: #fafafa;
+}
+
+.form-tip {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.5;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 30rpx 30rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.cancel-btn {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.close-btn {
+  flex: 1;
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
+  color: white;
+}
+
+/* 邀请模态框特定样式 */
+.invite-id-section,
+.invite-link-section {
+  margin-bottom: 30rpx;
+}
+
+.section-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.id-display,
+.link-display {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  margin-bottom: 10rpx;
+}
+
+.id-text,
+.link-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.link-text {
+  font-size: 22rpx;
+  word-break: break-all;
+}
+
+.copy-btn {
+  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+  color: white;
+  padding: 10rpx 20rpx;
+  border-radius: 6rpx;
+  font-size: 24rpx;
+}
+
+.section-tip {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+.divider {
+  height: 1rpx;
+  background-color: #f0f0f0;
+  margin: 30rpx 0;
+}

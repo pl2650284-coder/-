@@ -33,7 +33,12 @@
           <image class="function-icon" src="/images/default-cover.png" mode="aspectFill"></image>
           <text class="function-text">修改首页轮播图</text>
         </view>
-        
+
+        <view class="function-item" bindtap="goToFamily">
+          <image class="function-icon" src="/images/default-cover.png" mode="aspectFill"></image>
+          <text class="function-text">家庭组</text>
+        </view>
+
         <view class="function-item" bindtap="viewShopRecords">
           <image class="function-icon" src="/images/default-cover.png" mode="aspectFill"></image>
           <text class="function-text">店铺记录</text>

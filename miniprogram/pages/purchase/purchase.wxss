@@ -1,171 +1,212 @@
+/* Apple Style 采购页样式 */
+@import "../../styles/design-tokens.wxss";
+
 .container {
-  padding: 0;
-  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
   min-height: 100vh;
-  box-sizing: border-box;
-  position: relative;
+  background-color: var(--canvas);
 }
 
-.header {
-  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
-  padding: 30rpx 40rpx;
-  text-align: center;
-  box-shadow: 0 6rpx 16rpx rgba(129, 108, 98, 0.3);
-}
-
-.title {
-  font-size: 36rpx;
-  font-weight: 600;
-  color: #ffffff;
-  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
-}
-
-.shopping-list {
-  padding: 20rpx;
+/* ========== 产品图块 ========== */
+.product-tile-dark {
   width: 100%;
-  box-sizing: border-box;
-  margin-bottom: 380rpx; /* 进一步增加底部边距 */
-  overflow: hidden;
+  padding: 48rpx 0 24rpx;
+  background-color: var(--surface-tile-1);
+}
+
+.product-tile-parchment {
+  width: 100%;
+  padding: 24rpx 0 40rpx;
+  background-color: var(--canvas-parchment);
+}
+
+.product-tile-light {
+  width: 100%;
+  padding: 24rpx 0;
+  background-color: var(--canvas);
+}
+
+.tile-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24rpx;
+}
+
+.tile-title-on-dark {
+  font-family: var(--font-display);
+  font-size: 56rpx;
+  font-weight: var(--font-weight-semibold);
+  color: var(--body-on-dark);
+  letter-spacing: -0.56rpx;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 8rpx;
+}
+
+.tile-lead-on-dark {
+  font-family: var(--font-text);
+  font-size: 26rpx;
+  font-weight: var(--font-weight-regular);
+  color: var(--body-on-dark);
+  letter-spacing: 0.392rpx;
+  line-height: 1.14;
+  text-align: center;
+}
+
+/* ========== 采购列表 ========== */
+.shopping-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
 }
 
 .shopping-item-wrapper {
   position: relative;
   width: 100%;
   overflow: hidden;
-  margin-bottom: 20rpx;
-  border-radius: 16rpx;
-  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-}
-
-.shopping-item-wrapper:hover {
-  transform: translateY(-4rpx);
-  box-shadow: 0 10rpx 24rpx rgba(0, 0, 0, 0.15);
-}
-
-.shopping-item-wrapper:last-child {
-  margin-bottom: 0;
+  border-radius: 28rpx;
 }
 
 .shopping-item {
   display: flex;
   align-items: center;
-  padding: 30rpx 25rpx;
-  width: 100%;
-  box-sizing: border-box;
-  background: linear-gradient(135deg, rgba(238, 120, 39, 0.5) 0%, rgba(209, 101, 26, 1.0) 90%); 
-  position: relative;
-  transition: all 0.3s ease;
-  color: #ffffff;
-}
-
-.shopping-item:last-child {
-  border-bottom: none;
+  background-color: var(--canvas);
+  border-radius: 28rpx;
+  padding: 20rpx;
+  border: 1px solid var(--hairline);
+  transition: transform 0.3s ease;
 }
 
 .shopping-item.purchased {
-  background: linear-gradient(135deg, rgba(129, 108, 98, 0.5) 0%, rgba(93, 78, 70, 1.0) 90%); 
+  opacity: 0.6;
 }
 
-.item-name {
-  font-size: 32rpx;
-  color: #ffffff;
-  font-weight: 500;
-  margin-bottom: 10rpx;
-  flex: 1; /* 占据剩余空间 */
+.item-check {
+  margin-right: 16rpx;
 }
 
-.item-status {
-  font-size: 24rpx;
-  color: black;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 4rpx 16rpx;
-  border-radius: 20rpx;
-  margin-left: 20rpx;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.shopping-item.purchased .item-status {
-  color: black;
-  background: rgba(255, 255, 255, 0.9);
-}
-
-/* 删除按钮 */
-.delete-button {
-  position: absolute;
-  right: -120rpx;
-  top: 0;
-  width: 120rpx;
-  height: 100%;
-  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
-  color: white;
+.check-circle {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 2px solid var(--hairline);
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 28rpx;
-  font-weight: 500;
-  z-index: 2;
-  box-shadow: -6rpx 0 16rpx rgba(238, 120, 39, 0.4);
+  transition: all 0.2s ease;
 }
 
-/* 操作按钮区域 */
-.action-buttons {
-  position: fixed;
+.check-circle.checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.check-mark {
+  font-size: 22rpx;
+  font-weight: var(--font-weight-bold);
+  color: var(--body-on-dark);
+}
+
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.item-name {
+  font-family: var(--font-text);
+  font-size: 26rpx;
+  font-weight: var(--font-weight-regular);
+  color: var(--ink);
+  letter-spacing: -0.448rpx;
+  line-height: 1.47;
+}
+
+.shopping-item.purchased .item-name {
+  text-decoration: line-through;
+  color: var(--ink-muted-48);
+}
+
+.item-status {
+  font-family: var(--font-text);
+  font-size: 24rpx;
+  font-weight: var(--font-weight-regular);
+  color: var(--ink-muted-48);
+}
+
+.item-swipe-hint {
+  opacity: 0.3;
+}
+
+.swipe-icon {
+  font-size: 24rpx;
+  color: var(--ink-muted-48);
+}
+
+.delete-button {
+  position: absolute;
+  right: 0;
+  top: 0;
   bottom: 0;
-  left: 0;
+  width: 140rpx;
+  background-color: #ff3b30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: -1;
+}
+
+.delete-icon {
+  font-size: 32rpx;
+}
+
+/* ========== 操作按钮 ========== */
+.action-buttons {
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 25rpx 30rpx 40rpx;
-  box-sizing: border-box;
-  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
-  box-shadow: 0 -6rpx 16rpx rgba(0, 0, 0, 0.1);
-  z-index: 10;
+  gap: 12rpx;
 }
 
 .action-btn {
   width: 100%;
-  height: 90rpx;
-  border-radius: 16rpx;
-  font-size: 32rpx;
+  background-color: var(--primary);
+  padding: 20rpx;
+  border-radius: 9999px;
   display: flex;
   justify-content: center;
   align-items: center;
-  border: none;
-  margin-bottom: 20rpx;
-  font-weight: 500;
-  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
-  color: #ffffff;
-  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
+  transition: transform 0.1s ease;
 }
 
 .action-btn:active {
-  transform: scale(0.98);
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  transform: scale(0.96);
 }
 
-.action-btn.add-btn {
-  background: linear-gradient(135deg, #ee7827 0%, #d1651a 100%);
+.action-btn.secondary {
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
 }
 
-.action-btn.batch-add-btn {
-  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
+.action-btn-text {
+  font-family: var(--font-text);
+  font-size: 26rpx;
+  font-weight: var(--font-weight-semibold);
+  color: var(--body-on-dark);
 }
 
-.action-btn.clear-btn {
-  background: linear-gradient(135deg, #000000 0%, #333333 100%);
+.action-btn.secondary .action-btn-text {
+  color: var(--ink);
 }
 
-.action-btn.clear-completed-btn {
-  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
-}
-
-.loading, .empty {
+/* ========== 加载和空状态 ========== */
+.loading,
+.empty {
   text-align: center;
-  padding: 100rpx 0;
-  color: #5d4e46;
+  padding: 128rpx 0;
+  color: var(--ink-muted-48);
+  font-family: var(--font-text);
   font-size: 28rpx;
 }

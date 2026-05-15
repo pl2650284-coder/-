@@ -9,5 +9,12 @@ App({
       })
     }
     console.log('小程序启动');
+
+    // 设置用户标识（简化版，实际项目应使用云函数获取真实 openid）
+    const openid = wx.getStorageSync('openid');
+    if (!openid) {
+      const newOpenid = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      wx.setStorageSync('openid', newOpenid);
+    }
   }
 });
