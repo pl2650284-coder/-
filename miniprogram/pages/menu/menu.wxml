@@ -1,94 +1,74 @@
-<!-- Apple Style 点餐页 -->
+<!-- 家味 HomeFlavor 点餐页 -->
 <view class="container">
-  <!-- 深色标题图块 -->
-  <view class="product-tile-dark">
-    <view class="tile-content">
-      <text class="tile-title-on-dark">开始点餐</text>
-      <text class="tile-lead-on-dark">选择你喜欢的美食</text>
-    </view>
-  </view>
+  <!-- 页面主滚动区域 -->
+  <scroll-view scroll-y class="main-scroll" style="height: 100vh;">
+    <!-- 顶部安全区域占位 -->
+    <view class="safe-area-top"></view>
 
-  <!-- 搜索区域 - 羊皮纸色 -->
-  <view class="product-tile-parchment">
-    <view class="tile-content">
-      <view class="search-container">
-        <input class="search-input" placeholder="搜索菜谱" placeholder-class="search-placeholder" bindinput="onSearchInput" value="{{searchKey}}">
-        </input>
+    <!-- 页面大标题区 -->
+    <view class="header-section">
+      <text class="page-title">开始点餐</text>
+      <text class="page-subtitle">选择你喜欢的美食</text>
+    </view>
+
+    <!-- 极润胶囊搜索框 -->
+    <view class="search-section">
+      <view class="search-box">
+        <input class="search-input" placeholder="搜索菜谱" placeholder-class="search-placeholder" bindinput="onSearchInput" value="{{searchKey}}"></input>
         <view class="search-icon">🔍</view>
       </view>
     </view>
-  </view>
 
-  <!-- 菜谱列表 - 白色 -->
-  <view class="product-tile-light">
-    <view class="tile-content">
-      <view class="menu-list">
-        <block wx:for="{{recipeList}}" wx:key="_id">
-          <view class="menu-item">
-            <view class="menu-item-left">
-              <image class="menu-item-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
-              <view class="menu-item-watermark" wx:if="{{item.showWatermark}}">
-                <text class="watermark-text">{{item.name}}</text>
+    <!-- 菜谱点餐列表区域 -->
+    <view class="recipe-list-section">
+      <block wx:for="{{recipeList}}" wx:key="_id">
+        <view class="recipe-card">
+          <image class="recipe-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
+          <view class="recipe-info">
+            <view class="recipe-header">
+              <text class="recipe-name">{{item.name}}</text>
+              <view class="tag-group">
+                <text wx:if="{{item.tags.taste}}" class="tag tag-highlight">{{item.tags.taste}}</text>
+                <text wx:if="{{item.tags.meat}}" class="tag">{{item.tags.meat}}</text>
+                <text wx:if="{{item.tags.difficulty}}" class="tag">{{item.tags.difficulty}}</text>
               </view>
             </view>
-
-            <view class="menu-item-right">
-              <view class="menu-item-info" wx:if="{{item.showInfoArea}}">
-                <text class="menu-item-name">{{item.name}}</text>
-                <view class="menu-item-tags">
-                  <text wx:if="{{item.tags.taste}}" class="menu-tag">{{item.tags.taste}}</text>
-                  <text wx:if="{{item.tags.meat}}" class="menu-tag">{{item.tags.meat}}</text>
-                  <text wx:if="{{item.tags.difficulty}}" class="menu-tag">{{item.tags.difficulty}}</text>
-                </view>
+            <view class="stepper">
+              <view class="stepper-btn minus" bindtap="decreaseOrder" data-id="{{item._id}}">
+                <text class="stepper-text">−</text>
               </view>
-
-              <view class="order-controls" wx:if="{{item.showOrderButton}}">
-                <view class="order-btn minus" bindtap="decreaseOrder" data-id="{{item._id}}">
-                  <text class="order-btn-text">−</text>
-                </view>
-                <text class="order-count">{{item.orderCount || 0}}</text>
-                <view class="order-btn plus" bindtap="increaseOrder" data-id="{{item._id}}">
-                  <text class="order-btn-text">+</text>
-                </view>
-              </view>
-
-              <!-- 滑动操作按钮 -->
-              <view class="menu-item-actions" wx:if="{{item.showButtons}}">
-                <view class="action-btn edit" bindtap="goToEdit" data-id="{{item._id}}">
-                  <text class="action-btn-text">编辑</text>
-                </view>
-                <view class="action-btn delete" bindtap="deleteRecipe" data-id="{{item._id}}">
-                  <text class="action-btn-text">删除</text>
-                </view>
-                <view class="action-btn order" bindtap="orderDish" data-id="{{item._id}}">
-                  <text class="action-btn-text">点餐</text>
-                </view>
-                <view class="action-btn detail" bindtap="goToDetail" data-id="{{item._id}}">
-                  <text class="action-btn-text">详情</text>
-                </view>
+              <text class="stepper-count">{{item.orderCount || 0}}</text>
+              <view class="stepper-btn plus" bindtap="increaseOrder" data-id="{{item._id}}">
+                <text class="stepper-text">+</text>
               </view>
             </view>
           </view>
-        </block>
-      </view>
+        </view>
+      </block>
     </view>
-  </view>
+
+    <!-- 底部安全区域占位 (为 FAB 留出空间) -->
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
 
   <!-- 加载和空状态 -->
   <view wx:if="{{loading}}" class="loading">加载中...</view>
   <view wx:if="{{!loading && recipeList.length === 0}}" class="empty">暂无菜谱</view>
 
-  <!-- 固定按钮区域 -->
-  <view class="fixed-buttons">
-    <view class="button-item add-button" bindtap="goToAddRecipe">
-      <text class="button-icon">+</text>
+  <!-- 右侧极润悬浮功能按钮组 (FAB) -->
+  <view class="fab-group">
+    <!-- 添加菜谱 -->
+    <view class="fab-btn fab-secondary" bindtap="goToAddRecipe">
+      <text class="fab-icon">+</text>
     </view>
-    <view class="button-item random-button" bindtap="showRandomRecipeModal">
-      <text class="button-icon">🎲</text>
+    <!-- 随机选菜 -->
+    <view class="fab-btn fab-secondary" bindtap="showRandomRecipeModal">
+      <text class="fab-icon">🎲</text>
     </view>
-    <view class="button-item cart-button" bindtap="goToCart">
-      <text class="button-icon">🛒</text>
-      <view class="cart-count" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+    <!-- 核心一键加购 -->
+    <view class="fab-btn fab-primary" bindtap="goToCart">
+      <text class="fab-icon">🚀</text>
+      <view class="fab-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
     </view>
   </view>
 

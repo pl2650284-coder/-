@@ -1,132 +1,153 @@
 <!-- 家庭组页面 -->
-<view class="container">
-  <view class="page-content">
-    <!-- 已加入家庭组的情况 -->
-    <view class="family-info" wx:if="{{myFamily}}">
-      <view class="family-header">
-        <text class="family-name">{{myFamily.name}}</text>
-        <text class="family-id">ID: {{myFamily.id}}</text>
-      </view>
+<view class="page-container">
+  <!-- 安全区域占位 -->
+  <view class="safe-area-top"></view>
 
-      <view class="family-members">
-        <text class="section-title">家庭成员 ({{myFamily.members.length}})</text>
-        <view class="member-list">
-          <view class="member-item" wx:for="{{myFamily.members}}" wx:key="id">
-            <text class="member-name">{{item.name}}</text>
-            <text class="member-role" wx:if="{{item.isCreator}}">创建者</text>
+  <!-- 顶部子页面导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" hover-class="nav-hover" hover-stay-time="100" bindtap="goBack">
+      <text class="nav-back-arrow">‹</text>
+      <text class="nav-back-text">我的</text>
+    </view>
+    <text class="nav-title">家庭管理</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 页面主滚动内容 -->
+  <scroll-view class="scroll-content" scroll-y="true">
+    <view class="content-wrapper">
+
+      <!-- 已加入家庭组的情况 -->
+      <view class="family-card" wx:if="{{myFamily}}">
+        <!-- 头部：家庭名称与专属 ID -->
+        <view class="card-header">
+          <text class="family-name">{{myFamily.name}}</text>
+          <view class="family-id-badge">
+            <text class="family-id">ID: {{myFamily.id}}</text>
+          </view>
+        </view>
+
+        <!-- 分割线 -->
+        <view class="divider"></view>
+
+        <!-- 中部：成员列表区 -->
+        <view class="members-section">
+          <view class="section-header">
+            <text class="section-title">家庭成员 ({{myFamily.members.length}})</text>
+            <text class="section-status">在线同步中</text>
+          </view>
+
+          <!-- 成员列表 -->
+          <view class="member-list">
+            <view class="member-item" wx:for="{{myFamily.members}}" wx:key="id">
+              <view class="member-left">
+                <view class="member-avatar">
+                  <text class="avatar-icon">👤</text>
+                </view>
+                <text class="member-name">{{item.name}}</text>
+              </view>
+              <view class="member-role" wx:if="{{item.isCreator}}">创建者</view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 底部：双向胶囊行动按钮 -->
+        <view class="card-actions">
+          <view class="action-btn invite-btn" hover-class="btn-hover" hover-stay-time="100" bindtap="showInviteModal">
+            <text class="action-icon">📋</text>
+            <text class="action-text">邀请成员</text>
+          </view>
+          <view class="action-btn leave-btn" hover-class="btn-hover" hover-stay-time="100" bindtap="showExitModal">
+            <text class="action-icon">🚪</text>
+            <text class="action-text">退出家庭</text>
           </view>
         </view>
       </view>
 
-      <view class="action-buttons">
-        <view class="action-btn invite-btn" bindtap="showInviteModal">
-          <text class="btn-icon">📋</text>
-          <text class="btn-text">邀请成员</text>
-        </view>
-        <view class="action-btn leave-btn" bindtap="leaveFamily">
-          <text class="btn-icon">🚪</text>
-          <text class="btn-text">退出家庭</text>
+      <!-- 未加入家庭组的情况 -->
+      <view class="no-family" wx:else>
+        <view class="no-family-card">
+          <text class="no-family-icon">👨‍👩‍👧‍👦</text>
+          <text class="no-family-text">还没有加入家庭组</text>
+
+          <view class="no-family-actions">
+            <view class="action-btn create-btn" hover-class="btn-hover" hover-stay-time="100" bindtap="showCreateModal">
+              <text class="action-icon">➕</text>
+              <text class="action-text">创建家庭组</text>
+            </view>
+            <view class="action-btn join-btn" hover-class="btn-hover" hover-stay-time="100" bindtap="showJoinModal">
+              <text class="action-icon">🔗</text>
+              <text class="action-text">加入家庭组</text>
+            </view>
+          </view>
         </view>
       </view>
+
     </view>
+  </scroll-view>
 
-    <!-- 未加入家庭组的情况 -->
-    <view class="no-family" wx:else>
-      <view class="empty-icon">👨‍👩‍👧‍👦</view>
-      <text class="empty-text">还没有加入家庭组</text>
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>
 
-      <view class="main-buttons">
-        <view class="main-btn create-btn" bindtap="showCreateModal">
-          <text class="btn-icon">➕</text>
-          <text class="btn-text">创建家庭组</text>
-        </view>
-        <view class="main-btn join-btn" bindtap="showJoinModal">
-          <text class="btn-icon">🔗</text>
-          <text class="btn-text">加入家庭组</text>
-        </view>
+<!-- 弹窗遮罩背景 -->
+<view class="modal-overlay {{showModal ? 'show' : ''}}" catchtap="closeModal">
+
+  <!-- 1. 邀请成员弹窗 -->
+  <view class="modal-wrapper invite-modal {{showInviteModal ? 'show' : ''}}" catchtap="preventTap">
+    <view class="modal-content">
+      <text class="modal-emoji">✨</text>
+      <text class="modal-title">邀请家人加入</text>
+      <text class="modal-subtitle">将下方的家庭 ID 发送给您的家人，他们即可在家庭组页面加入您的家庭。</text>
+      <view class="code-display">
+        <text class="code-text">{{myFamily.id}}</text>
+      </view>
+      <view class="modal-buttons">
+        <view class="modal-btn cancel-btn" hover-class="modal-btn-hover" bindtap="closeModal">稍后再说</view>
+        <view class="modal-btn confirm-btn" hover-class="modal-btn-hover" bindtap="copyFamilyId">一键复制</view>
       </view>
     </view>
   </view>
-</view>
 
-<!-- 创建家庭组模态框 -->
-<view class="modal" wx:if="{{showCreateModal}}">
-  <view class="modal-mask" bindtap="hideCreateModal"></view>
-  <view class="modal-content" catchtap="preventTap">
-    <view class="modal-header">
-      <text class="modal-title">创建家庭组</text>
-      <image class="close-icon" src="/images/close.png" bindtap="hideCreateModal"></image>
-    </view>
-    <view class="modal-body">
-      <view class="form-item">
-        <text class="form-label">家庭组名称</text>
-        <input class="form-input" placeholder="请输入家庭组名称" value="{{newFamilyName}}" bindinput="onFamilyNameInput"></input>
+  <!-- 2. 退出家庭确认弹窗 -->
+  <view class="modal-wrapper exit-modal {{showExitModal ? 'show' : ''}}" catchtap="preventTap">
+    <view class="modal-content">
+      <text class="modal-emoji">⚠️</text>
+      <text class="modal-title">确认要退出该家庭吗？</text>
+      <text class="modal-subtitle">退出后您将无法共享食谱、点餐和采购清单数据，需要重新获取邀请码加入。</text>
+      <view class="modal-buttons">
+        <view class="modal-btn cancel-btn" hover-class="modal-btn-hover" bindtap="closeModal">点错了</view>
+        <view class="modal-btn confirm-exit-btn" hover-class="modal-btn-hover" bindtap="confirmExit">确定退出</view>
       </view>
-      <view class="form-tip">创建后可以生成邀请链接或ID邀请其他成员加入</view>
-    </view>
-    <view class="modal-footer">
-      <view class="modal-btn cancel-btn" bindtap="hideCreateModal">取消</view>
-      <view class="modal-btn confirm-btn" bindtap="createFamily">创建</view>
     </view>
   </view>
-</view>
 
-<!-- 加入家庭组模态框 -->
-<view class="modal" wx:if="{{showJoinModal}}">
-  <view class="modal-mask" bindtap="hideJoinModal"></view>
-  <view class="modal-content" catchtap="preventTap">
-    <view class="modal-header">
+  <!-- 3. 创建家庭组弹窗 -->
+  <view class="modal-wrapper create-modal {{showCreateModal ? 'show' : ''}}" catchtap="preventTap">
+    <view class="modal-content">
+      <text class="modal-emoji">🏠</text>
+      <text class="modal-title">创建新家庭</text>
+      <text class="modal-subtitle">为您的家庭取一个温馨的名字吧</text>
+      <input class="modal-input" placeholder="请输入家庭名称" value="{{newFamilyName}}" bindinput="onFamilyNameInput" placeholder-class="modal-input-placeholder" />
+      <view class="modal-buttons">
+        <view class="modal-btn cancel-btn" hover-class="modal-btn-hover" bindtap="closeModal">取消</view>
+        <view class="modal-btn confirm-btn" hover-class="modal-btn-hover" bindtap="createFamily">创建</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 加入家庭组弹窗 -->
+  <view class="modal-wrapper join-modal {{showJoinModal ? 'show' : ''}}" catchtap="preventTap">
+    <view class="modal-content">
+      <text class="modal-emoji">🔗</text>
       <text class="modal-title">加入家庭组</text>
-      <image class="close-icon" src="/images/close.png" bindtap="hideJoinModal"></image>
-    </view>
-    <view class="modal-body">
-      <view class="form-item">
-        <text class="form-label">家庭组ID</text>
-        <input class="form-input" placeholder="请输入家庭组ID" value="{{joinFamilyId}}" bindinput="onJoinIdInput" maxlength="6"></input>
+      <text class="modal-subtitle">请输入家人分享给您的6位家庭ID</text>
+      <input class="modal-input code-input" placeholder="请输入6位ID" value="{{joinFamilyId}}" bindinput="onJoinIdInput" maxlength="6" placeholder-class="modal-input-placeholder" />
+      <view class="modal-buttons">
+        <view class="modal-btn cancel-btn" hover-class="modal-btn-hover" bindtap="closeModal">取消</view>
+        <view class="modal-btn confirm-btn" hover-class="modal-btn-hover" bindtap="joinFamily">加入</view>
       </view>
-    </view>
-    <view class="modal-footer">
-      <view class="modal-btn cancel-btn" bindtap="hideJoinModal">取消</view>
-      <view class="modal-btn confirm-btn" bindtap="joinFamily">加入</view>
     </view>
   </view>
-</view>
 
-<!-- 邀请成员模态框 -->
-<view class="modal" wx:if="{{showInviteModal}}">
-  <view class="modal-mask" bindtap="hideInviteModal"></view>
-  <view class="modal-content" catchtap="preventTap">
-    <view class="modal-header">
-      <text class="modal-title">邀请成员</text>
-      <image class="close-icon" src="/images/close.png" bindtap="hideInviteModal"></image>
-    </view>
-    <view class="modal-body">
-      <view class="invite-id-section">
-        <text class="section-label">家庭组ID</text>
-        <view class="id-display">
-          <text class="id-text">{{myFamily.id}}</text>
-          <view class="copy-btn" bindtap="copyFamilyId">
-            <text>复制</text>
-          </view>
-        </view>
-        <text class="section-tip">把这个ID告诉家人，让他们通过输入ID加入</text>
-      </view>
-
-      <view class="divider"></view>
-
-      <view class="invite-link-section">
-        <text class="section-label">邀请链接</text>
-        <view class="link-display">
-          <text class="link-text">{{inviteLink}}</text>
-          <view class="copy-btn" bindtap="copyInviteLink">
-            <text>复制</text>
-          </view>
-        </view>
-        <text class="section-tip">或者复制链接分享到微信</text>
-      </view>
-    </view>
-    <view class="modal-footer">
-      <view class="modal-btn close-btn" bindtap="hideInviteModal">关闭</view>
-    </view>
-  </view>
 </view>

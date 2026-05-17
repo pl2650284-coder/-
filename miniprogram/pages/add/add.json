@@ -1,6 +1,4 @@
 {
-  "navigationBarTitleText": "添加菜谱",
-  "navigationBarBackgroundColor": "#ffffff",
-  "navigationBarTextStyle": "black",
-  "usingComponents": {}
+  "navigationStyle": "custom",
+  "backgroundColor": "#FFF9F5"
 }

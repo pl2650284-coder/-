@@ -633,6 +633,13 @@ Page({
     });
   },
 
+  // 跳转到所有菜品管理页面
+  goToAllRecipes() {
+    wx.navigateTo({
+      url: '/pages/allRecipes/allRecipes'
+    });
+  },
+
   // 更新购物车数量
   updateCartCount() {
     const cartItems = wx.getStorageSync('shoppingCart') || [];

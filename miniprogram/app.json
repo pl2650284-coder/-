@@ -10,13 +10,15 @@
     "pages/category/category",
     "pages/randomResult/randomResult",
     "pages/cart/cart",
-    "pages/family/family"
+    "pages/family/family",
+    "pages/allRecipes/allRecipes"
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "新东方烹饪宝典",
-    "navigationBarTextStyle": "black"
+    "navigationBarBackgroundColor": "#FFF9F5",
+    "navigationBarTitleText": "",
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
   },
   "tabBar": {
     "color": "#8E8E93",

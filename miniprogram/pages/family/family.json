@@ -1,5 +1,4 @@
 {
-  "navigationBarTitleText": "家庭组",
-  "navigationBarBackgroundColor": "#816c62",
-  "navigationBarTextStyle": "white"
+  "navigationStyle": "custom",
+  "backgroundColor": "#FFF9F5"
 }

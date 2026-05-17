@@ -5,6 +5,10 @@ Page({
     hasLiked: false // 是否已点赞
   },
 
+  goBack() {
+    wx.navigateBack();
+  },
+
   onLoad(options) {
     const recipeId = options.id;
     this.loadRecipeDetail(recipeId);

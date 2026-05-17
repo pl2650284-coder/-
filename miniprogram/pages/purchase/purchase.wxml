@@ -1,73 +1,85 @@
-<!-- Apple Style 采购页 -->
-<view class="container">
-  <!-- 深色标题图块 -->
-  <view class="product-tile-dark">
-    <view class="tile-content">
-      <text class="tile-title-on-dark">采购清单</text>
-      <text class="tile-lead-on-dark">管理你的购物清单</text>
-    </view>
+<!-- 采购页 - 家味 HomeFlavor -->
+<view class="page-container">
+
+  <!-- 安全区域占位 -->
+  <view class="safe-area-top"></view>
+
+  <!-- 页面大标题区 -->
+  <view class="header-section">
+    <text class="page-title">采购清单</text>
+    <text class="page-subtitle">管理你的购物清单</text>
   </view>
 
-  <!-- 采购列表 - 白色 -->
-  <view class="product-tile-light">
-    <view class="tile-content">
-      <view class="shopping-list">
-        <block wx:for="{{shoppingList}}" wx:key="_id">
-          <view class="shopping-item-wrapper">
-            <view class="shopping-item {{item.isPurchased ? 'purchased' : ''}}"
-                  data-id="{{item._id}}"
-                  bindtouchstart="touchStart"
-                  bindtouchmove="touchMove"
-                  bindtouchend="touchEnd"
-                  bindlongpress="longPressDelete"
-                  style="transform: translateX({{item.translateX}}rpx); transition: {{item.transition}};">
+  <!-- 采购列表 -->
+  <view class="list-section">
+    <block wx:for="{{displayList}}" wx:key="id">
+      <!-- 外层静态卡片容器 -->
+      <view class="card-container">
+        <!-- 内层滑动内容区 -->
+        <view class="swipe-wrapper {{item.isSwiped ? 'swiped' : ''}}"
+              data-id="{{item.id}}"
+              bindtouchstart="touchStart"
+              bindtouchmove="touchMove"
+              bindtouchend="touchEnd"
+              bindtap="onItemTap"
+              data-id="{{item.id}}">
 
-              <view class="item-check" bindtap="togglePurchased" data-id="{{item._id}}" catchtap="true">
-                <view class="check-circle {{item.isPurchased ? 'checked' : ''}}">
-                  <text wx:if="{{item.isPurchased}}" class="check-mark">✓</text>
-                </view>
+          <!-- 内容区域 -->
+          <view class="content-area">
+            <view class="content-left">
+              <!-- 复选框 -->
+              <view class="check-circle {{item.isPurchased ? 'checked' : ''}}"
+                    catchtap="togglePurchased"
+                    data-id="{{item.id}}">
+                <text wx:if="{{item.isPurchased}}" class="check-mark">✓</text>
               </view>
-
+              <!-- 文字信息 -->
               <view class="item-info">
-                <text class="item-name">{{item.name}}</text>
-                <text class="item-status">{{item.isPurchased ? '已采购' : '未采购'}}</text>
-              </view>
-
-              <view class="item-swipe-hint">
-                <text class="swipe-icon">→</text>
+                <text class="item-name {{item.isPurchased ? 'purchased' : ''}}">{{item.name}}</text>
+                <text wx:if="{{item.isPurchased}}" class="status-badge">已采购</text>
               </view>
             </view>
-
-            <view class="delete-button" bindtap="deleteItem" data-id="{{item._id}}">
-              <text class="delete-icon">🗑️</text>
-            </view>
+            <text class="swipe-hint">◀ 滑动</text>
           </view>
-        </block>
+
+        </view>
+
+        <!-- 右侧删除按钮（静止在卡片右侧） -->
+        <view class="delete-btn {{item.isSwiped ? 'visible' : ''}}"
+              catchtap="deleteItem"
+              data-id="{{item.id}}">
+          <text class="delete-icon">🗑️</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部操作按钮控制区 -->
+  <view class="action-section">
+    <!-- 主要操作 -->
+    <view class="primary-actions">
+      <view class="btn primary-btn" bindtap="addCustomItem">
+        <text class="btn-icon">➕</text>
+        <text class="btn-text">添加采购物品</text>
+      </view>
+      <view class="btn secondary-btn" bindtap="batchAddItems">
+        <text class="btn-icon">📦</text>
+        <text class="btn-text">批量添加</text>
+      </view>
+    </view>
+
+    <!-- 次要清理动作 -->
+    <view class="secondary-actions">
+      <view class="btn clear-completed-btn" bindtap="clearCompletedItems">
+        <text>🧹 清空已采购</text>
+      </view>
+      <view class="btn clear-all-btn" bindtap="clearAllItems">
+        <text>🗑️ 清空全部</text>
       </view>
     </view>
   </view>
 
-  <!-- 加载和空状态 -->
-  <view wx:if="{{loading}}" class="loading">加载中...</view>
-  <view wx:if="{{!loading && shoppingList.length === 0}}" class="empty">暂无采购项</view>
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
 
-  <!-- 操作按钮区域 -->
-  <view class="product-tile-parchment">
-    <view class="tile-content">
-      <view class="action-buttons">
-        <view class="action-btn add-btn" bindtap="addCustomItem">
-          <text class="action-btn-text">添加采购物品</text>
-        </view>
-        <view class="action-btn batch-add-btn" bindtap="batchAddItems">
-          <text class="action-btn-text">批量添加</text>
-        </view>
-        <view class="action-btn secondary clear-completed-btn" bindtap="clearCompletedItems">
-          <text class="action-btn-text">清空已采购</text>
-        </view>
-        <view class="action-btn secondary clear-btn" bindtap="clearAllItems">
-          <text class="action-btn-text">清空全部</text>
-        </view>
-      </view>
-    </view>
-  </view>
 </view>

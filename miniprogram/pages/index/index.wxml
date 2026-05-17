@@ -1,97 +1,118 @@
-<!-- Apple Style 首页 -->
+<!-- HomeFlavor 首页 -->
 <view class="container">
-  <!-- 产品图块 - 深色 (展示今日推荐) -->
-  <view class="product-tile-dark">
-    <view class="tile-content">
-      <text class="tile-title-on-dark">今日推荐</text>
-      <text class="tile-lead-on-dark">发现美味，从这里开始</text>
 
-      <!-- 轮播图 -->
-      <swiper class="hero-swiper" indicator-dots autoplay interval="5000" duration="1000" circular>
+  <!-- 主内容区 -->
+  <scroll-view class="scroll-content" scroll-y="true" enhanced="true" show-scrollbar="false">
+
+    <!-- 标题区域 -->
+    <view class="header-section">
+      <view class="header-left">
+        <text class="page-title">今日推荐</text>
+        <text class="page-subtitle">发现美味，从这里开始</text>
+      </view>
+      <view class="header-cart" bindtap="goToCart">
+        <text class="cart-emoji">🛒</text>
+      </view>
+    </view>
+
+    <!-- 轮播图区域 -->
+    <view class="hero-section">
+      <swiper class="hero-swiper" indicator-dots="false" autoplay="true" interval="5000" duration="1000" circular="true">
         <block wx:for="{{swiperList}}" wx:key="id">
           <swiper-item>
             <image class="hero-image" src="{{item.url}}" mode="aspectFill"></image>
-            <view class="hero-overlay">
-              <text class="hero-title">{{item.title}}</text>
+            <view class="hero-gradient"></view>
+            <view class="hero-info">
+              <view class="hero-left">
+                <text class="hero-tag">热门菜谱</text>
+                <text class="hero-name">{{item.title}}</text>
+              </view>
+              <view class="hero-dots">
+                <view class="dot active"></view>
+                <view class="dot"></view>
+                <view class="dot"></view>
+              </view>
             </view>
           </swiper-item>
         </block>
       </swiper>
     </view>
-  </view>
 
-  <!-- 分类导航 - 羊皮纸色 -->
-  <view class="product-tile-parchment">
-    <view class="tile-content">
-      <text class="tile-title">发现美食</text>
-      <text class="tile-lead">根据你的喜好浏览</text>
+    <!-- 分类导航区域 -->
+    <view class="category-section">
+      <view class="section-header">
+        <text class="section-title">发现美食</text>
+        <text class="section-subtitle">根据你的喜好随心浏览</text>
+      </view>
 
-      <view class="category-nav">
+      <view class="category-grid">
         <view class="category-item {{activeCategory === 'mostEaten' ? 'active' : ''}}" data-category="mostEaten" bindtap="switchCategory">
-          <view class="category-icon-wrapper">
-            <text class="category-emoji">🍽️</text>
-          </view>
+          <text class="category-emoji">🍽️</text>
           <text class="category-text">最常吃</text>
         </view>
 
         <view class="category-item {{activeCategory === 'recentlyAdded' ? 'active' : ''}}" data-category="recentlyAdded" bindtap="switchCategory">
-          <view class="category-icon-wrapper">
-            <text class="category-emoji">✨</text>
-          </view>
+          <text class="category-emoji">✨</text>
           <text class="category-text">想吃榜</text>
         </view>
 
         <view class="category-item {{activeCategory === 'quickSimple' ? 'active' : ''}}" data-category="quickSimple" bindtap="switchCategory">
-          <view class="category-icon-wrapper">
-            <text class="category-emoji">⚡</text>
-          </view>
+          <text class="category-emoji">⚡</text>
           <text class="category-text">简快菜</text>
         </view>
       </view>
     </view>
-  </view>
 
-  <!-- 菜谱网格 - 白色 -->
-  <view class="product-tile-light">
-    <view class="tile-content">
-      <text class="tile-title">{{getCategoryTitle()}}</text>
-      <text class="tile-lead">{{getCategorySubtitle()}}</text>
+    <!-- 菜谱列表区域 -->
+    <view class="recipes-section">
+      <view class="recipes-header">
+        <text class="recipes-title">更多灵感</text>
+        <text class="recipes-more" bindtap="goToAllRecipes">查看全部 ›</text>
+      </view>
 
       <view class="recipes-grid">
         <block wx:for="{{filteredRecipes}}" wx:key="_id">
           <view class="recipe-card" bindtap="goToDetail" data-id="{{item._id}}">
-            <image class="recipe-card-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
-            <view class="recipe-card-info">
-              <text class="recipe-card-name">{{item.name}}</text>
-              <view class="recipe-card-tags">
-                <text wx:if="{{item.tags.taste}}" class="recipe-tag">{{item.tags.taste}}</text>
-                <text wx:if="{{item.tags.difficulty}}" class="recipe-tag">{{item.tags.difficulty}}</text>
-              </view>
+            <view class="recipe-image-wrapper">
+              <image class="recipe-image" src="{{item.coverUrl || '/images/default-cover.png'}}" mode="aspectFill" lazy-load="true"></image>
             </view>
-            <view class="recipe-card-action" catchtap="addToCart" data-recipe="{{item}}">
-              <text class="cart-icon">🛒</text>
+            <view class="recipe-info">
+              <text class="recipe-name">{{item.name}}</text>
+              <view class="recipe-tags" wx:if="{{item.tags}}">
+                <text class="tag" wx:if="{{item.tags.taste}}">{{item.tags.taste}}</text>
+                <text class="tag" wx:if="{{item.tags.difficulty}}">{{item.tags.difficulty}}</text>
+              </view>
             </view>
           </view>
         </block>
+
+        <!-- 加载状态占位 -->
+        <view wx:if="{{loading}}" class="recipe-card skeleton">
+          <view class="recipe-image-wrapper skeleton-image"></view>
+          <view class="recipe-info">
+            <view class="recipe-name-line"></view>
+            <view class="recipe-tags-line"></view>
+          </view>
+        </view>
       </view>
-    </view>
-  </view>
 
-  <!-- 加载和空状态 -->
-  <view wx:if="{{loading}}" class="loading">加载中...</view>
-  <view wx:if="{{!loading && filteredRecipes.length === 0}}" class="empty">暂无菜谱</view>
+      <view wx:if="{{!loading && filteredRecipes.length === 0}}" class="empty-state">暂无菜谱</view>
+    </view>
 
-  <!-- 固定按钮区域 -->
-  <view class="fixed-buttons" wx:if="{{!isEditing}}">
-    <view class="button-item add-button" bindtap="goToAddRecipe">
-      <text class="button-icon">+</text>
+    <!-- 底部安全区域 -->
+    <view class="safe-bottom"></view>
+  </scroll-view>
+
+  <!-- 悬浮按钮组 -->
+  <view class="float-buttons" wx:if="{{!isEditing}}">
+    <view class="float-btn" bindtap="goToAddRecipe">
+      <text class="float-btn-text">+</text>
     </view>
-    <view class="button-item random-button" bindtap="showRandomRecipeModal">
-      <text class="button-icon">🎲</text>
+    <view class="float-btn" bindtap="showRandomRecipeModal">
+      <text class="float-btn-emoji">🎲</text>
     </view>
-    <view class="button-item cart-button" bindtap="goToCart">
-      <text class="button-icon">🛒</text>
-      <view class="cart-count" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+    <view class="float-btn primary" bindtap="goToCart">
+      <text class="float-btn-emoji">🚀</text>
     </view>
   </view>
 
@@ -148,4 +169,5 @@
       </button>
     </view>
   </view>
+
 </view>

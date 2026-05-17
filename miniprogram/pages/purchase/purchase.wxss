@@ -1,212 +1,243 @@
-/* Apple Style 采购页样式 */
-@import "../../styles/design-tokens.wxss";
+/* 家味 HomeFlavor - 采购页样式 */
 
-.container {
+page {
+  background-color: #FFF9F5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.page-container {
   min-height: 100vh;
-  background-color: var(--canvas);
-}
-
-/* ========== 产品图块 ========== */
-.product-tile-dark {
-  width: 100%;
-  padding: 48rpx 0 24rpx;
-  background-color: var(--surface-tile-1);
-}
-
-.product-tile-parchment {
-  width: 100%;
-  padding: 24rpx 0 40rpx;
-  background-color: var(--canvas-parchment);
-}
-
-.product-tile-light {
-  width: 100%;
-  padding: 24rpx 0;
-  background-color: var(--canvas);
-}
-
-.tile-content {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 0 24rpx;
+  padding: 0 40rpx;
+  box-sizing: border-box;
 }
 
-.tile-title-on-dark {
-  font-family: var(--font-display);
-  font-size: 56rpx;
-  font-weight: var(--font-weight-semibold);
-  color: var(--body-on-dark);
-  letter-spacing: -0.56rpx;
-  line-height: 1.1;
-  text-align: center;
-  margin-bottom: 8rpx;
+/* ========== 安全区域 ========== */
+.safe-area-top {
+  height: var(--status-bar-height);
+  min-height: 88rpx;
 }
 
-.tile-lead-on-dark {
-  font-family: var(--font-text);
-  font-size: 26rpx;
-  font-weight: var(--font-weight-regular);
-  color: var(--body-on-dark);
-  letter-spacing: 0.392rpx;
-  line-height: 1.14;
+.safe-area-bottom {
+  height: 40rpx;
+}
+
+/* ========== 页面大标题区 ========== */
+.header-section {
+  padding: 32rpx 0 48rpx;
   text-align: center;
+}
+
+.page-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+  letter-spacing: 2rpx;
+}
+
+.page-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #A6A6A6;
+  margin-top: 8rpx;
 }
 
 /* ========== 采购列表 ========== */
-.shopping-list {
-  width: 100%;
+.list-section {
   display: flex;
   flex-direction: column;
-  gap: 12rpx;
+  gap: 24rpx;
 }
 
-.shopping-item-wrapper {
+/* 外层静态卡片容器 - 保持完美圆角 */
+.card-container {
   position: relative;
   width: 100%;
+  height: 160rpx;
+  background-color: #FFFFFF;
+  border-radius: 40rpx;
+  box-shadow: 0 10rpx 30rpx rgba(238, 120, 39, 0.03);
   overflow: hidden;
-  border-radius: 28rpx;
 }
 
-.shopping-item {
+/* 内层滑动包装器 */
+.swipe-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background-color: #FFFFFF;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.swipe-wrapper.swiped {
+  transform: translateX(-130rpx);
+}
+
+/* 内容区域 - 带有左侧padding防止文字贴边 */
+.content-area {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
-  background-color: var(--canvas);
-  border-radius: 28rpx;
-  padding: 20rpx;
-  border: 1px solid var(--hairline);
-  transition: transform 0.3s ease;
+  justify-content: space-between;
+  padding-left: 60rpx;
+  padding-right: 48rpx;
+  box-sizing: border-box;
 }
 
-.shopping-item.purchased {
-  opacity: 0.6;
+.content-left {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
 }
 
-.item-check {
-  margin-right: 16rpx;
-}
-
+/* 复选框 */
 .check-circle {
-  width: 44rpx;
-  height: 44rpx;
+  width: 40rpx;
+  height: 40rpx;
   border-radius: 50%;
-  border: 2px solid var(--hairline);
+  background-color: rgba(238, 120, 39, 0.1);
+  border: 2rpx solid #EE7827;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: all 0.2s ease;
+  flex-shrink: 0;
 }
 
 .check-circle.checked {
-  background-color: var(--primary);
-  border-color: var(--primary);
+  background-color: rgba(238, 120, 39, 0.1);
 }
 
 .check-mark {
-  font-size: 22rpx;
-  font-weight: var(--font-weight-bold);
-  color: var(--body-on-dark);
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #EE7827;
 }
 
 .item-info {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4rpx;
 }
 
 .item-name {
-  font-family: var(--font-text);
-  font-size: 26rpx;
-  font-weight: var(--font-weight-regular);
-  color: var(--ink);
-  letter-spacing: -0.448rpx;
-  line-height: 1.47;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+  letter-spacing: 1rpx;
 }
 
-.shopping-item.purchased .item-name {
+.item-name.purchased {
+  color: #A6A6A6;
   text-decoration: line-through;
-  color: var(--ink-muted-48);
 }
 
-.item-status {
-  font-family: var(--font-text);
+.status-badge {
+  font-size: 18rpx;
+  color: #EE7827;
+  background-color: #FFF9F5;
+  padding: 4rpx 20rpx;
+  border-radius: 999rpx;
+  margin-top: 8rpx;
+  width: fit-content;
+  font-weight: 500;
+}
+
+.swipe-hint {
   font-size: 24rpx;
-  font-weight: var(--font-weight-regular);
-  color: var(--ink-muted-48);
+  color: #D1D5DB;
 }
 
-.item-swipe-hint {
-  opacity: 0.3;
-}
-
-.swipe-icon {
-  font-size: 24rpx;
-  color: var(--ink-muted-48);
-}
-
-.delete-button {
+/* 右侧删除按钮 - 静止在卡片右侧 */
+.delete-btn {
   position: absolute;
   right: 0;
   top: 0;
   bottom: 0;
-  width: 140rpx;
-  background-color: #ff3b30;
+  width: 130rpx;
+  background-color: #FF5A5A;
+  border-radius: 0 40rpx 40rpx 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: -1;
+  z-index: 5;
 }
 
 .delete-icon {
-  font-size: 32rpx;
+  font-size: 40rpx;
 }
 
-/* ========== 操作按钮 ========== */
-.action-buttons {
-  width: 100%;
+/* ========== 底部操作按钮控制区 ========== */
+.action-section {
+  margin-top: 48rpx;
   display: flex;
   flex-direction: column;
-  gap: 12rpx;
+  gap: 20rpx;
 }
 
-.action-btn {
-  width: 100%;
-  background-color: var(--primary);
-  padding: 20rpx;
-  border-radius: 9999px;
+.primary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.btn {
+  border-radius: 999rpx;
   display: flex;
-  justify-content: center;
   align-items: center;
-  transition: transform 0.1s ease;
+  justify-content: center;
+  gap: 12rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  padding: 24rpx 16rpx;
 }
 
-.action-btn:active {
+.btn:active {
   transform: scale(0.96);
+  transition: all 0.2s;
 }
 
-.action-btn.secondary {
-  background-color: var(--canvas);
-  border: 1px solid var(--hairline);
+.primary-btn {
+  background-color: #EE7827;
+  color: #FFFFFF;
+  box-shadow: 0 16rpx 40rpx rgba(238, 120, 39, 0.15);
 }
 
-.action-btn-text {
-  font-family: var(--font-text);
-  font-size: 26rpx;
-  font-weight: var(--font-weight-semibold);
-  color: var(--body-on-dark);
+.secondary-btn {
+  background-color: #FFFFFF;
+  color: #816C62;
+  border: 2rpx solid rgba(229, 231, 235, 0.8);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.02);
 }
 
-.action-btn.secondary .action-btn-text {
-  color: var(--ink);
+.clear-completed-btn {
+  background-color: #FFF9F5;
+  color: #D1651A;
+  border: 2rpx solid rgba(238, 120, 39, 0.2);
+  font-size: 22rpx;
+  font-weight: 500;
+  padding: 20rpx 12rpx;
 }
 
-/* ========== 加载和空状态 ========== */
-.loading,
-.empty {
-  text-align: center;
-  padding: 128rpx 0;
-  color: var(--ink-muted-48);
-  font-family: var(--font-text);
+.clear-all-btn {
+  background-color: #F9FAFB;
+  color: #9CA3AF;
+  font-size: 22rpx;
+  font-weight: 500;
+  padding: 20rpx 12rpx;
+}
+
+.btn-icon {
   font-size: 28rpx;
+}
+
+.btn-text {
+  font-size: 24rpx;
 }

@@ -1,261 +1,81 @@
-<view class="container">
-  <!-- 封面图上传 -->
-  <view class="form-item">
-    <text class="label">封面图：</text>
-    <view class="upload-area">
-      <image 
-        src="{{coverUrl || '/images/default-cover.png'}}" 
-        mode="widthFix" 
-        class="cover-img"
-      ></image>
-      <button bindtap="chooseCover" class="upload-btn">选择图片</button>
+<view class="page-container">
+  <view class="safe-area-top"></view>
+
+  <view class="nav-bar">
+    <view class="nav-back" hover-class="nav-hover" hover-stay-time="100" bindtap="goBack">
+      <text class="nav-back-arrow">‹</text>
+      <text class="nav-back-text">返回</text>
     </view>
+    <text class="nav-title">编辑菜谱</text>
+    <view class="nav-placeholder"></view>
   </view>
 
-  <!-- 菜名输入 -->
-  <view class="form-item">
-    <text class="label">菜名：</text>
-    <input 
-      placeholder="请输入菜名" 
-      class="input"
-      bindinput="onNameChange"
-      value="{{name}}"
-    />
-  </view>
-
-  <!-- 原料清单 -->
-  <view class="form-item">
-    <text class="label">原料：</text>
-    <textarea 
-      placeholder="请输入原料，每行一种（例：猪肉 200g）" 
-      class="textarea"
-      bindinput="onIngredientsChange"
-      value="{{ingredients}}"
-      auto-height
-    ></textarea>
-  </view>
-
-  <!-- 标签选择 -->
-  <view class="form-item">
-    <text class="label">标签：</text>
-    <view class="tags-container">
-      <!-- 口味标签 -->
-      <view class="tag-group">
-        <text class="tag-title">口味：</text>
-        <block wx:for="{{tasteTags}}" wx:key="*this">
-          <text 
-            class="tag {{selectedTags.taste === item ? 'tag-selected' : ''}}"
-            bindtap="selectTag"
-            data-type="taste"
-            data-value="{{item}}"
-          >{{item}}</text>
-        </block>
+  <scroll-view class="scroll-content" scroll-y="true">
+    <view class="form-container">
+      <view class="form-section">
+        <text class="label">封面图：</text>
+        <view class="upload-area">
+          <image src="{{coverUrl || '/images/default-cover.png'}}" mode="aspectFill" class="cover-img" />
+          <view class="upload-btn" hover-class="btn-hover" hover-stay-time="100" bindtap="chooseCover">选择图片</view>
+        </view>
       </view>
 
-      <!-- 荤素标签 -->
-      <view class="tag-group">
-        <text class="tag-title">荤素：</text>
-        <block wx:for="{{meatTags}}" wx:key="*this">
-          <text 
-            class="tag {{selectedTags.meat === item ? 'tag-selected' : ''}}"
-            bindtap="selectTag"
-            data-type="meat"
-            data-value="{{item}}"
-          >{{item}}</text>
-        </block>
+      <view class="form-section">
+        <text class="label">菜名：</text>
+        <input placeholder="请输入菜名" class="input" bindinput="onNameChange" value="{{name}}" placeholder-class="input-placeholder" />
       </view>
 
-      <!-- 难度标签 -->
-      <view class="tag-group">
-        <text class="tag-title">难度：</text>
-        <block wx:for="{{difficultyTags}}" wx:key="*this">
-          <text 
-            class="tag {{selectedTags.difficulty === item ? 'tag-selected' : ''}}"
-            bindtap="selectTag"
-            data-type="difficulty"
-            data-value="{{item}}"
-          >{{item}}</text>
-        </block>
+      <view class="form-section">
+        <text class="label">原料：</text>
+        <textarea placeholder="请输入原料，每行一种（例：猪肉 200g）" class="textarea" bindinput="onIngredientsChange" value="{{ingredients}}" auto-height placeholder-class="input-placeholder" />
       </view>
-    </view>
-  </view>
 
-  <!-- 制作步骤区域 -->
-  <view class="form-item">
-    <text class="label">步骤：</text>
-    <view class="steps-container">
-      <!-- 步骤列表 -->
-      <block wx:for="{{steps}}" wx:key="index">
-        <view class="step-item">
-          <view class="step-number">{{index + 1}}.</view>
-          <view class="step-content">
-            <!-- 步骤描述 -->
-            <textarea 
-              placeholder="请输入步骤描述" 
-              class="step-textarea"
-              bindinput="onStepChange"
-              data-index="{{index}}"
-              value="{{item.desc}}"
-            ></textarea>
-            <!-- 步骤图片 -->
-            <view class="step-image-area">
-              <image 
-                src="{{item.img || '/images/default-step.png'}}" 
-                mode="widthFix" 
-                class="step-image"
-              ></image>
-              <button bindtap="chooseStepImage" data-index="{{index}}" class="step-upload-btn">
-                上传图片
-              </button>
-            </view>
-            <!-- 删除按钮 -->
-            <button 
-              bindtap="deleteStep" 
-              data-index="{{index}}" 
-              class="delete-btn"
-              wx:if="{{steps.length > 1}}"
-            >
-              删除步骤
-            </button>
+      <view class="form-section">
+        <text class="label">标签：</text>
+        <view class="tags-container">
+          <view class="tag-group">
+            <text class="tag-title">口味：</text>
+            <block wx:for="{{tasteTags}}" wx:key="*this">
+              <text class="tag {{selectedTags.taste === item ? 'tag-selected' : ''}}" hover-class="btn-hover" hover-stay-time="100" bindtap="selectTag" data-type="taste" data-value="{{item}}">{{item}}</text>
+            </block>
+          </view>
+          <view class="tag-group">
+            <text class="tag-title">荤素：</text>
+            <block wx:for="{{meatTags}}" wx:key="*this">
+              <text class="tag {{selectedTags.meat === item ? 'tag-selected' : ''}}" hover-class="btn-hover" hover-stay-time="100" bindtap="selectTag" data-type="meat" data-value="{{item}}">{{item}}</text>
+            </block>
+          </view>
+          <view class="tag-group">
+            <text class="tag-title">难度：</text>
+            <block wx:for="{{difficultyTags}}" wx:key="*this">
+              <text class="tag {{selectedTags.difficulty === item ? 'tag-selected' : ''}}" hover-class="btn-hover" hover-stay-time="100" bindtap="selectTag" data-type="difficulty" data-value="{{item}}">{{item}}</text>
+            </block>
           </view>
         </view>
-      </block>
-
-      <!-- 添加步骤按钮 -->
-      <button bindtap="addStep" class="add-step-btn">+ 添加步骤</button>
-    </view>
-  </view>
-
-  <!-- 保存按钮 -->
-  <button bindtap="updateMenu" class="save-btn">更新菜谱</button>
-</view><view class="container">
-  <!-- 封面图上传 -->
-  <view class="form-item">
-    <text class="label">封面图：</text>
-    <view class="upload-area">
-      <image 
-        src="{{coverUrl || '/images/default-cover.png'}}" 
-        mode="widthFix" 
-        class="cover-img"
-      ></image>
-      <button bindtap="chooseCover" class="upload-btn">选择图片</button>
-    </view>
-  </view>
-
-  <!-- 菜名输入 -->
-  <view class="form-item">
-    <text class="label">菜名：</text>
-    <input 
-      placeholder="请输入菜名" 
-      class="input"
-      bindinput="onNameChange"
-      value="{{name}}"
-    />
-  </view>
-
-  <!-- 原料清单 -->
-  <view class="form-item">
-    <text class="label">原料：</text>
-    <textarea 
-      placeholder="请输入原料，每行一种（例：猪肉 200g）" 
-      class="textarea"
-      bindinput="onIngredientsChange"
-      value="{{ingredients}}"
-      auto-height
-    ></textarea>
-  </view>
-
-  <!-- 标签选择 -->
-  <view class="form-item">
-    <text class="label">标签：</text>
-    <view class="tags-container">
-      <!-- 口味标签 -->
-      <view class="tag-group">
-        <text class="tag-title">口味：</text>
-        <block wx:for="{{tasteTags}}" wx:key="*this">
-          <text 
-            class="tag {{selectedTags.taste === item ? 'tag-selected' : ''}}"
-            bindtap="selectTag"
-            data-type="taste"
-            data-value="{{item}}"
-          >{{item}}</text>
-        </block>
       </view>
 
-      <!-- 荤素标签 -->
-      <view class="tag-group">
-        <text class="tag-title">荤素：</text>
-        <block wx:for="{{meatTags}}" wx:key="*this">
-          <text 
-            class="tag {{selectedTags.meat === item ? 'tag-selected' : ''}}"
-            bindtap="selectTag"
-            data-type="meat"
-            data-value="{{item}}"
-          >{{item}}</text>
-        </block>
-      </view>
-
-      <!-- 难度标签 -->
-      <view class="tag-group">
-        <text class="tag-title">难度：</text>
-        <block wx:for="{{difficultyTags}}" wx:key="*this">
-          <text 
-            class="tag {{selectedTags.difficulty === item ? 'tag-selected' : ''}}"
-            bindtap="selectTag"
-            data-type="difficulty"
-            data-value="{{item}}"
-          >{{item}}</text>
-        </block>
-      </view>
-    </view>
-  </view>
-
-  <!-- 制作步骤区域 -->
-  <view class="form-item">
-    <text class="label">步骤：</text>
-    <view class="steps-container">
-      <!-- 步骤列表 -->
-      <block wx:for="{{steps}}" wx:key="index">
-        <view class="step-item">
-          <view class="step-number">{{index + 1}}.</view>
-          <view class="step-content">
-            <!-- 步骤描述 -->
-            <textarea 
-              placeholder="请输入步骤描述" 
-              class="step-textarea"
-              bindinput="onStepChange"
-              data-index="{{index}}"
-              value="{{item.desc}}"
-            ></textarea>
-            <!-- 步骤图片 -->
-            <view class="step-image-area">
-              <image 
-                src="{{item.img || '/images/default-step.png'}}" 
-                mode="widthFix" 
-                class="step-image"
-              ></image>
-              <button bindtap="chooseStepImage" data-index="{{index}}" class="step-upload-btn">
-                上传图片
-              </button>
+      <view class="form-section">
+        <text class="label">步骤：</text>
+        <view class="steps-container">
+          <block wx:for="{{steps}}" wx:key="index">
+            <view class="step-item">
+              <text class="step-number">{{index + 1}}.</text>
+              <view class="step-content">
+                <textarea placeholder="请输入步骤描述" class="step-textarea" bindinput="onStepChange" data-index="{{index}}" value="{{item.desc}}" placeholder-class="input-placeholder" />
+                <view class="step-image-area">
+                  <image src="{{item.img || '/images/default-step.png'}}" mode="aspectFill" class="step-image" />
+                  <view class="step-upload-btn" hover-class="btn-hover" hover-stay-time="100" bindtap="chooseStepImage" data-index="{{index}}">上传图片</view>
+                </view>
+                <view wx:if="{{steps.length > 1}}" class="delete-btn-step" hover-class="btn-hover" hover-stay-time="100" bindtap="deleteStep" data-index="{{index}}">删除步骤</view>
+              </view>
             </view>
-            <!-- 删除按钮 -->
-            <button 
-              bindtap="deleteStep" 
-              data-index="{{index}}" 
-              class="delete-btn"
-              wx:if="{{steps.length > 1}}"
-            >
-              删除步骤
-            </button>
-          </view>
+          </block>
+          <view class="add-step-btn" hover-class="btn-hover" hover-stay-time="100" bindtap="addStep">+ 添加步骤</view>
         </view>
-      </block>
+      </view>
 
-      <!-- 添加步骤按钮 -->
-      <button bindtap="addStep" class="add-step-btn">+ 添加步骤</button>
+      <view class="save-btn" hover-class="btn-hover" hover-stay-time="100" bindtap="updateMenu">更新菜谱</view>
     </view>
-  </view>
-
-  <!-- 保存按钮 -->
-  <button bindtap="updateMenu" class="save-btn">更新菜谱</button>
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
 </view>

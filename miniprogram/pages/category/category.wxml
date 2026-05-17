@@ -1,50 +1,85 @@
 <view class="container">
+  <!-- 手机顶部状态栏占位 -->
+  <view class="status-bar-placeholder"></view>
+
+  <!-- 顶部导航栏 -->
   <view class="header">
     <view class="back-btn" bindtap="goBack">
       <text class="back-icon">←</text>
     </view>
     <text class="title">{{categoryName}}</text>
-    <view class="edit-btn" bindtap="handleEditBtn">
-      <text class="edit-text">{{isEditing ? '完成' : '管理'}}</text>
+    <view class="edit-btn" bindtap="toggleEditMode">
+      <text class="edit-text {{isEditing ? 'editing' : ''}}">{{isEditing ? '完成' : '管理'}}</text>
     </view>
   </view>
 
-  <view class="recipe-list">
-    <block wx:for="{{recipeList}}" wx:key="_id">
-      <view class="recipe-item {{isEditing ? 'editing-mode' : ''}} {{draggedItem === item._id ? 'dragging' : ''}}" data-id="{{item._id}}" bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd" bindtap="handleTap" style="transform: {{draggedItem === item._id ? 'scale(1.05)' : 'scale(1)'}}; opacity: {{draggedItem === item._id ? '0.8' : '1'}}; transition: all 0.2s ease; z-index: {{draggedItem === item._id ? '10' : '1'}};" catchtouchmove="true">
-        <image class="recipe-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
-        <view class="recipe-info">
-          <text class="recipe-name">{{item.name}}</text>
-          <view class="recipe-tags">
-            <text class="tag">{{item.tags.taste}}</text>
-            <text class="tag">{{item.tags.difficulty}}</text>
+  <!-- 页面主滚动内容 -->
+  <scroll-view class="main-scroll" scroll-y="true" enhanced="true" show-scrollbar="false">
+    <view class="content-area">
+
+      <!-- 菜谱列表 -->
+      <view id="recipeList" class="recipe-list">
+        <block wx:for="{{recipeList}}" wx:key="_id">
+          <view id="item-{{item._id}}" class="recipe-item {{isEditing ? 'editing-mode shake-edit' : ''}}" data-id="{{item._id}}">
+            <!-- 左侧缩略图 -->
+            <view class="image-wrapper">
+              <image class="recipe-image" src="{{item.coverUrl}}" mode="aspectFill" wx:if="{{item.coverUrl}}"></image>
+              <view class="recipe-placeholder" wx:else>
+                <text class="placeholder-emoji">🍲</text>
+              </view>
+            </view>
+
+            <!-- 右侧标题与标签 -->
+            <view class="recipe-info">
+              <text class="recipe-name">{{item.name}}</text>
+              <view class="recipe-tags">
+                <text class="tag taste" wx:if="{{item.tags && item.tags.taste}}">{{item.tags.taste}}</text>
+                <text class="tag difficulty" wx:if="{{item.tags && item.tags.difficulty}}">{{item.tags.difficulty}}</text>
+              </view>
+            </view>
+
+            <!-- 删除图标 -->
+            <view class="delete-badge {{isEditing ? 'show' : ''}}" catchtap="removeItem" data-id="{{item._id}}">
+              <text class="delete-icon">✕</text>
+            </view>
           </view>
-        </view>
-        <view wx:if="{{isEditing}}" class="delete-btn" bindtap="handleSwipeToDelete" data-id="{{item._id}}">
-          <text class="delete-icon">删除</text>
+        </block>
+
+        <!-- 空状态 -->
+        <view wx:if="{{!loading && recipeList.length === 0}}" class="empty-category">
+          <text>暂无菜品，请从下方添加</text>
         </view>
       </view>
-    </block>
-    <view wx:if="{{!loading && recipeList.length === 0}}" class="empty-category">
-      <text>暂无菜品，请从下方添加</text>
-    </view>
-  </view>
 
-  <view class="add-section" wx:if="{{!isEditing}}">
-    <text class="section-title">添加菜品</text>
-    <view class="all-recipes-list">
-      <block wx:for="{{allRecipes}}" wx:key="_id">
-        <view class="recipe-item-small" bindtap="addToCategory" data-id="{{item._id}}">
-          <image class="small-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
+      <!-- 底部安全区域，给固定面板留出空间 -->
+      <view class="bottom-safe-area"></view>
+
+    </view>
+  </scroll-view>
+
+  <!-- 底部添加菜品面板 (非编辑模式显示) -->
+  <view class="add-panel" wx:if="{{!isEditing}}">
+    <view class="panel-header">
+      <text class="panel-title">添加菜品</text>
+      <text class="panel-hint">点击直接加入{{categoryName}}</text>
+    </view>
+
+    <!-- 3列网格布局的备选池 -->
+    <view class="recipes-grid">
+      <block wx:for="{{allRecipes}}" wx:key="_id" wx:if="{{!isRecipeInCategory(item._id)}}">
+        <view class="recipe-grid-item" catchtap="addNewItem" data-id="{{item._id}}" data-name="{{item.name}}" data-tags="{{item.tags}}" data-cover="{{item.coverUrl}}">
+          <view class="small-image-wrapper">
+            <image class="small-image" src="{{item.coverUrl}}" mode="aspectFill" wx:if="{{item.coverUrl}}"></image>
+            <view class="small-placeholder" wx:else>
+              <text class="small-emoji">🍲</text>
+            </view>
+          </view>
           <text class="small-name">{{item.name}}</text>
         </view>
       </block>
     </view>
   </view>
 
-  <view wx:if="{{isEditing}}" class="edit-hint">
-    <text>提示：长按拖动排序，左滑删除菜品</text>
-  </view>
-
+  <!-- 加载状态 -->
   <view wx:if="{{loading}}" class="loading">加载中...</view>
 </view>

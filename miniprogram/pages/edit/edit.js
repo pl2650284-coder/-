@@ -17,6 +17,10 @@ Page({
     recipeId: '' // 当前编辑的菜谱ID
   },
 
+  goBack() {
+    wx.navigateBack();
+  },
+
   onLoad(options) {
     const recipeId = options.id; // 从URL获取菜谱ID
     this.setData({ recipeId });

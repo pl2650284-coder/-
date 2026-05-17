@@ -1,0 +1,81 @@
+<view class="container">
+  <!-- 状态栏占位 -->
+  <view class="status-bar-placeholder"></view>
+
+  <!-- 顶部导航栏 -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="title">所有菜品</text>
+    <view class="manage-btn" bindtap="toggleEditMode">
+      <text class="manage-text {{isEditing ? 'editing' : ''}}">{{isEditing ? '完成' : '管理'}}</text>
+    </view>
+  </view>
+
+  <!-- 主滚动内容 -->
+  <scroll-view class="main-scroll" scroll-y="true" enhanced="true" show-scrollbar="false">
+    <view class="content-area">
+      <!-- 批量操作栏 -->
+      <view class="batch-bar" wx:if="{{isEditing && selectedIds.length > 0}}">
+        <text class="selected-count">已选 {{selectedIds.length}} 项</text>
+        <view class="batch-actions">
+          <view class="batch-btn delete" bindtap="batchDelete">
+            <text class="btn-icon">🗑️</text>
+            <text class="btn-text">删除</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 全选 -->
+      <view class="select-all-bar" wx:if="{{isEditing}}">
+        <view class="select-all" bindtap="toggleSelectAll">
+          <view class="checkbox {{isAllSelected ? 'checked' : ''}}">
+            <text wx:if="{{isAllSelected}}" class="check-mark">✓</text>
+          </view>
+          <text class="select-all-text">全选</text>
+        </view>
+      </view>
+
+      <!-- 菜谱网格列表 -->
+      <view class="recipes-grid">
+        <block wx:for="{{allRecipes}}" wx:key="_id">
+          <view class="recipe-card {{isEditing ? 'editing' : ''}} {{selectedIds.includes(item._id) ? 'selected' : ''}}" bindtap="{{isEditing ? 'toggleSelect' : 'goToDetail'}}" data-id="{{item._id}}">
+            <!-- 选中标记 -->
+            <view class="select-badge" wx:if="{{isEditing}}">
+              <view class="checkbox {{selectedIds.includes(item._id) ? 'checked' : ''}}">
+                <text wx:if="{{selectedIds.includes(item._id)}}" class="check-mark">✓</text>
+              </view>
+            </view>
+
+            <view class="recipe-image-wrapper">
+              <image class="recipe-image" src="{{item.coverUrl || '/images/default-cover.png'}}" mode="aspectFill"></image>
+            </view>
+
+            <view class="recipe-info">
+              <text class="recipe-name">{{item.name}}</text>
+              <view class="recipe-tags" wx:if="{{item.tags}}">
+                <text class="tag" wx:if="{{item.tags.taste}}">{{item.tags.taste}}</text>
+                <text class="tag" wx:if="{{item.tags.difficulty}}">{{item.tags.difficulty}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{!loading && allRecipes.length === 0}}" class="empty-state">
+        <text class="empty-icon">🍳</text>
+        <text class="empty-text">暂无菜品</text>
+      </view>
+
+      <!-- 底部安全区域 -->
+      <view class="safe-bottom"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

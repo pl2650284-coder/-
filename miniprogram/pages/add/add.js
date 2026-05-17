@@ -21,6 +21,10 @@ Page({
     }
   },
 
+  goBack() {
+    wx.navigateBack();
+  },
+
   // 输入菜谱名称
   onNameInput: function(e) {
     this.setData({ name: e.detail.value });
