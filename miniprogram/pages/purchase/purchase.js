@@ -346,6 +346,11 @@ Page({
         displayList: updatedList
       });
 
+      // 如果标记为已采购，同步到采购历史
+      if (newStatus) {
+        this.addToPurchaseHistory(item.name);
+      }
+
       this.syncToFamily();
 
       wx.cloud.callFunction({
@@ -362,6 +367,51 @@ Page({
         title: newStatus ? '已标记为已采购' : '已取消采购标记',
         icon: 'success'
       });
+    }
+  },
+
+  // 添加到采购历史
+  addToPurchaseHistory(itemName) {
+    try {
+      const purchaseHistory = wx.getStorageSync('purchaseHistory') || [];
+      const today = new Date();
+      const todayStr = today.toLocaleDateString('zh-CN');
+      const timeStr = today.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+      
+      // 检查当天是否已有记录
+      const todayIndex = purchaseHistory.findIndex(item => item.date === todayStr);
+      
+      if (todayIndex >= 0) {
+        // 如果当天已有记录，添加到items数组
+        const updatedHistory = [...purchaseHistory];
+        if (!updatedHistory[todayIndex].items) {
+          updatedHistory[todayIndex].items = [];
+        }
+        updatedHistory[todayIndex].items.push({
+          id: Date.now(),
+          name: itemName,
+          time: timeStr
+        });
+        wx.setStorageSync('purchaseHistory', updatedHistory);
+      } else {
+        // 如果当天没有记录，创建新的记录
+        const newRecord = {
+          id: Date.now(),
+          date: todayStr,
+          dateSort: today.getTime(),
+          items: [{
+            id: Date.now(),
+            name: itemName,
+            time: timeStr
+          }]
+        };
+        purchaseHistory.push(newRecord);
+        // 按日期排序（最新的在前面）
+        purchaseHistory.sort((a, b) => b.dateSort - a.dateSort);
+        wx.setStorageSync('purchaseHistory', purchaseHistory);
+      }
+    } catch (e) {
+      console.error('添加到采购历史失败', e);
     }
   },
 

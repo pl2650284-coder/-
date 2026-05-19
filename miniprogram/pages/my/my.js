@@ -51,7 +51,12 @@ Page({
     vegetableCount: 0,
     fruitCount: 0,
     snackCount: 0,
-    showFridgeEmpty: false
+    showFridgeEmpty: false,
+    // 保质期计算相关
+    newFridgeItemBuyDate: '',
+    newFridgeItemShelfLife: '',
+    shelfLifeUnits: ['天', '周', '月'],
+    showExpireDate: ''
   },
 
   onLoad() {
@@ -197,24 +202,84 @@ Page({
       return;
     }
 
-    const newItem = {
-      id: Date.now(),
-      name: newPurchaseName,
-      note: newPurchaseNote,
-      time: new Date().toLocaleDateString('zh-CN') + ' ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
-    };
+    // 支持批量添加（用逗号或换行分隔）
+    const items = newPurchaseName.split(/[,\n，]/).filter(item => item.trim() !== '');
+    
+    if (items.length === 0) {
+      wx.showToast({ title: '请输入有效的采购物品', icon: 'none' });
+      return;
+    }
 
-    const purchaseHistory = [...this.data.purchaseHistory, newItem];
+    let purchaseHistory = [...this.data.purchaseHistory];
+    const today = new Date();
+    const todayStr = today.toLocaleDateString('zh-CN');
+    const timeStr = today.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+
+    // 检查当天是否已有记录
+    const todayIndex = purchaseHistory.findIndex(item => item.date === todayStr);
+
+    if (todayIndex >= 0) {
+      // 如果当天已有记录，添加到items数组
+      if (!purchaseHistory[todayIndex].items) {
+        purchaseHistory[todayIndex].items = [];
+      }
+      items.forEach(name => {
+        purchaseHistory[todayIndex].items.push({
+          id: Date.now(),
+          name: name.trim(),
+          note: newPurchaseNote,
+          time: timeStr
+        });
+      });
+    } else {
+      // 如果当天没有记录，创建新的记录
+      const newRecord = {
+        id: Date.now(),
+        date: todayStr,
+        dateSort: today.getTime(),
+        items: items.map(name => ({
+          id: Date.now(),
+          name: name.trim(),
+          note: newPurchaseNote,
+          time: timeStr
+        }))
+      };
+      purchaseHistory.push(newRecord);
+      // 按日期排序（最新的在前面）
+      purchaseHistory.sort((a, b) => b.dateSort - a.dateSort);
+    }
+
     this.setData({ purchaseHistory });
     wx.setStorageSync('purchaseHistory', purchaseHistory);
 
-    wx.showToast({ title: '添加成功', icon: 'success' });
+    wx.showToast({ title: `成功添加 ${items.length} 个物品`, icon: 'success' });
     this.hideAddPurchaseHistory();
   },
 
   deletePurchaseHistory(e) {
-    const id = e.currentTarget.dataset.id;
-    const purchaseHistory = this.data.purchaseHistory.filter(item => item.id !== id);
+    const { id, type, parentId } = e.currentTarget.dataset;
+    
+    let purchaseHistory = [...this.data.purchaseHistory];
+    
+    if (type === 'item') {
+      // 删除单个采购项
+      purchaseHistory = purchaseHistory.map(day => {
+        if (day.id === parentId && day.items) {
+          return {
+            ...day,
+            items: day.items.filter(item => item.id !== id)
+          };
+        }
+        return day;
+      });
+      
+      // 如果某天的items为空，删除该天记录
+      purchaseHistory = purchaseHistory.filter(day => !day.items || day.items.length > 0);
+    } else {
+      // 删除整天天记录
+      purchaseHistory = purchaseHistory.filter(item => item.id !== id);
+    }
+
     this.setData({ purchaseHistory });
     wx.setStorageSync('purchaseHistory', purchaseHistory);
     wx.showToast({ title: '删除成功', icon: 'success' });
@@ -222,12 +287,73 @@ Page({
 
   loadPurchaseHistory() {
     try {
-      const history = wx.getStorageSync('purchaseHistory') || [];
+      let history = wx.getStorageSync('purchaseHistory') || [];
+      
+      // 数据迁移：将旧格式转换为新格式（按天分组）
+      history = this.migratePurchaseHistory(history);
+      
+      // 按日期排序（最新的在前面）
+      history.sort((a, b) => b.dateSort - a.dateSort);
+      
       this.setData({ purchaseHistory: history });
     } catch (e) {
       console.error('加载采购历史失败', e);
       this.setData({ purchaseHistory: [] });
     }
+  },
+
+  // 数据迁移：将旧格式转换为按天分组的新格式
+  migratePurchaseHistory(history) {
+    if (!history || history.length === 0) return [];
+    
+    // 检查是否已经是新格式
+    const firstItem = history[0];
+    if (firstItem && firstItem.date && firstItem.items) {
+      return history; // 已经是新格式
+    }
+    
+    // 旧格式转换为新格式
+    const newHistory = [];
+    const dateMap = {};
+    
+    history.forEach(item => {
+      // 从旧格式的time中提取日期
+      let dateStr = '';
+      if (item.time) {
+        dateStr = item.time.split(' ')[0];
+      } else {
+        dateStr = new Date().toLocaleDateString('zh-CN');
+      }
+      
+      if (!dateMap[dateStr]) {
+        dateMap[dateStr] = {
+          id: Date.now(),
+          date: dateStr,
+          dateSort: new Date(dateStr).getTime(),
+          items: []
+        };
+        newHistory.push(dateMap[dateStr]);
+      }
+      
+      dateMap[dateStr].items.push({
+        id: item.id || Date.now(),
+        name: item.name,
+        note: item.note || '',
+        time: item.time ? item.time.split(' ')[1] || '' : ''
+      });
+    });
+    
+    // 按日期排序
+    newHistory.sort((a, b) => b.dateSort - a.dateSort);
+    return newHistory;
+  },
+
+  // 展开/收起某天的详情
+  toggleDayDetail(e) {
+    const dayId = e.currentTarget.dataset.id;
+    this.setData({
+      expandedDayId: this.data.expandedDayId === dayId ? null : dayId
+    });
   },
 
   // 店铺记录功能
@@ -353,7 +479,10 @@ Page({
       newFridgeItemAmount: '',
       newFridgeItemUnit: '',
       customUnit: '',
-      showCustomUnitInput: false
+      showCustomUnitInput: false,
+      newFridgeItemBuyDate: todayStr,
+      newFridgeItemShelfLife: '',
+      showExpireDate: ''
     });
   },
   hideAddFridgeItem() {
@@ -368,6 +497,36 @@ Page({
   onCustomUnitInput(e) { this.setData({ customUnit: e.detail.value }); },
   switchFridgeCategory(e) { this.setData({ newFridgeItemCategory: e.currentTarget.dataset.category }); },
   onFridgeDateChange(e) { this.setData({ newFridgeItemDate: e.detail.value }); },
+  onFridgeBuyDateChange(e) { 
+    this.setData({ newFridgeItemBuyDate: e.detail.value });
+    this.calculateExpireDate();
+  },
+  onFridgeShelfLifeInput(e) { 
+    this.setData({ newFridgeItemShelfLife: e.detail.value });
+    this.calculateExpireDate();
+  },
+  calculateExpireDate() {
+    const { newFridgeItemBuyDate, newFridgeItemShelfLife } = this.data;
+    if (!newFridgeItemBuyDate || !newFridgeItemShelfLife) {
+      this.setData({ showExpireDate: '' });
+      return;
+    }
+
+    const days = parseInt(newFridgeItemShelfLife);
+    if (isNaN(days) || days <= 0) {
+      this.setData({ showExpireDate: '' });
+      return;
+    }
+
+    const buyDate = new Date(newFridgeItemBuyDate);
+    buyDate.setDate(buyDate.getDate() + days);
+    
+    const expireDateStr = `${buyDate.getFullYear()}-${String(buyDate.getMonth() + 1).padStart(2, '0')}-${String(buyDate.getDate()).padStart(2, '0')}`;
+    this.setData({ 
+      showExpireDate: expireDateStr,
+      newFridgeItemDate: expireDateStr
+    });
+  },
   onFridgeUnitChange(e) {
     const unitIndex = e.detail.value;
     const selectedUnit = this.data.fridgeUnits[unitIndex];

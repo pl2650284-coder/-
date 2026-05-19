@@ -160,13 +160,27 @@
     <scroll-view class="modal-scroll-area" scroll-y="true">
       <view class="history-list" wx:if="{{purchaseHistory.length > 0}}">
         <block wx:for="{{purchaseHistory}}" wx:key="id">
-          <view class="history-item">
-            <view class="history-info">
-              <text class="history-name">{{item.name}}</text>
-              <text class="history-time">{{item.time}}</text>
+          <!-- 日期分组标题 -->
+          <view class="history-day-header" bindtap="toggleDayDetail" data-id="{{item.id}}">
+            <view class="day-info">
+              <text class="day-date">{{item.date}}</text>
+              <text class="day-count">共 {{item.items ? item.items.length : 0}} 件</text>
             </view>
-            <view class="delete-history-btn" bindtap="deletePurchaseHistory" data-id="{{item.id}}">
-              <text>🗑️</text>
+            <text class="day-arrow {{expandedDayId === item.id ? 'expanded' : ''}}">▼</text>
+          </view>
+          
+          <!-- 当天采购详情（可展开/收起） -->
+          <view class="history-day-detail" wx:if="{{expandedDayId === item.id && item.items && item.items.length > 0}}">
+            <view class="day-items">
+              <view class="day-item" wx:for="{{item.items}}" wx:key="id" wx:for-item="subItem">
+                <view class="item-info">
+                  <text class="item-name">{{subItem.name}}</text>
+                  <text class="item-time" wx:if="{{subItem.time}}">{{subItem.time}}</text>
+                </view>
+                <view class="delete-item-btn" bindtap="deletePurchaseHistory" data-id="{{subItem.id}}" data-type="item" data-parent-id="{{item.id}}">
+                  <text>🗑️</text>
+                </view>
+              </view>
             </view>
           </view>
         </block>
@@ -181,13 +195,14 @@
 
 <!-- 添加采购历史弹窗 -->
 <view class="modal-overlay {{showAddPurchaseHistoryModal ? 'show' : ''}}" catchtap="hideAddPurchaseHistory">
-  <view class="modal-wrapper" catchtap="preventModalTap">
+  <view class="modal-wrapper {{showAddPurchaseHistoryModal ? 'show' : ''}}" catchtap="preventModalTap">
     <view class="modal-content">
       <view class="modal-header">
         <text class="modal-title">添加采购记录</text>
+        <text class="modal-subtitle">支持批量添加，用逗号或换行分隔</text>
       </view>
 
-      <input class="modal-input" placeholder="采购物品名称" value="{{newPurchaseName}}" bindinput="onPurchaseNameInput" placeholder-class="modal-placeholder" />
+      <input class="modal-input" placeholder="采购物品名称（可多个）" value="{{newPurchaseName}}" bindinput="onPurchaseNameInput" placeholder-class="modal-placeholder" />
       <input class="modal-input" placeholder="备注（可选）" value="{{newPurchaseNote}}" bindinput="onPurchaseNoteInput" placeholder-class="modal-placeholder" />
 
       <view class="modal-buttons">
@@ -273,7 +288,7 @@
 
 <!-- 添加店铺弹窗 -->
 <view class="modal-overlay {{showAddShopModal ? 'show' : ''}}" catchtap="hideAddShopModal">
-  <view class="modal-wrapper" catchtap="preventModalTap">
+  <view class="modal-wrapper {{showAddShopModal ? 'show' : ''}}" catchtap="preventModalTap">
     <view class="modal-content">
       <view class="modal-header">
         <text class="modal-title">添加店铺</text>
@@ -359,7 +374,7 @@
 
 <!-- 添加/编辑食材弹窗 -->
 <view class="modal-overlay {{showAddFridgeItemModal || showEditFridgeItemModal ? 'show' : ''}}" catchtap="hideAddFridgeItem">
-  <view class="modal-wrapper fridge-modal" catchtap="preventModalTap">
+  <view class="modal-wrapper fridge-modal {{showAddFridgeItemModal || showEditFridgeItemModal ? 'show' : ''}}" catchtap="preventModalTap">
     <view class="modal-content">
       <view class="modal-header">
         <text class="modal-title">{{showEditFridgeItemModal ? '编辑食材' : '添加食材'}}</text>
@@ -392,11 +407,26 @@
         </view>
       </view>
 
-      <picker mode="date" value="{{newFridgeItemDate}}" bindchange="onFridgeDateChange">
-        <view class="date-picker">
-          <text>{{newFridgeItemDate || '选择保质期'}}</text>
+      <!-- 保质期计算 -->
+      <view class="shelf-life-section">
+        <text class="section-title">📅 保质期计算（可选）</text>
+        
+        <!-- 购买时间 -->
+        <text class="field-label">购买时间</text>
+        <picker mode="date" value="{{newFridgeItemBuyDate}}" bindchange="onFridgeBuyDateChange">
+          <view class="date-picker">
+            <text>{{newFridgeItemBuyDate || '选择购买日期'}}</text>
+          </view>
+        </picker>
+        
+        <view class="shelf-life-input-section">
+          <input class="modal-input shelf-life-input" type="digit" placeholder="保质期（天）" value="{{newFridgeItemShelfLife}}" bindinput="onFridgeShelfLifeInput" placeholder-class="modal-placeholder" />
         </view>
-      </picker>
+        <view class="expire-date-result" wx:if="{{showExpireDate}}">
+          <text class="expire-label">计算结果：</text>
+          <text class="expire-value">保质期至 {{showExpireDate}}</text>
+        </view>
+      </view>
 
       <input class="modal-input" placeholder="备注（可选）" value="{{newFridgeItemNote}}" bindinput="onFridgeItemNoteInput" placeholder-class="modal-placeholder" />
 

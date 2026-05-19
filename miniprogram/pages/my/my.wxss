@@ -360,16 +360,26 @@ page {
   width: 100%;
   background-color: #F9FAFB;
   border-radius: 40rpx;
-  padding: 28rpx 32rpx;
+  padding: 0 32rpx;
   font-size: 28rpx;
   color: #2D2D2D;
   text-align: center;
   box-sizing: border-box;
   margin-bottom: 32rpx;
+  line-height: 88rpx;
+  height: 88rpx;
+}
+
+.modal-input::placeholder {
+  color: #A6A6A6;
+  font-size: 28rpx;
+  text-align: center;
 }
 
 .modal-placeholder {
   color: #A6A6A6;
+  font-size: 28rpx;
+  text-align: center;
 }
 
 .modal-buttons {
@@ -515,9 +525,118 @@ page {
 .history-list {
   display: flex;
   flex-direction: column;
-  gap: 24rpx;
+  gap: 16rpx;
 }
 
+/* 日期分组标题 */
+.history-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+  padding: 28rpx 32rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.day-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.day-date {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+}
+
+.day-count {
+  font-size: 22rpx;
+  color: #A6A6A6;
+  background-color: #F3F4F6;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+}
+
+.day-arrow {
+  font-size: 20rpx;
+  color: #A6A6A6;
+  transition: transform 0.3s ease;
+}
+
+.day-arrow.expanded {
+  transform: rotate(180deg);
+}
+
+/* 当天采购详情 */
+.history-day-detail {
+  padding-left: 24rpx;
+  padding-right: 24rpx;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.day-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 16rpx 24rpx;
+  background-color: #FFF9F5;
+  border-radius: 16rpx;
+  margin-top: -8rpx;
+}
+
+.day-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.04);
+}
+
+.day-item:last-child {
+  border-bottom: none;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.item-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2D2D2D;
+}
+
+.item-time {
+  font-size: 20rpx;
+  color: #A6A6A6;
+}
+
+.delete-item-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 89, 89, 0.08);
+  border-radius: 50%;
+}
+
+/* 旧样式（兼容） */
 .history-item {
   display: flex;
   align-items: center;
@@ -796,24 +915,86 @@ page {
   flex: 1;
   background-color: #F9FAFB;
   border-radius: 40rpx;
-  padding: 24rpx 32rpx;
+  padding: 0 32rpx;
   font-size: 28rpx;
   color: #2D2D2D;
   text-align: center;
+  line-height: 88rpx;
+  height: 88rpx;
+  box-sizing: border-box;
 }
 
 .unit-picker {
   flex: 1;
   background-color: #F9FAFB;
   border-radius: 40rpx;
-  padding: 24rpx 32rpx;
+  padding: 0 32rpx;
   font-size: 28rpx;
   color: #2D2D2D;
   text-align: center;
+  line-height: 88rpx;
+  height: 88rpx;
+  box-sizing: border-box;
 }
 
 .custom-unit-section {
   margin-bottom: 24rpx;
+}
+
+/* 保质期计算样式 */
+.shelf-life-section {
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  background-color: #FFF9F5;
+  border-radius: 24rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2D2D2D;
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.field-label {
+  display: block;
+  font-size: 26rpx;
+  color: #2D2D2D;
+  margin-bottom: 16rpx;
+  text-align: center;
+  font-weight: 500;
+}
+
+.shelf-life-input-section {
+  margin-bottom: 16rpx;
+}
+
+.shelf-life-input {
+  width: 100%;
+}
+
+.expire-date-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 16rpx;
+  background-color: rgba(16, 185, 129, 0.1);
+  border-radius: 16rpx;
+  margin-top: 12rpx;
+}
+
+.expire-label {
+  font-size: 24rpx;
+  color: #816C62;
+}
+
+.expire-value {
+  font-size: 24rpx;
+  color: #10B981;
+  font-weight: 600;
 }
 
 .fridge-modal .modal-content {
@@ -850,12 +1031,14 @@ page {
   width: 100%;
   background-color: #F9FAFB;
   border-radius: 40rpx;
-  padding: 28rpx 32rpx;
+  padding: 0 32rpx;
   font-size: 28rpx;
   color: #2D2D2D;
   text-align: center;
   box-sizing: border-box;
   margin-bottom: 24rpx;
+  line-height: 88rpx;
+  height: 88rpx;
 }
 
 /* 轮播图编辑样式 */
@@ -918,12 +1101,14 @@ page {
 
 .swiper-title-input {
   width: 100%;
-  padding: 20rpx 24rpx;
+  padding: 0 24rpx;
   background-color: #F9FAFB;
   border-radius: 24rpx;
   font-size: 26rpx;
   color: #2D2D2D;
   box-sizing: border-box;
+  line-height: 80rpx;
+  height: 80rpx;
 }
 
 .add-swiper-btn {
