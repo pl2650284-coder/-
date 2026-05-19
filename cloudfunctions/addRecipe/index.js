@@ -2,14 +2,12 @@
 const cloud = require('wx-server-sdk')
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV }) // 使用当前云环境
+const db = cloud.database()
+const _ = db.command
 
 // 云函数入口函数
 exports.main = async (event, context) => {
   try {
-    const db = cloud.database()
-    const _ = db.command
-    const { OPENID } = cloud.getWXContext()
-
     const {
       name,
       coverUrl,
@@ -27,6 +25,21 @@ exports.main = async (event, context) => {
       }
     }
 
+    // 检查是否有重复的菜品名称
+    const existingRecipe = await db.collection('recipes')
+      .where({
+        name: name,
+        isDeleted: _.neq(true)
+      })
+      .get()
+
+    if (existingRecipe.data && existingRecipe.data.length > 0) {
+      return {
+        code: 400,
+        message: '菜品名称已存在，请使用不同的名称'
+      }
+    }
+
     // 构造菜谱数据
     const recipeData = {
       name,
@@ -38,7 +51,7 @@ exports.main = async (event, context) => {
       createTime: Date.now(),
       updateTime: Date.now(),
       isDeleted: false,
-      createdBy: OPENID
+      createdBy: (cloud.getWXContext()).OPENID
     }
 
     // 添加菜谱到数据库

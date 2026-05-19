@@ -85,24 +85,15 @@
       </view>
     </view>
 
-    <!-- 3. 美食封面展示卡片 -->
-    <view class="food-card">
-      <view class="food-image-wrapper">
-        <image class="food-image" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=800" mode="aspectFill" lazy-load="true"></image>
-        <view class="food-overlay"></view>
-        <text class="food-caption">今日推荐：家常秘制红烧肉</text>
-      </view>
-    </view>
-
-    <!-- 4. 部分功能需要验证提示卡 -->
+    <!-- 3. 部分功能需要验证提示卡 -->
     <view class="tip-card">
       <text class="tip-text">部分功能需要管理员权限，请验证身份后使用</text>
     </view>
 
-    <!-- 5. 核心胶囊操作按钮组 -->
+    <!-- 4. 核心胶囊操作按钮组 -->
     <view class="action-buttons">
       <!-- 验证管理员身份按钮 -->
-      <view class="action-btn primary" hover-class="action-btn-hover" hover-stay-time="100" bindtap="showAuthModal">
+      <view class="action-btn primary" hover-class="action-btn-hover" hover-stay-time="100" bindtap="showAuthModal" wx:if="{{!isAuthenticated}}">
         <text>🔑</text>
         <text>验证管理员身份</text>
       </view>
@@ -110,7 +101,7 @@
       <!-- 退出登录按钮 -->
       <view class="action-btn secondary" hover-class="action-btn-hover" hover-stay-time="100" bindtap="showLogoutModal">
         <text>🚪</text>
-        <text>退出登录</text>
+        <text>{{isAuthenticated ? '退出管理员' : '退出登录'}}</text>
       </view>
     </view>
 
@@ -142,7 +133,7 @@
     <view class="modal-content">
       <view class="modal-header">
         <text class="modal-emoji">🚪</text>
-        <text class="modal-title">确认退出登录吗？</text>
+        <text class="modal-title">确认退出吗？</text>
         <text class="modal-subtitle">退出后部分同步功能将暂时不可用</text>
       </view>
       <view class="modal-buttons">
@@ -150,5 +141,315 @@
         <view class="modal-btn confirm-logout" hover-class="modal-btn-hover" bindtap="confirmLogout">确认退出</view>
       </view>
     </view>
+  </view>
+</view>
+
+<!-- 采购历史弹窗 -->
+<view class="fullscreen-modal-overlay {{showPurchaseHistory ? 'show' : ''}}" catchtap="hidePurchaseHistory">
+  <view class="fullscreen-modal-content" catchtap="preventModalTap">
+    <view class="modal-top-bar">
+      <view class="close-btn" bindtap="hidePurchaseHistory">
+        <text class="close-icon">✕</text>
+      </view>
+      <text class="modal-title">采购历史</text>
+      <view class="add-btn-small" bindtap="showAddPurchaseHistory">
+        <text>＋</text>
+      </view>
+    </view>
+
+    <scroll-view class="modal-scroll-area" scroll-y="true">
+      <view class="history-list" wx:if="{{purchaseHistory.length > 0}}">
+        <block wx:for="{{purchaseHistory}}" wx:key="id">
+          <view class="history-item">
+            <view class="history-info">
+              <text class="history-name">{{item.name}}</text>
+              <text class="history-time">{{item.time}}</text>
+            </view>
+            <view class="delete-history-btn" bindtap="deletePurchaseHistory" data-id="{{item.id}}">
+              <text>🗑️</text>
+            </view>
+          </view>
+        </block>
+      </view>
+      <view class="empty-state" wx:else>
+        <text class="empty-icon">📜</text>
+        <text class="empty-text">暂无采购历史</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<!-- 添加采购历史弹窗 -->
+<view class="modal-overlay {{showAddPurchaseHistoryModal ? 'show' : ''}}" catchtap="hideAddPurchaseHistory">
+  <view class="modal-wrapper" catchtap="preventModalTap">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">添加采购记录</text>
+      </view>
+
+      <input class="modal-input" placeholder="采购物品名称" value="{{newPurchaseName}}" bindinput="onPurchaseNameInput" placeholder-class="modal-placeholder" />
+      <input class="modal-input" placeholder="备注（可选）" value="{{newPurchaseNote}}" bindinput="onPurchaseNoteInput" placeholder-class="modal-placeholder" />
+
+      <view class="modal-buttons">
+        <view class="modal-btn cancel" hover-class="modal-btn-hover" bindtap="hideAddPurchaseHistory">取消</view>
+        <view class="modal-btn confirm" hover-class="modal-btn-hover" bindtap="addPurchaseHistory">添加</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 店铺记录弹窗 -->
+<view class="fullscreen-modal-overlay {{showShopRecords ? 'show' : ''}}" catchtap="hideShopRecords">
+  <view class="fullscreen-modal-content" catchtap="preventModalTap">
+    <view class="modal-top-bar">
+      <view class="close-btn" bindtap="hideShopRecords">
+        <text class="close-icon">✕</text>
+      </view>
+      <text class="modal-title">店铺记录</text>
+      <view class="add-btn-small" bindtap="showAddShopModal">
+        <text>＋</text>
+      </view>
+    </view>
+
+    <!-- 标签切换 -->
+    <view class="shop-tabs">
+      <view class="shop-tab {{activeShopTab === 'want' ? 'active' : ''}}" bindtap="switchShopTab" data-tab="want">
+        <text>想去</text>
+      </view>
+      <view class="shop-tab {{activeShopTab === 'visited' ? 'active' : ''}}" bindtap="switchShopTab" data-tab="visited">
+        <text>去过</text>
+      </view>
+    </view>
+
+    <scroll-view class="modal-scroll-area" scroll-y="true">
+      <!-- 想去的店 -->
+      <view class="shop-list" wx:if="{{activeShopTab === 'want'}}">
+        <view class="shop-item" wx:for="{{wantToVisitShops}}" wx:key="id">
+          <view class="shop-info">
+            <text class="shop-name">{{item.name}}</text>
+            <text class="shop-note" wx:if="{{item.note}}">{{item.note}}</text>
+            <text class="shop-date">{{item.date}}</text>
+          </view>
+          <view class="shop-actions">
+            <view class="shop-action-btn visited-btn" bindtap="markShopAsVisited" data-id="{{item.id}}">
+              <text>✓ 去过</text>
+            </view>
+            <view class="delete-shop-btn" bindtap="deleteShop" data-id="{{item.id}}" data-type="want">
+              <text>🗑️</text>
+            </view>
+          </view>
+        </view>
+        <view class="empty-state" wx:if="{{wantToVisitShops.length === 0}}">
+          <text class="empty-icon">🏪</text>
+          <text class="empty-text">暂无想去的店</text>
+        </view>
+      </view>
+
+      <!-- 去过的店 -->
+      <view class="shop-list" wx:if="{{activeShopTab === 'visited'}}">
+        <view class="shop-item" wx:for="{{visitedShops}}" wx:key="id">
+          <view class="shop-info">
+            <text class="shop-name">{{item.name}}</text>
+            <text class="shop-note" wx:if="{{item.note}}">{{item.note}}</text>
+            <text class="shop-date">{{item.date}}</text>
+          </view>
+          <view class="shop-actions">
+            <view class="shop-action-btn want-btn" bindtap="markShopAsWant" data-id="{{item.id}}">
+              <text>★ 想去</text>
+            </view>
+            <view class="delete-shop-btn" bindtap="deleteShop" data-id="{{item.id}}" data-type="visited">
+              <text>🗑️</text>
+            </view>
+          </view>
+        </view>
+        <view class="empty-state" wx:if="{{visitedShops.length === 0}}">
+          <text class="empty-icon">🏪</text>
+          <text class="empty-text">暂无去过的店</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<!-- 添加店铺弹窗 -->
+<view class="modal-overlay {{showAddShopModal ? 'show' : ''}}" catchtap="hideAddShopModal">
+  <view class="modal-wrapper" catchtap="preventModalTap">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">添加店铺</text>
+      </view>
+
+      <input class="modal-input" placeholder="店铺名称" value="{{newShopName}}" bindinput="onShopNameInput" placeholder-class="modal-placeholder" />
+      <input class="modal-input" placeholder="备注（可选）" value="{{newShopNote}}" bindinput="onShopNoteInput" placeholder-class="modal-placeholder" />
+
+      <view class="shop-type-selector">
+        <view class="shop-type-option {{newShopType === 'want' ? 'active' : ''}}" bindtap="switchShopType" data-type="want">
+          <text>想去</text>
+        </view>
+        <view class="shop-type-option {{newShopType === 'visited' ? 'active' : ''}}" bindtap="switchShopType" data-type="visited">
+          <text>去过</text>
+        </view>
+      </view>
+
+      <view class="modal-buttons">
+        <view class="modal-btn cancel" hover-class="modal-btn-hover" bindtap="hideAddShopModal">取消</view>
+        <view class="modal-btn confirm" hover-class="modal-btn-hover" bindtap="addShop">添加</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 冰箱食材弹窗 -->
+<view class="fullscreen-modal-overlay {{showFridgeItems ? 'show' : ''}}" catchtap="hideFridgeItems">
+  <view class="fullscreen-modal-content" catchtap="preventModalTap">
+    <view class="modal-top-bar">
+      <view class="close-btn" bindtap="hideFridgeItems">
+        <text class="close-icon">✕</text>
+      </view>
+      <text class="modal-title">冰箱食材</text>
+      <view class="add-btn-small" bindtap="showAddFridgeItemModal">
+        <text>＋</text>
+      </view>
+    </view>
+
+    <!-- 食材分类标签 -->
+    <view class="fridge-tabs">
+      <view class="fridge-tab {{activeFridgeTab === 'vegetable' ? 'active' : ''}}" bindtap="switchFridgeTab" data-tab="vegetable">
+        <text>蔬菜</text>
+        <text class="tab-count" wx:if="{{vegetableCount > 0}}">{{vegetableCount}}</text>
+      </view>
+      <view class="fridge-tab {{activeFridgeTab === 'fruit' ? 'active' : ''}}" bindtap="switchFridgeTab" data-tab="fruit">
+        <text>水果</text>
+        <text class="tab-count" wx:if="{{fruitCount > 0}}">{{fruitCount}}</text>
+      </view>
+      <view class="fridge-tab {{activeFridgeTab === 'snack' ? 'active' : ''}}" bindtap="switchFridgeTab" data-tab="snack">
+        <text>零食</text>
+        <text class="tab-count" wx:if="{{snackCount > 0}}">{{snackCount}}</text>
+      </view>
+    </view>
+
+    <scroll-view class="modal-scroll-area" scroll-y="true">
+      <view class="fridge-list">
+        <block wx:for="{{fridgeItems}}" wx:key="id">
+          <view class="fridge-item" wx:if="{{item.category === activeFridgeTab}}">
+            <view class="fridge-info">
+              <text class="fridge-name">{{item.name}}</text>
+              <text class="fridge-amount" wx:if="{{item.amount}}">{{item.amount}} {{item.unit || ''}}</text>
+              <text class="fridge-expire" wx:if="{{item.date}}">保质期至：{{item.date}}</text>
+              <text class="fridge-note" wx:if="{{item.note}}">{{item.note}}</text>
+            </view>
+            <view class="fridge-actions">
+              <view class="edit-fridge-btn" bindtap="showEditFridgeItemModal" data-id="{{item.id}}">
+                <text>✏️</text>
+              </view>
+              <view class="delete-fridge-btn" bindtap="deleteFridgeItem" data-id="{{item.id}}">
+                <text>🗑️</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+      <view class="empty-state" wx:if="{{showFridgeEmpty}}">
+        <text class="empty-icon">🥬</text>
+        <text class="empty-text">暂无食材</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<!-- 添加/编辑食材弹窗 -->
+<view class="modal-overlay {{showAddFridgeItemModal || showEditFridgeItemModal ? 'show' : ''}}" catchtap="hideAddFridgeItem">
+  <view class="modal-wrapper fridge-modal" catchtap="preventModalTap">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{showEditFridgeItemModal ? '编辑食材' : '添加食材'}}</text>
+      </view>
+
+      <input class="modal-input" placeholder="食材名称" value="{{newFridgeItemName}}" bindinput="onFridgeItemNameInput" placeholder-class="modal-placeholder" />
+
+      <view class="amount-section">
+        <input class="amount-input" type="digit" placeholder="数量" value="{{newFridgeItemAmount}}" bindinput="onFridgeItemAmountInput" placeholder-class="modal-placeholder" />
+        <picker mode="selector" range="{{fridgeUnits}}" bindchange="onFridgeUnitChange">
+          <view class="unit-picker">
+            <text>{{newFridgeItemUnit || '选择单位'}}</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="custom-unit-section" wx:if="{{showCustomUnitInput}}">
+        <input class="modal-input" placeholder="自定义单位" value="{{customUnit}}" bindinput="onCustomUnitInput" placeholder-class="modal-placeholder" />
+      </view>
+
+      <view class="fridge-category-selector">
+        <view class="category-option {{newFridgeItemCategory === 'vegetable' ? 'active' : ''}}" bindtap="switchFridgeCategory" data-category="vegetable">
+          <text>🥬 蔬菜</text>
+        </view>
+        <view class="category-option {{newFridgeItemCategory === 'fruit' ? 'active' : ''}}" bindtap="switchFridgeCategory" data-category="fruit">
+          <text>🍎 水果</text>
+        </view>
+        <view class="category-option {{newFridgeItemCategory === 'snack' ? 'active' : ''}}" bindtap="switchFridgeCategory" data-category="snack">
+          <text>🍪 零食</text>
+        </view>
+      </view>
+
+      <picker mode="date" value="{{newFridgeItemDate}}" bindchange="onFridgeDateChange">
+        <view class="date-picker">
+          <text>{{newFridgeItemDate || '选择保质期'}}</text>
+        </view>
+      </picker>
+
+      <input class="modal-input" placeholder="备注（可选）" value="{{newFridgeItemNote}}" bindinput="onFridgeItemNoteInput" placeholder-class="modal-placeholder" />
+
+      <view class="modal-buttons">
+        <view class="modal-btn cancel" hover-class="modal-btn-hover" bindtap="hideAddFridgeItem">取消</view>
+        <view class="modal-btn confirm" hover-class="modal-btn-hover" bindtap="{{showEditFridgeItemModal ? 'updateFridgeItem' : 'addFridgeItem'}}">
+          {{showEditFridgeItemModal ? '更新' : '添加'}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 轮播图编辑弹窗 -->
+<view class="fullscreen-modal-overlay {{showSwiperEdit ? 'show' : ''}}" catchtap="hideSwiperEdit">
+  <view class="fullscreen-modal-content" catchtap="preventModalTap">
+    <view class="modal-top-bar">
+      <view class="close-btn" bindtap="hideSwiperEdit">
+        <text class="close-icon">✕</text>
+      </view>
+      <text class="modal-title">编辑轮播图</text>
+      <view class="save-btn" bindtap="saveSwiperData">
+        <text>保存</text>
+      </view>
+    </view>
+
+    <scroll-view class="modal-scroll-area" scroll-y="true">
+      <view class="swiper-edit-list">
+        <block wx:for="{{swiperList}}" wx:key="id">
+          <view class="swiper-edit-item">
+            <view class="swiper-actions">
+              <view class="move-btn" bindtap="moveSwiperUp" data-index="{{index}}" wx:if="{{index > 0}}">
+                <text>↑</text>
+              </view>
+              <view class="move-btn" bindtap="moveSwiperDown" data-index="{{index}}" wx:if="{{index < swiperList.length - 1}}">
+                <text>↓</text>
+              </view>
+              <view class="delete-swiper-btn" bindtap="deleteSwiper" data-index="{{index}}">
+                <text>🗑️</text>
+              </view>
+            </view>
+            <view class="swiper-preview-wrapper" bindtap="chooseImage" data-index="{{index}}">
+              <image class="swiper-preview" src="{{item.url}}" mode="aspectFill"></image>
+            </view>
+            <input class="swiper-title-input" placeholder="标题" value="{{item.title}}" bindinput="onTitleInput" data-index="{{index}}" />
+          </view>
+        </block>
+
+        <view class="add-swiper-btn" bindtap="addNewSwiper" wx:if="{{swiperList.length < 9}}">
+          <text class="add-icon">＋</text>
+          <text>添加轮播图</text>
+        </view>
+      </view>
+    </scroll-view>
   </view>
 </view>

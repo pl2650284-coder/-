@@ -219,7 +219,11 @@ Page({
             }
           });
         } else {
-          wx.showToast({ title: '保存失败', icon: 'none' });
+          wx.showToast({
+            title: res.result ? res.result.message : '保存失败',
+            icon: 'none',
+            duration: 2000
+          });
         }
       },
       fail: err => {

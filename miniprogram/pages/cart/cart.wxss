@@ -1,8 +1,8 @@
 /* 页面容器 */
 .container {
   min-height: 100vh;
-  background: #f5f5f5;
-  padding-bottom: 120rpx;
+  background: #FFF9F5;
+  padding-bottom: 140rpx;
 }
 
 /* 顶部标题栏 */
@@ -17,6 +17,18 @@
   top: 0;
   z-index: 100;
   box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  padding: 10rpx;
+}
+
+.back-icon {
+  font-size: 50rpx;
+  font-weight: 300;
+  line-height: 1;
 }
 
 .title {
@@ -35,53 +47,27 @@
   opacity: 0.8;
 }
 
-/* 全选按钮 */
-.select-all {
-  display: flex;
-  align-items: center;
-  padding: 30rpx;
-  background: white;
-  margin-bottom: 2rpx;
+/* 购物车列表 */
+.cart-list {
+  padding: 20rpx;
 }
 
-.checkbox {
-  width: 40rpx;
-  height: 40rpx;
-  border: 2rpx solid #ddd;
-  border-radius: 8rpx;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-right: 20rpx;
-  transition: all 0.3s ease;
-}
-
-.checkbox.selected {
-  background: #ee7827;
-  border-color: #ee7827;
-  color: white;
-}
-
-.select-text {
-  font-size: 30rpx;
-  color: #333;
-}
-
-/* 购物车项 */
 .cart-items {
-  background: white;
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
 }
 
 .cart-item {
   display: flex;
   align-items: center;
   padding: 30rpx;
-  border-bottom: 1rpx solid #eee;
-  position: relative;
+  border-bottom: 1rpx solid #F3F4F6;
 }
 
-.item-checkbox {
-  margin-right: 20rpx;
+.cart-item:last-child {
+  border-bottom: none;
 }
 
 .item-content {
@@ -93,9 +79,9 @@
 .item-image {
   width: 100rpx;
   height: 100rpx;
-  border-radius: 8rpx;
+  border-radius: 20rpx;
   margin-right: 20rpx;
-  background: #f0f0f0;
+  background: #FFF9F5;
 }
 
 .item-info {
@@ -104,15 +90,15 @@
 
 .item-name {
   font-size: 30rpx;
-  color: #333;
-  font-weight: 500;
+  color: #2D2D2D;
+  font-weight: 600;
   display: block;
   margin-bottom: 10rpx;
 }
 
 .item-time {
   font-size: 24rpx;
-  color: #999;
+  color: #A6A6A6;
 }
 
 .item-actions {
@@ -123,63 +109,50 @@
 }
 
 .action-btn {
-  padding: 10rpx 20rpx;
-  border-radius: 20rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 30rpx;
   font-size: 24rpx;
   text-align: center;
   min-width: 120rpx;
+  font-weight: 500;
 }
 
-.action-btn.purchased {
-  background: #e8f5e9;
-  color: #4caf50;
+.action-btn .purchased {
+  color: #4CAF50;
+}
+
+.action-btn .unpurchased {
+  color: #816C62;
 }
 
 .action-btn.delete {
-  background: #ffebee;
-  color: #f44336;
+  background: #FFF0F0;
+  color: #FF5A5A;
 }
 
-/* 底部结算栏 */
-.checkout-bar {
+/* 底部操作栏 */
+.action-bar {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: white;
-  padding: 20rpx 30rpx;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+  background: #FFFFFF;
+  padding: 24rpx 40rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.08);
   z-index: 99;
 }
 
-.select-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.total-count {
-  font-size: 28rpx;
-  color: #333;
-  margin-bottom: 5rpx;
-}
-
-.total-price {
-  font-size: 32rpx;
-  color: #ff6b35;
-  font-weight: bold;
-}
-
-.checkout-btn {
-  background: linear-gradient(135deg, #ff6b35 0%, #ee7827 100%);
+.add-to-purchase-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #FF6B35 0%, #EE7827 100%);
   color: white;
   border: none;
-  padding: 20rpx 40rpx;
-  border-radius: 30rpx;
-  font-size: 30rpx;
-  font-weight: bold;
+  padding: 28rpx;
+  border-radius: 999rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(238, 120, 39, 0.3);
 }
 
 /* 空购物车 */
@@ -188,7 +161,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 100rpx 40rpx;
+  padding: 200rpx 40rpx;
   text-align: center;
 }
 
@@ -201,13 +174,14 @@
 
 .empty-text {
   font-size: 36rpx;
-  color: #666;
+  color: #816C62;
   margin-bottom: 20rpx;
+  font-weight: 600;
 }
 
 .empty-desc {
   font-size: 28rpx;
-  color: #999;
+  color: #A6A6A6;
   margin-bottom: 50rpx;
 }
 
@@ -215,7 +189,9 @@
   background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
   color: white;
   border: none;
-  padding: 25rpx 60rpx;
-  border-radius: 30rpx;
+  padding: 28rpx 80rpx;
+  border-radius: 999rpx;
   font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(93, 78, 70, 0.2);
 }

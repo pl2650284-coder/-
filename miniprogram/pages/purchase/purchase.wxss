@@ -218,20 +218,17 @@ page {
 }
 
 .clear-completed-btn {
-  background-color: #FFF9F5;
-  color: #D1651A;
-  border: 2rpx solid rgba(238, 120, 39, 0.2);
-  font-size: 22rpx;
-  font-weight: 500;
-  padding: 20rpx 12rpx;
+  background-color: #FFFFFF;
+  color: #816C62;
+  border: 2rpx solid rgba(229, 231, 235, 0.8);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.02);
 }
 
 .clear-all-btn {
-  background-color: #F9FAFB;
-  color: #9CA3AF;
-  font-size: 22rpx;
-  font-weight: 500;
-  padding: 20rpx 12rpx;
+  background-color: #FFFFFF;
+  color: #816C62;
+  border: 2rpx solid rgba(229, 231, 235, 0.8);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.02);
 }
 
 .btn-icon {

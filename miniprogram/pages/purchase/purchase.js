@@ -80,6 +80,17 @@ Page({
   async loadShoppingList() {
     this.setData({ loading: true });
 
+    // 优先从本地存储加载（包含从购物车添加的食材）
+    try {
+      const localList = wx.getStorageSync('purchaseList');
+      if (localList && localList.length > 0) {
+        this.mergeAndUpdateList(localList);
+        return;
+      }
+    } catch (e) {
+      console.log('从本地存储加载失败');
+    }
+
     // 优先尝试从家庭组加载
     if (this.data.myFamily) {
       try {
@@ -354,8 +365,16 @@ Page({
     }
   },
 
-  // 同步到家庭组
+  // 同步到家庭组和本地存储
   syncToFamily() {
+    // 保存到本地存储
+    try {
+      wx.setStorageSync('purchaseList', this.data.shoppingList);
+    } catch (e) {
+      console.error('保存到本地存储失败', e);
+    }
+
+    // 同步到家庭组
     if (this.data.myFamily) {
       const listToSync = this.data.shoppingList.map(item => {
         const { isSwiped, id, ...rest } = item;

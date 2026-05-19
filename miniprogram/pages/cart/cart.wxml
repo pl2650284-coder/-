@@ -1,6 +1,9 @@
 <view class="container">
   <!-- 顶部标题栏 -->
   <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
     <text class="title">购物车</text>
     <view class="header-actions">
       <text class="clear-btn" bindtap="clearCart">清空</text>
@@ -9,24 +12,10 @@
 
   <!-- 购物车列表 -->
   <view class="cart-list" wx:if="{{cartItems.length > 0}}">
-    <!-- 全选按钮 -->
-    <view class="select-all" bindtap="toggleSelectAll">
-      <view class="checkbox {{allSelected ? 'selected' : ''}}">
-        <text wx:if="{{allSelected}}">✓</text>
-      </view>
-      <text class="select-text">全选</text>
-    </view>
-
     <!-- 购物车项 -->
     <view class="cart-items">
       <block wx:for="{{cartItems}}" wx:key="_id">
         <view class="cart-item">
-          <view class="item-checkbox" bindtap="toggleSelect" data-index="{{index}}" wx:if="{{!item.isPurchased}}">
-            <view class="checkbox {{item.selected ? 'selected' : ''}}">
-              <text wx:if="{{item.selected}}">✓</text>
-            </view>
-          </view>
-
           <view class="item-content">
             <image class="item-image" src="{{item.recipeId ? '/images/default-cover.png' : ''}}" mode="aspectFill"></image>
             <view class="item-info">
@@ -49,13 +38,9 @@
       </block>
     </view>
 
-    <!-- 底部结算栏 -->
-    <view class="checkout-bar">
-      <view class="select-info">
-        <text class="total-count">已选 {{totalCount}} 项</text>
-        <text class="total-price">合计：¥{{totalPrice}}</text>
-      </view>
-      <button class="checkout-btn" bindtap="goToPurchase">去结算</button>
+    <!-- 底部操作栏 -->
+    <view class="action-bar">
+      <button class="add-to-purchase-btn" bindtap="addIngredientsToPurchase">添加进采购</button>
     </view>
   </view>
 

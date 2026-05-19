@@ -11,7 +11,7 @@ Page({
     randomLoading: false, // 随机推荐加载状态
     cartCount: 0, // 购物车数量
     page: 1, // 当前页码
-    pageSize: 10, // 每页数量
+    pageSize: 50, // 每页数量 - 增加到50以确保显示所有
     hasMore: true, // 是否还有更多数据
     activeCategory: 'mostEaten', // 当前激活的分类
     touchStartX: 0,
@@ -36,6 +36,11 @@ Page({
     this.filterRecipesByCategory('mostEaten');
   },
 
+  onShow() {
+    this.updateCartCount();
+    // 每次显示页面时重新加载菜谱，确保显示新添加的
+    this.loadRecommendedRecipes();
+  },
 
   // 加载轮播图数据
   loadSwiperData() {
@@ -47,20 +52,20 @@ Page({
       } else {
         // 默认轮播图数据
         const defaultSwiperList = [
-          { 
-            id: 1, 
-            url: '/images/default-cover.png', 
-            title: '今日推荐：宫保鸡丁' 
+          {
+            id: 1,
+            url: '/images/default-cover.png',
+            title: '今日推荐：宫保鸡丁'
           },
-          { 
-            id: 2, 
-            url: '/images/default-cover.png', 
-            title: '热门菜谱：红烧肉' 
+          {
+            id: 2,
+            url: '/images/default-cover.png',
+            title: '热门菜谱：红烧肉'
           },
-          { 
-            id: 3, 
-            url: '/images/default-cover.png', 
-            title: '新手入门：西红柿鸡蛋' 
+          {
+            id: 3,
+            url: '/images/default-cover.png',
+            title: '新手入门：西红柿鸡蛋'
           },
           {
             id: 4,
@@ -74,20 +79,20 @@ Page({
       console.error('加载轮播图数据失败', e);
       // 默认轮播图数据
       const defaultSwiperList = [
-        { 
-          id: 1, 
-          url: '/images/default-cover.png', 
-          title: '今日推荐：宫保鸡丁' 
+        {
+          id: 1,
+          url: '/images/default-cover.png',
+          title: '今日推荐：宫保鸡丁'
         },
-        { 
-          id: 2, 
-          url: '/images/default-cover.png', 
-          title: '热门菜谱：红烧肉' 
+        {
+          id: 2,
+          url: '/images/default-cover.png',
+          title: '热门菜谱：红烧肉'
         },
-        { 
-          id: 3, 
-          url: '/images/default-cover.png', 
-          title: '新手入门：西红柿鸡蛋' 
+        {
+          id: 3,
+          url: '/images/default-cover.png',
+          title: '新手入门：西红柿鸡蛋'
         },
         {
           id: 4,
@@ -106,36 +111,33 @@ Page({
       name: 'getRecipes',
       data: {
         page: 1,
-        pageSize: this.data.pageSize
+        pageSize: 1000 // 加载所有菜谱
       }
     }).then(res => {
       // 确保正确解析云函数返回的数据
       let recipeList = [];
       if (res && res.result && typeof res.result === 'object') {
         if (Array.isArray(res.result)) {
-          // 如果直接返回数组
           recipeList = res.result;
         } else if (res.result.data && Array.isArray(res.result.data.list)) {
-          // 如果返回分页数据结构
           recipeList = res.result.data.list;
         } else if (Array.isArray(res.result.data)) {
-          // 如果data直接是数组
           recipeList = res.result.data;
         }
       }
-      
+
       // 为每个菜谱添加滑动相关属性
       const recipeListWithTouch = recipeList.map(item => ({
         ...item,
         translateX: 0,
         transition: 'transform 0.3s ease'
       }));
-      
+
       this.setData({
         recommendedRecipes: recipeListWithTouch,
         loading: false,
         page: 1,
-        hasMore: recipeList.length >= this.data.pageSize
+        hasMore: false // 已经加载了所有，不需要更多
       });
       // 根据当前分类筛选菜谱
       this.filterRecipesByCategory(this.data.activeCategory);
@@ -143,8 +145,8 @@ Page({
       console.error('加载推荐菜谱失败：', err);
       console.error('错误详情：', err.message, err.stack);
       this.setData({ loading: false });
-      wx.showToast({ 
-        title: '加载失败', 
+      wx.showToast({
+        title: '加载失败',
         icon: 'none',
         duration: 2000
       });
@@ -153,35 +155,42 @@ Page({
 
   // 根据分类筛选菜谱
   filterRecipesByCategory(category) {
-    // 这里应该根据实际数据进行筛选，目前使用模拟数据
     let filtered = [];
+    const allRecipes = this.data.recommendedRecipes;
+
     switch (category) {
       case 'mostEaten':
-        // 模拟最常吃的菜（前5个）
-        filtered = this.data.recommendedRecipes.slice(0, 5);
+        // 最常吃的菜 - 显示前6个
+        filtered = allRecipes.slice(0, 6);
         break;
       case 'recentlyAdded':
-        // 模拟最近添加的菜（后5个）
-        filtered = this.data.recommendedRecipes.slice(-5);
+        // 最近添加的菜 - 按创建时间倒序显示前6个
+        filtered = [...allRecipes]
+          .sort((a, b) => (b.createTime || 0) - (a.createTime || 0))
+          .slice(0, 6);
         break;
       case 'quickSimple':
-        // 模拟快速简单的菜（随机5个）
-        filtered = this.data.recommendedRecipes
-          .sort(() => 0.5 - Math.random())
-          .slice(0, 5);
+        // 快速简单的菜 - 显示标签为简单的前6个
+        filtered = allRecipes
+          .filter(r => r.tags && r.tags.difficulty === '简单')
+          .slice(0, 6);
+        // 如果没有足够的简单菜品，就显示所有的前6个
+        if (filtered.length === 0) {
+          filtered = allRecipes.slice(0, 6);
+        }
         break;
       default:
-        filtered = this.data.recommendedRecipes;
+        filtered = allRecipes.slice(0, 6);
     }
-    
+
     // 为每个菜谱添加滑动相关属性
     const filteredWithTouch = filtered.map(item => ({
       ...item,
       translateX: item.translateX || 0,
       transition: item.transition || 'transform 0.3s ease'
     }));
-    
-    // 直接更新数据，不使用回调
+
+    // 直接更新数据
     this.setData({
       filteredRecipes: filteredWithTouch
     });
@@ -191,12 +200,8 @@ Page({
   switchCategory(e) {
     const category = e.currentTarget.dataset.category;
 
-    // 判断是否是长按（进入管理页面）
-    const touchEndTime = e.timeStamp;
-    const touchDuration = touchEndTime - (this.lastTouchTime || 0);
-
-    if (touchDuration < 300 && this.data.activeCategory === category) {
-      // 短按且是当前分类，进入管理页面
+    // 如果点击的是当前已激活的分类，则进入管理页面
+    if (this.data.activeCategory === category) {
       this.goToCategoryManage({ currentTarget: { dataset: { type: category } } });
       return;
     }
@@ -210,8 +215,6 @@ Page({
     wx.nextTick(() => {
       this.filterRecipesByCategory(category);
     });
-
-    this.lastTouchTime = touchEndTime;
   },
 
   // 触摸开始
@@ -226,21 +229,21 @@ Page({
 
   // 触摸移动
   touchMove(e) {
-    // 如果处于编辑模式，禁用滑动
+    // 如果处于编辑状态，禁用滑动
     if (this.data.isEditing) return;
-    
+
     const touch = e.touches[0];
     const deltaX = touch.clientX - this.data.touchStartX;
     const deltaY = touch.clientY - this.data.touchStartY;
     const deltaTime = Date.now() - this.data.touchStartTime; // 计算触摸时间
-    
+
     // 判断是否为左右滑动（水平滑动距离大于垂直滑动距离，且滑动时间大于100ms）
     // 或者快速滑动（时间小于100ms但水平滑动距离大于垂直滑动距离且水平距离大于15）
-    if ((Math.abs(deltaX) > Math.abs(deltaY) && deltaTime > 100) || 
-        (deltaTime <= 100 && Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 15)) {
+    if ((Math.abs(deltaX) > Math.abs(deltaY) && deltaTime > 100) ||
+      (deltaTime <= 100 && Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 15)) {
       const recipeId = e.currentTarget.dataset.id;
       const filteredRecipes = this.data.filteredRecipes;
-      
+
       // 更新对应菜谱项的translateX值
       const updatedRecipes = filteredRecipes.map(item => {
         if (item._id === recipeId) {
@@ -254,32 +257,32 @@ Page({
         }
         return item;
       });
-      
+
       this.setData({ filteredRecipes: updatedRecipes });
     }
   },
 
   // 触摸结束
   touchEnd(e) {
-    // 如果处于编辑模式，禁用滑动
+    // 如果处于编辑状态，禁用滑动
     if (this.data.isEditing) return;
-    
+
     const recipeId = e.currentTarget.dataset.id;
     const filteredRecipes = this.data.filteredRecipes;
     const currentItem = filteredRecipes.find(item => item._id === recipeId);
-    
+
     if (!currentItem) return;
-    
+
     const touchEndX = e.changedTouches[0].clientX;
     const deltaX = touchEndX - this.data.touchStartX;
     const deltaY = e.changedTouches[0].clientY - this.data.touchStartY;
     const deltaTime = Date.now() - this.data.touchStartTime; // 计算触摸时间
-    
+
     // 判断是否为有效的滑动操作（考虑滑动距离和时间）
-    const isValidSwipe = (Math.abs(deltaX) > Math.abs(deltaY)) && 
-                         (deltaTime > 100 && Math.abs(deltaX) > 50) || 
-                         (deltaTime <= 100 && Math.abs(deltaX) > 30);
-    
+    const isValidSwipe = (Math.abs(deltaX) > Math.abs(deltaY)) &&
+      (deltaTime > 100 && Math.abs(deltaX) > 50) ||
+      (deltaTime <= 100 && Math.abs(deltaX) > 30);
+
     // 如果不是有效的滑动操作，重置位置
     if (!isValidSwipe) {
       const updatedRecipes = filteredRecipes.map(item => {
@@ -292,18 +295,18 @@ Page({
         }
         return item;
       });
-      
+
       this.setData({ filteredRecipes: updatedRecipes });
       return;
     }
-    
+
     // 判断滑动方向和距离
     let translateX = currentItem.translateX || 0;
-    
+
     // 右滑动 - 恢复原界面
     if (deltaX > 50) { // 增加触发阈值到50
       translateX = 0;
-      
+
       const updatedRecipes = filteredRecipes.map(item => {
         if (item._id === recipeId) {
           return {
@@ -314,7 +317,7 @@ Page({
         }
         return item;
       });
-      
+
       this.setData({ filteredRecipes: updatedRecipes });
     }
     // 左滑动 - 禁用左滑功能
@@ -330,7 +333,7 @@ Page({
         }
         return item;
       });
-      
+
       this.setData({ filteredRecipes: updatedRecipes });
     }
     // 轻微滑动，保持当前状态
@@ -345,7 +348,7 @@ Page({
         }
         return item;
       });
-      
+
       this.setData({ filteredRecipes: updatedRecipes });
     }
   },
@@ -379,7 +382,7 @@ Page({
     if (this.data.shakeTimer) {
       clearTimeout(this.data.shakeTimer);
     }
-    
+
     // 重置所有菜谱的抖动和位置
     const filteredRecipes = this.data.filteredRecipes.map(item => ({
       ...item,
@@ -397,28 +400,37 @@ Page({
   // 删除菜谱项（新的删除方式）
   deleteRecipeByButton(e) {
     const recipeId = e.currentTarget.dataset.id;
-    
+
     wx.showModal({
       title: '确认删除',
       content: '确定要删除这个菜谱吗？',
       success: (res) => {
         if (res.confirm) {
-          // 从 filteredRecipes 中删除
-          const updatedFilteredRecipes = this.data.filteredRecipes.filter(item => item._id !== recipeId);
-          // 从 recommendedRecipes 中删除
-          const updatedRecommendedRecipes = this.data.recommendedRecipes.filter(item => item._id !== recipeId);
-          
-          this.setData({
-            filteredRecipes: updatedFilteredRecipes,
-            recommendedRecipes: updatedRecommendedRecipes
+          // 调用云函数删除
+          wx.cloud.callFunction({
+            name: 'deleteRecipe',
+            data: { recipeId: recipeId }
+          }).then(() => {
+            // 从 filteredRecipes 中删除
+            const updatedFilteredRecipes = this.data.filteredRecipes.filter(item => item._id !== recipeId);
+            // 从 recommendedRecipes 中删除
+            const updatedRecommendedRecipes = this.data.recommendedRecipes.filter(item => item._id !== recipeId);
+
+            this.setData({
+              filteredRecipes: updatedFilteredRecipes,
+              recommendedRecipes: updatedRecommendedRecipes
+            });
+
+            // 如果删除后没有菜谱了，退出编辑状态
+            if (updatedFilteredRecipes.length === 0) {
+              this.cancelEditing();
+            }
+
+            wx.showToast({ title: '删除成功', icon: 'success' });
+          }).catch(err => {
+            console.error('删除失败', err);
+            wx.showToast({ title: '删除失败', icon: 'none' });
           });
-          
-          // 如果删除后没有菜谱了，退出编辑状态
-          if (updatedFilteredRecipes.length === 0) {
-            this.cancelEditing();
-          }
-          
-          wx.showToast({ title: '删除成功', icon: 'success' });
         }
       }
     });
@@ -427,10 +439,10 @@ Page({
   // 加载更多推荐菜谱（下滑加载更多）
   loadMoreRecipes() {
     if (!this.data.hasMore || this.data.loading) return;
-    
+
     this.setData({ loading: true });
     const nextPage = this.data.page + 1;
-    
+
     wx.cloud.callFunction({
       name: 'getRecipes',
       data: {
@@ -438,15 +450,24 @@ Page({
         pageSize: this.data.pageSize
       }
     }).then(res => {
-      const recipeList = (res.result && res.result.data && res.result.data.list) || [];
-      
+      let recipeList = [];
+      if (res && res.result && typeof res.result === 'object') {
+        if (Array.isArray(res.result)) {
+          recipeList = res.result;
+        } else if (res.result.data && Array.isArray(res.result.data.list)) {
+          recipeList = res.result.data.list;
+        } else if (Array.isArray(res.result.data)) {
+          recipeList = res.result.data;
+        }
+      }
+
       // 为每个菜谱添加滑动相关属性
       const recipeListWithTouch = recipeList.map(item => ({
         ...item,
         translateX: 0,
         transition: 'transform 0.3s ease'
       }));
-      
+
       this.setData({
         recommendedRecipes: [...this.data.recommendedRecipes, ...recipeListWithTouch],
         loading: false,
@@ -463,7 +484,7 @@ Page({
   },
 
   // 处理筛选条件变化
-  onFilterChange: function(e) {
+  onFilterChange: function (e) {
     const filterType = e.currentTarget.dataset.filterType;
     const selectedIndex = e.detail.value;
     const filterOptions = {
@@ -473,19 +494,19 @@ Page({
       difficulty: ['不限', '简单', '中等', '困难'],
       type: ['不限', '家常菜', '汤羹', '主食', '小吃', '烘焙']
     };
-    
+
     const selectedValue = filterOptions[filterType][selectedIndex];
     const selectedFilters = this.data.selectedFilters;
-    
+
     // 如果选择了"不限"，则设为空字符串，否则设置为选中的值
     selectedFilters[filterType] = selectedValue === '不限' ? '' : selectedValue;
-    
+
     this.setData({ selectedFilters });
   },
-  
+
   // 显示随机选菜模态框
   showRandomRecipeModal() {
-    this.setData({ 
+    this.setData({
       showRandomModal: true,
       randomRecipes: [],
       selectedFilters: {
@@ -538,7 +559,6 @@ Page({
     this.getRandomRecipes();
   },
 
-  
   // 隐藏随机选菜模态框
   hideRandomModal() {
     this.setData({
@@ -547,7 +567,6 @@ Page({
     });
   },
 
-  
   // 阻止模态框内容区域点击事件冒泡
   preventModalTap(e) {
     // 阻止事件冒泡，避免点击模态框内部时关闭模态框
@@ -557,7 +576,6 @@ Page({
     return false;
   },
 
-  
   // 跳转到菜谱详情页
   goToDetail(e) {
     const recipeId = e.currentTarget.dataset.id;
@@ -588,12 +606,8 @@ Page({
           currentCart.push(newItem);
           wx.setStorageSync('shoppingCart', currentCart);
 
-          // 同时更新采购页面数据
-          const pages = getCurrentPages();
-          const purchasePage = pages.find(page => page.route === 'pages/purchase/purchase');
-          if (purchasePage) {
-            purchasePage.loadShoppingList();
-          }
+          // 更新购物车数量
+          this.updateCartCount();
 
           wx.showToast({
             title: '已加入购物车',
@@ -675,17 +689,5 @@ Page({
       quickSimple: '快速上手的美味'
     };
     return subtitles[this.data.activeCategory] || '发现美味';
-  },
-
-  // 页面显示时更新购物车数量
-  onShow() {
-    this.updateCartCount();
-
-    // 页面显示时，如果设置了重新随机标志，执行重新随机
-    const pages = getCurrentPages();
-    const currentPage = pages[pages.length - 1];
-    if (currentPage.data && currentPage.data.reRandomizing) {
-      this.getRandomRecipes();
-    }
   }
 });

@@ -10,14 +10,11 @@
         <text class="page-title">今日推荐</text>
         <text class="page-subtitle">发现美味，从这里开始</text>
       </view>
-      <view class="header-cart" bindtap="goToCart">
-        <text class="cart-emoji">🛒</text>
-      </view>
     </view>
 
     <!-- 轮播图区域 -->
     <view class="hero-section">
-      <swiper class="hero-swiper" indicator-dots="false" autoplay="true" interval="5000" duration="1000" circular="true">
+      <swiper class="hero-swiper" indicator-dots="false" autoplay="true" interval="5000" duration="300" circular="true">
         <block wx:for="{{swiperList}}" wx:key="id">
           <swiper-item>
             <image class="hero-image" src="{{item.url}}" mode="aspectFill"></image>
@@ -112,7 +109,7 @@
       <text class="float-btn-emoji">🎲</text>
     </view>
     <view class="float-btn primary" bindtap="goToCart">
-      <text class="float-btn-emoji">🚀</text>
+      <text class="float-btn-emoji">🛒</text>
     </view>
   </view>
 

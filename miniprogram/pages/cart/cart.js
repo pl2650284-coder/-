@@ -2,14 +2,12 @@
 Page({
   data: {
     cartItems: [],
-    selectedItems: [],
-    totalPrice: 0,
-    totalCount: 0,
-    allSelected: false
+    allRecipes: []
   },
 
   onLoad() {
     this.loadCartItems();
+    this.loadAllRecipes();
   },
 
   onShow() {
@@ -17,66 +15,104 @@ Page({
     this.loadCartItems();
   },
 
+  // 返回上一页
+  goBack() {
+    wx.navigateBack();
+  },
+
+  // 加载所有菜谱数据
+  loadAllRecipes() {
+    wx.cloud.callFunction({
+      name: 'getRecipes',
+      data: {
+        page: 1,
+        pageSize: 1000
+      }
+    }).then(res => {
+      let recipeList = [];
+      if (res && res.result && typeof res.result === 'object') {
+        if (Array.isArray(res.result)) {
+          recipeList = res.result;
+        } else if (res.result.data && Array.isArray(res.result.data.list)) {
+          recipeList = res.result.data.list;
+        } else if (Array.isArray(res.result.data)) {
+          recipeList = res.result.data;
+        }
+      }
+      this.setData({ allRecipes: recipeList });
+    }).catch(err => {
+      console.error('加载菜谱失败：', err);
+    });
+  },
+
   // 加载购物车数据
   loadCartItems() {
     const cartItems = wx.getStorageSync('shoppingCart') || [];
-    this.setData({
-      cartItems: cartItems,
-      selectedItems: cartItems.filter(item => !item.isPurchased)
-    });
-
-    // 计算总价和数量
-    this.calculateTotal();
+    this.setData({ cartItems });
   },
 
-  // 计算总价和数量
-  calculateTotal() {
-    const { selectedItems } = this.data;
-    const totalCount = selectedItems.length;
-    const totalPrice = selectedItems.reduce((sum, item) => sum + 1, 0); // 每个菜品按1计算
+  // 将所需食材添加进采购
+  addIngredientsToPurchase() {
+    const { cartItems, allRecipes } = this.data;
+    const ingredientsToAdd = [];
 
-    this.setData({
-      totalCount,
-      totalPrice,
-      allSelected: totalCount > 0 && totalCount === this.data.cartItems.length
+    // 立即显示加载提示
+    wx.showLoading({ title: '添加中...', mask: true });
+
+    // 遍历购物车中的每个菜品
+    cartItems.forEach(cartItem => {
+      const recipe = allRecipes.find(r => r._id === cartItem.recipeId);
+      if (recipe && recipe.ingredients && recipe.ingredients.length > 0) {
+        // 添加该菜品的所有食材
+        recipe.ingredients.forEach(ing => {
+          ingredientsToAdd.push({
+            id: 'custom_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+            name: ing.name + (ing.amount ? ' (' + ing.amount + ')' : ''),
+            isPurchased: false
+          });
+        });
+      }
     });
-  },
 
-  // 选择/取消选择单个商品
-  toggleSelect(e) {
-    const index = e.currentTarget.dataset.index;
-    const cartItems = [...this.data.cartItems];
-    const item = cartItems[index];
+    if (ingredientsToAdd.length === 0) {
+      wx.hideLoading();
+      wx.showToast({ title: '没有可添加的食材', icon: 'none' });
+      return;
+    }
 
-    if (!item.isPurchased) {
-      item.selected = !item.selected;
-      this.setData({
-        cartItems,
-        selectedItems: cartItems.filter(item => item.selected && !item.isPurchased)
-      });
-      this.calculateTotal();
+    // 获取现有的采购清单
+    let purchaseList = wx.getStorageSync('purchaseList') || [];
+
+    // 添加新的食材
+    purchaseList = [...purchaseList, ...ingredientsToAdd];
+
+    // 立即保存到本地存储
+    wx.setStorageSync('purchaseList', purchaseList);
+
+    // 先隐藏加载并立即跳转，异步处理家庭组同步
+    wx.hideLoading();
+    wx.showToast({
+      title: `已添加 ${ingredientsToAdd.length} 项`,
+      icon: 'success',
+      duration: 1000
+    });
+
+    setTimeout(() => {
+      wx.switchTab({ url: '/pages/purchase/purchase' });
+    }, 1000);
+
+    // 异步更新家庭组数据（不阻塞主流程）
+    try {
+      const FamilySync = require('../../utils/familySync.js');
+      const familyData = FamilySync.getCurrentFamily();
+      if (familyData) {
+        FamilySync.syncShoppingList(purchaseList);
+      }
+    } catch (e) {
+      console.log('家庭组同步失败', e);
     }
   },
 
-  // 全选/取消全选
-  toggleSelectAll() {
-    const { allSelected, cartItems } = this.data;
-    const newSelectedState = !allSelected;
-
-    const updatedCartItems = cartItems.map(item => {
-      if (!item.isPurchased) {
-        return { ...item, selected: newSelectedState };
-      }
-      return item;
-    });
-
-    this.setData({
-      cartItems: updatedCartItems,
-      selectedItems: updatedCartItems.filter(item => item.selected && !item.isPurchased),
-      allSelected: newSelectedState
-    });
-    this.calculateTotal();
-  },
 
   // 从购物车移除
   removeFromCart(e) {
