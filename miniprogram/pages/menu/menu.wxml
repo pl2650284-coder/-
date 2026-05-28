@@ -23,6 +23,10 @@
     <view class="recipe-list-section">
       <block wx:for="{{recipeList}}" wx:key="_id">
         <view class="recipe-card">
+          <!-- 选中标记 -->
+          <view wx:if="{{item.orderCount > 0}}" class="check-mark-box">
+            <text class="check-mark">✓</text>
+          </view>
           <image class="recipe-image" src="{{item.coverUrl}}" mode="aspectFill"></image>
           <view class="recipe-info">
             <view class="recipe-header">
@@ -67,7 +71,7 @@
     </view>
     <!-- 核心一键加购 -->
     <view class="fab-btn fab-primary" bindtap="goToCart">
-      <text class="fab-icon">🚀</text>
+      <text class="fab-icon">🛒</text>
       <view class="fab-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
     </view>
   </view>

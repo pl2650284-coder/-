@@ -341,6 +341,10 @@
         <text>零食</text>
         <text class="tab-count" wx:if="{{snackCount > 0}}">{{snackCount}}</text>
       </view>
+      <view class="fridge-tab {{activeFridgeTab === 'other' ? 'active' : ''}}" bindtap="switchFridgeTab" data-tab="other">
+        <text>其他</text>
+        <text class="tab-count" wx:if="{{otherCount > 0}}">{{otherCount}}</text>
+      </view>
     </view>
 
     <scroll-view class="modal-scroll-area" scroll-y="true">
@@ -404,6 +408,9 @@
         </view>
         <view class="category-option {{newFridgeItemCategory === 'snack' ? 'active' : ''}}" bindtap="switchFridgeCategory" data-category="snack">
           <text>🍪 零食</text>
+        </view>
+        <view class="category-option {{newFridgeItemCategory === 'other' ? 'active' : ''}}" bindtap="switchFridgeCategory" data-category="other">
+          <text>📦 其他</text>
         </view>
       </view>
 

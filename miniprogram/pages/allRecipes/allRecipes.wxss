@@ -190,14 +190,31 @@
 
 .recipe-card.selected {
   box-shadow: 0 0 0 4rpx #EE7827;
+  background-color: #FFF9F5;
 }
 
 /* 选中标记 */
 .select-badge {
   position: absolute;
-  top: 24rpx;
-  right: 24rpx;
+  top: 16rpx;
+  right: 16rpx;
   z-index: 10;
+}
+
+.select-badge .checkbox {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  border-width: 4rpx;
+}
+
+.select-badge .checkbox.checked {
+  background: #FF9F43;
+  border-color: #FF9F43;
+}
+
+.select-badge .check-mark {
+  font-size: 32rpx;
 }
 
 .recipe-image-wrapper {

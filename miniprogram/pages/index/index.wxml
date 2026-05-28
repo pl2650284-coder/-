@@ -1,15 +1,14 @@
 <!-- HomeFlavor 首页 -->
 <view class="container">
-
   <!-- 主内容区 -->
   <scroll-view class="scroll-content" scroll-y="true" enhanced="true" show-scrollbar="false">
-
+    <!-- 安全区域 -->
+    <view class="safe-area-top"></view>
+    
     <!-- 标题区域 -->
     <view class="header-section">
-      <view class="header-left">
-        <text class="page-title">今日推荐</text>
-        <text class="page-subtitle">发现美味，从这里开始</text>
-      </view>
+      <text class="page-title">今日推荐</text>
+      <text class="page-subtitle">发现美味，从这里开始</text>
     </view>
 
     <!-- 轮播图区域 -->

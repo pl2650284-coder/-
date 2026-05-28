@@ -7,10 +7,16 @@ page {
 
 .page-container {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding: 0 40rpx;
+  background-color: #FFF9F5;
+  position: relative;
+}
+
+/* ========== 滚动区域 ========== */
+.main-scroll {
+  width: 100%;
+  height: 100vh;
   box-sizing: border-box;
+  padding: 0 40rpx;
 }
 
 /* ========== 安全区域 ========== */
@@ -25,7 +31,7 @@ page {
 
 /* ========== 页面大标题区 ========== */
 .header-section {
-  padding: 32rpx 0 48rpx;
+  padding: 8rpx 0 32rpx;
   text-align: center;
 }
 

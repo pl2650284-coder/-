@@ -38,8 +38,9 @@ Page({
 
   onShow() {
     this.updateCartCount();
-    // 每次显示页面时重新加载菜谱，确保显示新添加的
+    // 每次显示页面时重新加载菜谱和轮播图，确保显示最新数据
     this.loadRecommendedRecipes();
+    this.loadSwiperData();
   },
 
   // 加载轮播图数据
@@ -425,6 +426,11 @@ Page({
             if (updatedFilteredRecipes.length === 0) {
               this.cancelEditing();
             }
+
+            // 同时从购物车中移除该菜品
+            const currentCart = wx.getStorageSync('shoppingCart') || [];
+            const updatedCart = currentCart.filter(item => item.recipeId !== recipeId);
+            wx.setStorageSync('shoppingCart', updatedCart);
 
             wx.showToast({ title: '删除成功', icon: 'success' });
           }).catch(err => {

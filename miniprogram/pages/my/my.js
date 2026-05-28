@@ -51,6 +51,7 @@ Page({
     vegetableCount: 0,
     fruitCount: 0,
     snackCount: 0,
+    otherCount: 0,
     showFridgeEmpty: false,
     // 保质期计算相关
     newFridgeItemBuyDate: '',
@@ -651,7 +652,8 @@ Page({
     const vegetableCount = items.filter(item => item.category === 'vegetable').length;
     const fruitCount = items.filter(item => item.category === 'fruit').length;
     const snackCount = items.filter(item => item.category === 'snack').length;
-    this.setData({ vegetableCount, fruitCount, snackCount });
+    const otherCount = items.filter(item => item.category === 'other').length;
+    this.setData({ vegetableCount, fruitCount, snackCount, otherCount });
   },
 
   checkExpiringItems(items) {

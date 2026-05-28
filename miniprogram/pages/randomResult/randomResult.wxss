@@ -6,6 +6,12 @@
   flex-direction: column;
 }
 
+/* 安全区域 */
+.safe-area-top {
+  height: var(--status-bar-height);
+  min-height: 88rpx;
+}
+
 /* 加载状态 */
 .loading {
   flex: 1;

@@ -412,8 +412,14 @@ Page({
           }).then(res => {
             // 移除可选链操作符，使用传统方式访问属性
             if (res.result && res.result.code === 200) {
+              // 同时从购物车中移除该菜品
+              const currentCart = wx.getStorageSync('shoppingCart') || [];
+              const updatedCart = currentCart.filter(item => item.recipeId !== recipeId);
+              wx.setStorageSync('shoppingCart', updatedCart);
+              
               wx.showToast({ title: '删除成功', icon: 'success' });
               this.loadRecipes();
+              this.updateCartCount();
             } else {
               wx.showToast({ title: '删除失败', icon: 'none' });
             }

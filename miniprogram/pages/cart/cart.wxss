@@ -1,55 +1,79 @@
-/* 页面容器 */
-.container {
+/* 购物车页面样式 */
+
+.page-container {
   min-height: 100vh;
-  background: #FFF9F5;
-  padding-bottom: 140rpx;
+  background-color: #FFF9F5;
+  display: flex;
+  flex-direction: column;
 }
 
-/* 顶部标题栏 */
-.header {
-  background: linear-gradient(135deg, #816c62 0%, #5d4e46 100%);
-  color: white;
-  padding: 30rpx;
+/* 安全区域 */
+.safe-area-top {
+  height: var(--status-bar-height);
+  min-height: 88rpx;
+}
+
+/* 滚动内容区域 */
+.scroll-content {
+  flex: 1;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+}
+
+/* ========== 标题区域 ========== */
+.header-section {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 20rpx 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
 }
 
 .back-btn {
+  width: 72rpx;
+  height: 72rpx;
+  background-color: #FFFFFF;
+  border-radius: 50%;
   display: flex;
   align-items: center;
-  padding: 10rpx;
+  justify-content: center;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.06);
 }
 
 .back-icon {
-  font-size: 50rpx;
+  font-size: 44rpx;
+  color: #2D2D2D;
   font-weight: 300;
-  line-height: 1;
 }
 
-.title {
-  font-size: 36rpx;
-  font-weight: bold;
+.page-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2D2D2D;
 }
 
 .header-actions {
   display: flex;
-  gap: 20rpx;
+  gap: 16rpx;
 }
 
 .clear-btn {
-  font-size: 28rpx;
-  color: #fff;
-  opacity: 0.8;
+  padding: 12rpx 28rpx;
+  background-color: #FFF0F0;
+  color: #FF5A5A;
+  font-size: 26rpx;
+  border-radius: 32rpx;
+  font-weight: 500;
 }
 
-/* 购物车列表 */
+/* ========== 购物车列表 ========== */
 .cart-list {
-  padding: 20rpx;
+  margin-top: 24rpx;
 }
 
 .cart-items {
@@ -62,7 +86,7 @@
 .cart-item {
   display: flex;
   align-items: center;
-  padding: 30rpx;
+  padding: 32rpx;
   border-bottom: 1rpx solid #F3F4F6;
 }
 
@@ -80,7 +104,7 @@
   width: 100rpx;
   height: 100rpx;
   border-radius: 20rpx;
-  margin-right: 20rpx;
+  margin-right: 24rpx;
   background: #FFF9F5;
 }
 
@@ -93,7 +117,7 @@
   color: #2D2D2D;
   font-weight: 600;
   display: block;
-  margin-bottom: 10rpx;
+  margin-bottom: 8rpx;
 }
 
 .item-time {
@@ -104,17 +128,19 @@
 .item-actions {
   display: flex;
   flex-direction: column;
-  gap: 15rpx;
-  margin-left: 20rpx;
+  gap: 12rpx;
+  margin-left: 24rpx;
 }
 
 .action-btn {
-  padding: 12rpx 24rpx;
-  border-radius: 30rpx;
-  font-size: 24rpx;
+  padding: 14rpx 28rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
   text-align: center;
   min-width: 120rpx;
   font-weight: 500;
+  background-color: #F3F4F6;
+  color: #2D2D2D;
 }
 
 .action-btn .purchased {
@@ -130,7 +156,7 @@
   color: #FF5A5A;
 }
 
-/* 底部操作栏 */
+/* ========== 底部操作栏 ========== */
 .action-bar {
   position: fixed;
   bottom: 0;
@@ -155,13 +181,13 @@
   box-shadow: 0 8rpx 24rpx rgba(238, 120, 39, 0.3);
 }
 
-/* 空购物车 */
+/* ========== 空购物车 ========== */
 .empty-cart {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 200rpx 40rpx;
+  padding: 160rpx 40rpx;
   text-align: center;
 }
 
