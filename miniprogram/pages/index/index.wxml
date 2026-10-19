@@ -62,7 +62,7 @@
     <!-- 菜谱列表区域 -->
     <view class="recipes-section">
       <view class="recipes-header">
-        <text class="recipes-title">更多灵感</text>
+        <text class="recipes-title">{{categoryTitle}}</text>
         <text class="recipes-more" bindtap="goToAllRecipes">查看全部 ›</text>
       </view>
 

@@ -14,6 +14,7 @@ Page({
     pageSize: 50, // 每页数量 - 增加到50以确保显示所有
     hasMore: true, // 是否还有更多数据
     activeCategory: 'mostEaten', // 当前激活的分类
+    categoryTitle: '最常吃', // 当前分类标题
     touchStartX: 0,
     touchStartY: 0,
     touchStartTime: 0, // 记录触摸开始时间
@@ -197,19 +198,26 @@ Page({
     });
   },
 
-  // 切换分类
+  // 切换分类 - Tab切换模式
   switchCategory(e) {
     const category = e.currentTarget.dataset.category;
 
-    // 如果点击的是当前已激活的分类，则进入管理页面
+    // 如果点击的是当前已激活的分类，不做任何操作
     if (this.data.activeCategory === category) {
-      this.goToCategoryManage({ currentTarget: { dataset: { type: category } } });
       return;
     }
 
-    // 普通点击切换分类
+    // 获取分类标题
+    const categoryTitles = {
+      'mostEaten': '最常吃',
+      'recentlyAdded': '想吃榜',
+      'quickSimple': '简快菜'
+    };
+
+    // 切换分类并更新显示内容
     this.setData({
-      activeCategory: category
+      activeCategory: category,
+      categoryTitle: categoryTitles[category] || '推荐菜谱'
     });
 
     // 使用 wx.nextTick 确保 DOM 更新完成后再筛选菜谱
